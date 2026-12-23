@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "If you use this book, please cite it as below."
+type: software
+title: "The Molecule Lab: Learning Chemistry by Coding in Python"
+authors:
+  - family-names: Sk
+    given-names: Bahadur
+    orcid: "https://orcid.org/0000-0002-7098-5429"
+repository-code: "https://github.com/bahadursk/molecule-lab"

@@ -1,6 +1,6 @@
 """Runs every program, exercise and solution in the book with standard Python.
 Starters must fail their check and solutions must pass. Usage: python tests/test_code.py"""
-import json,sys,io,contextlib,types,pathlib
+import json,re,sys,io,contextlib,types,pathlib
 ROOT=pathlib.Path(__file__).resolve().parent.parent; bad=0
 import matplotlib; matplotlib.use('Agg')
 import matplotlib.pyplot as plt; plt.show=lambda *a,**k: plt.close('all')
@@ -29,6 +29,13 @@ for c in book:
         elif b['t']=='notebook' and b.get('answer'):
             o,e=ex(b['answer'],ns); res[k]=o
             if e: bad+=1; print('ANSWER FAIL',k,e)
+    # graded exercises: each solution must run and print exactly what the book shows under it
+    for i,x in enumerate(c['extra']['exercises'],1):
+        k=f"{c['n']}-ex{i}"
+        code=re.search(r'```python\n(.*?)\n```',x['solution'],re.S).group(1)
+        shown=re.search(r'```text\n(.*?)\n```',x['solution'],re.S)
+        o,e=ex(code,dict(ns)); res[k]=o
+        if e or not shown or shown.group(1)!=o.strip('\n'): bad+=1; print('EXERCISE FAIL',k,e,o)
 
 print(len(res),'programs checked,',bad,'problems')
 sys.exit(bool(bad))

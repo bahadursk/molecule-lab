@@ -1,0 +1,33 @@
+format: jb-book
+root: intro
+parts:
+  - caption: Getting Started
+    chapters:
+      - file: front/preface
+      - file: front/how_to_use
+      - file: front/installation
+  - caption: Part I · Atoms, Formulas and Equations
+    chapters:
+      - file: chapters/chapter-01
+      - file: chapters/chapter-02
+      - file: chapters/chapter-03
+      - file: chapters/chapter-04
+  - caption: Part II · Gases, Rates and Equilibrium
+    chapters:
+      - file: chapters/chapter-05
+      - file: chapters/chapter-06
+      - file: chapters/chapter-07
+  - caption: Part III · Down to the Molecules
+    chapters:
+      - file: chapters/chapter-08
+      - file: chapters/chapter-09
+  - caption: Part IV · Your Own Laboratory
+    chapters:
+      - file: chapters/chapter-10
+  - caption: Appendices
+    chapters:
+      - file: appendices/A1_cheatsheets
+      - file: appendices/A2_glossary
+      - file: appendices/A3_data
+      - file: appendices/A4_teachers
+      - file: appendices/A5_references
