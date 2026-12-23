@@ -38,7 +38,7 @@ const js = {
   'engine.js': 'const RUNTIME = ' + JSON.stringify(read('runtime.py')) + ';\nconst WORKER = ' + JSON.stringify(read('worker.js')) + ';\nconst PYSIZE = ' + vendor.reduce((s, f) => s + Buffer.byteLength(V(f)), 0) + ';\n',
   'mols.js': read('mols.js'), 'md.js': read('md.js'), 'notebook.js': read('notebook.js'), 'sims.js': read('sims.js'), 'app.js': read('app.js') };
 for (const f in js) w('site/js/' + f, js[f]);
-for (const f of vendor) w('site/vendor/' + f, V(f));
+for (const f of [...vendor, 'BRYTHON-LICENCE.txt']) w('site/vendor/' + f, V(f));
 const html = read('index.html'), css = read('book.css');
 w('site/book.css', css); w('site/index.html', html);
 const safe = s => s.replace(/<\/script/gi, '<\\/script').replace(/<!--/g, '<\\!--');

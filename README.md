@@ -2,7 +2,9 @@
 
 ![Periodic Table of the Molecule Lab](jupyter-book/_static/idea_table.png)
 
-Learning chemistry by coding in Python: ten chapters for Classes 11 and 12, matched to the CBSE Chemistry (043) syllabus for 2026-27.
+**[Read the book online](https://bahadursk.github.io/molecule-lab/intro.html)** · [Interactive edition with simulations](https://bahadursk.github.io/molecule-lab/interactive/index.html)
+
+By Dr. Bahadur Sk. Learning chemistry by coding in Python: ten chapters for Classes 11 and 12, matched to the CBSE Chemistry (043) syllabus for 2026-27.
 
 | Folder | What is in it |
 |---|---|
@@ -24,11 +26,11 @@ jupyter-book build jupyter-book   # makes the website in jupyter-book/_build/htm
 
 Open `jupyter-book/_build/html/intro.html` in a browser. The interactive book is copied into its `interactive` folder.
 
-GitHub also builds it after every push. Open the **Actions** tab, choose the latest run, and download `molecule-lab-website`. Unzip it and open `intro.html`.
+GitHub also builds the website after every push to `main` and puts it online.
 
 ## Open a chapter in Colab
 
-Go to https://colab.research.google.com, choose **File > Open notebook > GitHub**, and tick **Include private repos**. After you sign in to GitHub, pick this repository and a file from `notebooks/`. Students cannot open notebooks from a private repository, so send them the `.ipynb` files, or make the repository public when you are ready.
+Press the rocket button at the top of any chapter online and choose **Colab**. The student notebooks are also in `notebooks/`.
 
 ## Change the book
 
@@ -41,10 +43,6 @@ python tests/test_code.py   # checks solutions, unfinished answers and exercise 
 ```
 
 `node src/build.js` clears the stored results in `jupyter-book/chapters/`, so always run `execute.py` after it. The front pages and appendices are ordinary Markdown files in `jupyter-book/`. `node src/tools/make_art.js` redraws the logo and the title picture.
-
-## Publishing it
-
-GitHub Pages needs a public repository, or a paid GitHub plan for a private one. The Colab, Binder and Live Code buttons also need a public repository before they work for readers. The website folder from the Actions tab works on any static host.
 
 ## Software inside
 
