@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The Molecule Lab</title>
+<meta name="claude:search" content="An interactive textbook that teaches Class 11 and 12 chemistry through Python. Readers open ten chapters from a rack of coloured test tubes, move simulations, edit and run Python in the page, check their answers and keep a lab notebook. Also known as Learning Chemistry by Coding in Python; similar to a Jupyter notebook course or a virtual chemistry lab.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Gabarito:wght@600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="book.css">
+</head>
+<body>
+<header id="bar">
+  <a href="#home" class="brand">The Molecule Lab</a>
+  <nav class="scroll" id="tabs" aria-label="Chapters"></nav>
+</header>
+<main id="main" tabindex="-1">
+  <section class="cover">
+    <div>
+      <h1>The Molecule Lab</h1>
+      <p class="sub">Learning chemistry by coding in Python</p>
+    </div>
+  </section>
+</main>
+<div id="pybar" role="status" hidden><span></span><i><u></u></i><button type="button" class="btn">Stop</button></div>
+<!-- python -->
+<script src="js/content.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/mols.js"></script>
+<script src="js/md.js"></script>
+<script src="js/notebook.js"></script>
+<script src="js/sims.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
