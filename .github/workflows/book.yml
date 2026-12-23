@@ -1,12 +1,17 @@
-name: Build the book
+name: Build and deploy the book
 on:
   push:
     branches: [main]
   workflow_dispatch:
 permissions:
   contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
 jobs:
-  book:
+  build:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -15,15 +20,21 @@ jobs:
         with:
           python-version: "3.12"
           cache: pip
-      - uses: actions/setup-node@v4
-        with:
-          node-version: "22"
       - run: pip install -r requirements.txt
       - name: Check every program in the book
         run: python tests/test_code.py
-      - name: Build the Jupyter Book
+      - name: Build the website
         run: jupyter-book build jupyter-book
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-pages-artifact@v3
         with:
-          name: molecule-lab-website
           path: jupyter-book/_build/html
+  deploy:
+    needs: build
+    if: ${{ !github.event.repository.private }}   # GitHub Pages needs a public repository
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

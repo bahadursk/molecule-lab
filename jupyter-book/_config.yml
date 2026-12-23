@@ -23,6 +23,7 @@ repository:
   branch: main
 
 html:
+  baseurl: https://bahadursk.github.io/molecule-lab/
   use_issues_button: true
   use_repository_button: true
   use_edit_page_button: false   # chapters are made from src/, so edits belong there
@@ -30,7 +31,6 @@ html:
   favicon: _static/logo.png
   extra_footer: "Text and code © 2026 Dr. Bahadur Sk. All rights reserved."
 
-# Colab, Binder and Live Code need a public repository to work for readers.
 launch_buttons:
   notebook_interface: jupyterlab
   binderhub_url: https://mybinder.org
