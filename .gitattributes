@@ -1,0 +1,3 @@
+vendor/** linguist-vendored
+site/** linguist-generated
+offline/** linguist-generated

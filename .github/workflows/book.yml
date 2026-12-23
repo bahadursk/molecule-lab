@@ -1,0 +1,32 @@
+name: Build the book
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  book:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: pip install -r requirements.txt
+      - name: Check every program in the book
+        run: python tests/test_code.py
+      - name: Build the Jupyter Book
+        working-directory: jupyter-book
+        run: jupyter-book build --html
+      - name: Add the interactive book
+        run: cp -r site jupyter-book/_build/html/interactive
+      - uses: actions/upload-artifact@v4
+        with:
+          name: molecule-lab-website
+          path: jupyter-book/_build/html

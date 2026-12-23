@@ -1,0 +1,55 @@
+// node build.js  →  ../site (the published page), ../offline (one file), ../notebooks
+const fs = require('fs'), path = require('path');
+const here = f => path.join(__dirname, f), read = f => fs.readFileSync(here(f), 'utf8');
+function parse(text, n) {
+  const [head, ...rest] = text.split('\n---\n'); const body = rest.join('\n---\n');
+  const ch = { n, blocks: [] };
+  for (const l of head.split('\n')) { const i = l.indexOf(':'); ch[l.slice(0, i)] = l.slice(i + 1).trim(); }
+  const L = body.split('\n'); let buf = [];
+  const flush = () => { const md = buf.join('\n').trim(); if (md) ch.blocks.push({ t: 'text', md }); buf = []; };
+  const until = (i, end) => { const out = []; while (L[++i] !== end) { if (i > L.length) throw Error('unclosed block in ' + n); out.push(L[i]); } return [out, i]; };
+  for (let i = 0; i < L.length; i++) {
+    let m, out;
+    if (m = L[i].match(/^```(run|try|colab|answer) ?(\w*)$/)) {
+      flush(); [out, i] = until(i, '```'); const code = out.join('\n');
+      if (m[1] === 'try') {
+        const [md, a] = code.split('\n---starter\n'), [starter, b] = a.split('\n---check\n'), [check, solution] = b.split('\n---solution\n');
+        ch.blocks.push({ t: 'try', id: m[2], md, starter, check, solution });
+      } else if (m[1] === 'answer') ch.blocks.filter(b => b.t === 'notebook').at(-1).answer = code;
+      else ch.blocks.push({ t: m[1], id: m[2], code });
+    } else if (m = L[i].match(/^::: (\w+) ?(.*)$/)) {
+      flush(); [out, i] = until(i, ':::'); const md = out.join('\n');
+      if (m[1] === 'sim') ch.blocks.push({ t: 'sim', id: m[2], md });
+      else if (m[1] === 'notebook') ch.blocks.push({ t: 'notebook', md });
+      else if (m[1] === 'quiz') ch.blocks.push({ t: 'quiz', q: out[0], options: out.filter(l => /^\([ x]\)/.test(l)).map(l => ({ ok: l[1] === 'x', text: l.slice(4) })), why: out.find(l => l[0] === '=').slice(2) });
+      else if (m[1] === 'number') { const k = Object.fromEntries(m[2].split(' ').map(p => p.split('='))); ch.blocks.push({ t: 'number', q: out[0], why: out[1].slice(2), answer: +k.answer, tol: +k.tol, unit: k.unit }); }
+      else ch.blocks.push({ t: 'note', kind: m[1], title: m[2], md });
+    } else buf.push(L[i]);
+  }
+  flush(); return ch;
+}
+const BOOK = fs.readdirSync(here('ch')).sort().map((f, i) => parse(read('ch/' + f), i + 1));
+const out = path.join(__dirname, '..');
+for (const d of ['site/vendor', 'site/js', 'offline', 'notebooks']) fs.mkdirSync(path.join(out, d), { recursive: true });
+const w = (f, d) => fs.writeFileSync(path.join(out, f), d);
+const vendor = ['brython.min.js', 'brython_stdlib.js'], V = f => fs.readFileSync(path.join(out, 'vendor', f), 'utf8');
+const js = {
+  'content.js': '// Made by src/build.js from the chapter files. Edit those, not this.\nconst BOOK = ' + JSON.stringify(BOOK, null, 1) + ';\n',
+  'engine.js': 'const RUNTIME = ' + JSON.stringify(read('runtime.py')) + ';\nconst WORKER = ' + JSON.stringify(read('worker.js')) + ';\nconst PYSIZE = ' + vendor.reduce((s, f) => s + Buffer.byteLength(V(f)), 0) + ';\n',
+  'mols.js': read('mols.js'), 'md.js': read('md.js'), 'notebook.js': read('notebook.js'), 'sims.js': read('sims.js'), 'app.js': read('app.js') };
+for (const f in js) w('site/js/' + f, js[f]);
+for (const f of vendor) w('site/vendor/' + f, V(f));
+const html = read('index.html'), css = read('book.css');
+w('site/book.css', css); w('site/index.html', html);
+const safe = s => s.replace(/<\/script/gi, '<\\/script').replace(/<!--/g, '<\\!--');
+w('offline/molecule-lab-offline.html', html
+  .replace(/<link[^>]*book\.css[^>]*>/, () => '<style>' + css + '</style>')
+  .replace(/<script src="js\/([\w.]+)"><\/script>/g, (_, f) => '<script>' + safe(js[f]) + '</script>')
+  .replace('<!-- python -->', () => vendor.map((f, i) => `<script type="text/plain" id="py${i}">${safe(V(f))}</script>`).join('\n')));
+fs.copyFileSync(path.join(out, 'offline/molecule-lab-offline.html'), path.join(out, 'site/molecule-lab-offline.html'));
+const { makeNotebook } = require('./notebook.js');
+fs.mkdirSync(path.join(out, 'jupyter-book/chapters'), { recursive: true });
+for (const c of BOOK) w(`jupyter-book/chapters/chapter-${String(c.n).padStart(2, '0')}.ipynb`, makeNotebook(c, b => b.code ?? b.starter, true));
+for (const c of BOOK) w(`notebooks/chapter-${String(c.n).padStart(2, '0')}.ipynb`, makeNotebook(c, b => b.code ?? b.starter));
+fs.writeFileSync(path.join(out, 'book.json'), JSON.stringify(BOOK));
+console.log(BOOK.map(c => c.n + ':' + c.blocks.length).join(' '), 'cells', BOOK.flatMap(c => c.blocks).filter(b => /run|try/.test(b.t) || b.answer && b.t === 'notebook').length);

@@ -1,0 +1,9 @@
+jupyter-book>=2.2,<3
+nbformat
+nbclient
+ipykernel
+numpy
+matplotlib
+py3Dmol
+rdkit
+ipywidgets
