@@ -1,6 +1,4 @@
----
-title: For teachers
----
+# Appendix D: For Teachers
 
 Each chapter pairs one piece of the CBSE Chemistry (043) syllabus for 2026-27 with one programming idea. Students need no coding experience before Chapter 1. Later chapters assume the Python of the earlier ones.
 
@@ -31,3 +29,5 @@ The interactive edition is one HTML file. Copy it to a pen drive and open it in 
 ## Marking
 
 The check cells test what a student's code does, not how it is written, so different solutions can pass.
+
+The exercises at the end of each chapter are graded ★ to ★★★. A ★ exercise suits a five-minute starter, and a ★★★ exercise suits homework for keen students. Solutions are in the drop-downs, so students can see them. For a graded test, change the numbers in the question.

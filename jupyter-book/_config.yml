@@ -1,0 +1,45 @@
+# Jupyter Book 1 settings. Same set-up as "Coding Molecules".
+title: "The Molecule Lab: Learning Chemistry by Coding in Python"
+author: "Dr. Bahadur Sk"
+copyright: "2026"
+logo: _static/logo_title.png
+only_build_toc_files: true
+
+execute:
+  execute_notebooks: "off"      # results are stored in the notebooks by src/execute.py
+
+parse:
+  myst_enable_extensions:
+    - amsmath
+    - colon_fence
+    - deflist
+    - dollarmath
+    - html_image
+    - substitution
+
+repository:
+  url: https://github.com/bahadursk/molecule-lab
+  path_to_book: jupyter-book
+  branch: main
+
+html:
+  use_issues_button: true
+  use_repository_button: true
+  use_edit_page_button: false   # chapters are made from src/, so edits belong there
+  home_page_in_navbar: true
+  favicon: _static/logo.png
+  extra_footer: "Text and code © 2026 Dr. Bahadur Sk. All rights reserved."
+
+# Colab, Binder and Live Code need a public repository to work for readers.
+launch_buttons:
+  notebook_interface: jupyterlab
+  binderhub_url: https://mybinder.org
+  colab_url: https://colab.research.google.com
+  thebe: true
+
+sphinx:
+  local_extensions:
+    molecule_lab: _ext
+  config:
+    html_css_files: [custom.css]
+    suppress_warnings: ["mystnb.unknown_mime_type"]

@@ -1,4 +1,4 @@
-jupyter-book>=2.2,<3
+jupyter-book>=1.0,<2
 nbformat
 nbclient
 ipykernel

@@ -1,4 +1,4 @@
-// node build.js  →  ../site (the published page), ../offline (one file), ../notebooks
+// node build.js  →  ../site (the published page), ../offline (one file), ../notebooks, ../jupyter-book/chapters
 const fs = require('fs'), path = require('path');
 const here = f => path.join(__dirname, f), read = f => fs.readFileSync(here(f), 'utf8');
 function parse(text, n) {
@@ -47,6 +47,16 @@ w('offline/molecule-lab-offline.html', html
   .replace(/<script src="js\/([\w.]+)"><\/script>/g, (_, f) => '<script>' + safe(js[f]) + '</script>')
   .replace('<!-- python -->', () => vendor.map((f, i) => `<script type="text/plain" id="py${i}">${safe(V(f))}</script>`).join('\n')));
 fs.copyFileSync(path.join(out, 'offline/molecule-lab-offline.html'), path.join(out, 'site/molecule-lab-offline.html'));
+// summaries, AI corners and graded exercises
+for (const c of BOOK) {
+  const [head, ...parts] = read(`extra/${String(c.n).padStart(2, '0')}.md`).split(/^---(?=\w)/m), x = { exercises: [] };
+  for (const l of head.trim().split('\n')) { const i = l.indexOf(':'); x[l.slice(0, i)] = l.slice(i + 1).trim(); }
+  for (const p of parts) {
+    const i = p.indexOf('\n'), name = p.slice(0, i), body = p.slice(i + 1).trim();
+    if (/^ex /.test(name)) x.exercises.push({ q: body }); else if (name === 'sol') x.exercises.at(-1).solution = body; else x[name] = body;
+  }
+  c.extra = x;
+}
 const { makeNotebook } = require('./notebook.js');
 fs.mkdirSync(path.join(out, 'jupyter-book/chapters'), { recursive: true });
 for (const c of BOOK) w(`jupyter-book/chapters/chapter-${String(c.n).padStart(2, '0')}.ipynb`, makeNotebook(c, b => b.code ?? b.starter, true));
