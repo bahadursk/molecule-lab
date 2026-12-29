@@ -804,7 +804,7 @@ def ch07_bisection():
     f = Fig(290)
     X = lambda p: 40 + p * 47
     lo, hi = 0, 14
-    for i, (m, t) in enumerate([(7, 'too basic: go left'), (3.5, 'too acidic: go right'), (5.25, 'too basic: go left')]):
+    for i, (m, t) in enumerate([(7, 'too basic: go left'), (3.5, 'too basic: go left'), (1.75, 'too acidic: go right')]):
         y = 50 + i * 68
         f.line(X(0), y, X(14), y, '#c5ccd3', 6)
         f.line(X(lo), y, X(hi), y, TEAL, 14)
@@ -889,23 +889,27 @@ def ch08_tadka():
 
 
 @figure
-def ch08_class():
-    f = Fig(300)
-    f.rect(20, 20, 330, 250, '#2f5f9e', 14, INK, 5)
-    for i in range(1, 8):
-        f.line(24, 20 + i * 31, 346, 20 + i * 31, '#4a7ab8', 2)
-    f.text(185, 62, 'class Particle', 34, '#fff')
-    f.text(185, 112, 'has:  x, y, vx, vy', 29, '#fff', 500)
-    f.text(185, 156, 'can:  move()', 29, '#fff', 500)
-    f.text(185, 194, 'energy()', 29, '#fff', 500)
-    f.text(185, 246, 'the blueprint', 27, '#dbe8f7', 500)
-    f.arrow(366, 145, 446, 145, INK, 8, 24)
-    for i, (x, y, dx, dy, t) in enumerate([(530, 108, 42, -56, '(3, 4)'), (722, 100, -64, -16, '(−4, 1)'), (890, 70, 16, 48, '(1, −3)')]):
-        f.arrow(x, y, x + dx * 1.3, y + dy * 1.3, INK, 6, 18)
-        f.circle(x, y, 36, [AMBER, TEAL, '#b9a6f5'][i], INK, 5)
-        f.face(x, y - 3, 40, 'happy')
-        f.text(x, 192, f'v = {t}', 28)
-    f.text(710, 246, 'objects: same plan, each with its own numbers', 27, SOFT, 500)
+def ch08_bounce():
+    f = Fig(290)
+    f.rect(60, 30, 16, 150, INK, 2, 'none')
+    f.rect(924, 30, 16, 150, INK, 2, 'none')
+    f.line(76, 180, 924, 180, INK, 5)
+    for i in range(3):
+        f.circle(250 + i * 50, 106, 26, '#ece9fb', '#b9b2dd', 3, '6 6')
+    f.circle(415, 106, 30, VIOLET, INK, 4)
+    f.face(415, 103, 34, 'happy', '#fff')
+    f.arrow(456, 106, 548, 106, INK, 8, 22)
+    f.text(524, 82, 'speed = 5', 28)
+    f.line(415, 146, 415, 180, SOFT, 4, '6 6')
+    f.text(68, 214, '0', 28)
+    f.text(415, 214, 'position = 400', 28)
+    f.text(932, 214, '1000', 28)
+    f.arrow(880, 78, 740, 78, ROSE, 7, 20)
+    for d in (-14, 0, 14):
+        f.line(896, 106 + d * 1.4, 916, 106 + d * 2, ROSE, 6)
+    f.text(790, 128, 'at a wall:', 27, SOFT, 500)
+    f.text(790, 160, 'turn round', 27, SOFT, 500)
+    f.text(500, 268, 'speed = −speed          hits = hits + 1', 32)
     return f
 
 
@@ -1210,11 +1214,11 @@ def ch10_app():
     f.text(489, 150, 'your function', 26, SOFT, 500)
     f.arrow(624, 118, 694, 118, INK, 8, 22)
     f.rect(704, 24, 282, 190, '#fff', 16, INK, 5)
-    f.path('M734 44V180H964', 'none', INK, 5)
-    f.path('M748 56C764 140 820 160 956 168', 'none', ROSE, 8)
+    f.text(845, 106, '248 kPa', 48)
+    f.text(845, 150, 'in a 10 L bottle', 26, SOFT, 500)
     f.text(144, 254, 'sliders choose values', 27)
     f.text(489, 254, 'function calculates', 27)
-    f.text(845, 254, 'graph and answer', 27)
+    f.text(845, 254, 'the answer appears', 27)
     return f
 
 
@@ -1231,7 +1235,7 @@ def ch10_dose():
         if i % 60 == 0:
             amt += 500
         pts.append((i / 10, amt))
-        amt -= 0.693 / 2.5 * amt * 0.1
+        amt -= 0.693 / 3 * amt * 0.1
     f.path('M70 262L' + 'L'.join(f'{X(t):.1f} {Y(a):.1f}' for t, a in pts[:-1]), 'none', VIOLET, 7)
     for t in (0, 6, 12, 18):
         f.ellipse(X(t) + 6, 286, 17, 10, '#fff', INK, 4)

@@ -17,7 +17,26 @@ const BOOK = [
    },
    {
     "t": "text",
-    "md": "## An atom in four lines\n\nA **variable** is a name for a value. The value goes on the right of the `=` sign and the name goes on the left. Press **Run** to see what this program prints, then change it to describe a different element."
+    "md": "## Your first program\n\nA **program** is a list of instructions, like the procedure for an experiment. **Python** is the language you write them in. The computer follows the instructions from top to bottom, one line at a time. Press **Run** to try one."
+   },
+   {
+    "t": "run",
+    "id": "first",
+    "code": "print(\"Hello, chemistry!\")\nprint(11 + 12)"
+   },
+   {
+    "t": "text",
+    "md": "**In plain words.** `print` means \"show this on the screen\". Words go inside quotation marks. A sum needs no quotation marks, so Python works it out and shows 23."
+   },
+   {
+    "t": "note",
+    "kind": "python",
+    "title": "Nothing you type can break the computer",
+    "md": "Mistakes are normal, even for people who code every day. If you see an error message, read its last line and check three things: the spelling, the closing bracket and the quotation marks. Then run it again. Copying a program and changing one number is a very good way to learn."
+   },
+   {
+    "t": "text",
+    "md": "## An atom in four lines\n\nA **variable** is a name for a value. The name goes on the left of the `=` sign and the value goes on the right."
    },
    {
     "t": "run",
@@ -34,13 +53,15 @@ const BOOK = [
    },
    {
     "t": "text",
-    "md": "Python reads a program from top to bottom, one line at a time. Lines 1 to 4 store facts. The next two lines calculate new values from them. The **mass number** counts protons and neutrons only, because an electron is nearly two thousand times lighter than either. The **charge** is protons minus electrons, because each proton carries +1 and each electron −1. In a neutral atom they cancel. `print` then shows the results, and without it Python would do the work and say nothing.\n\nSodium loses one electron easily. Set `electrons = 10` and run it again. The charge becomes 1, which is the Na^+^ ion in table salt. You changed one fact and Python worked out the consequence."
+    "md": "**In plain words.** The first four lines store facts. The next two lines calculate. The last two show the answers. The **mass number** counts protons and neutrons only, because an electron is nearly two thousand times lighter than either. The **charge** is protons minus electrons, because each proton carries +1 and each electron −1.\n\nSodium loses one electron easily. Change the fourth line to `electrons = 10` and run it again. The charge becomes 1, which is the Na^+^ ion in table salt. You changed one fact and Python worked out the consequence."
    },
    {
-    "t": "note",
-    "kind": "python",
-    "title": "Text and numbers",
-    "md": "`\"Sodium\"` has quotes because it is text, which Python calls a **string**. `11` has no quotes because it is a number. `\"11\" + \"12\"` gives `\"1112\"`, because adding strings joins them end to end."
+    "t": "try",
+    "id": "ion",
+    "md": "Now describe an aluminium ion, Al^3+^. It has 13 protons and 14 neutrons, and it has lost three electrons. Change **one number** in this program.",
+    "starter": "protons = 13\nneutrons = 14\nelectrons = 13\n\nmass_number = protons + neutrons\ncharge = protons - electrons\nprint(\"Mass number\", mass_number, \"and charge\", charge)",
+    "check": "assert protons == 13, \"Aluminium always has 13 protons. Change the electrons instead.\"\nassert charge == 3, \"The charge should be 3. An atom with 13 electrons that loses three has how many left?\"\nassert mass_number == 27, \"The mass number should stay 27. Only the electrons change.\"",
+    "solution": "protons = 13\nneutrons = 14\nelectrons = 10\n\nmass_number = protons + neutrons\ncharge = protons - electrons\nprint(\"Mass number\", mass_number, \"and charge\", charge)"
    },
    {
     "t": "text",
@@ -65,36 +86,36 @@ const BOOK = [
    },
    {
     "t": "text",
-    "md": "## Filling shells with a loop\n\nFor the first 20 elements the shells fill in the order 2, 8, 8, 2. A **list** holds those numbers in order, and a **for loop** visits them one at a time."
+    "md": "## Filling shells with a loop\n\nFor the first 20 elements the shells fill in the order 2, 8, 8, 2. A **list** holds several values in order, inside square brackets. A **for loop** goes through a list and repeats the same steps for each item."
    },
    {
     "t": "run",
     "id": "shells",
-    "code": "def shells(electrons):\n    \"\"\"Share electrons between shells (works for elements 1 to 20).\"\"\"\n    result = []\n    for capacity in [2, 8, 8, 2]:\n        placed = min(electrons, capacity)\n        if placed > 0:\n            result.append(placed)\n        electrons = electrons - placed\n    return result\n\nfor z in [3, 11, 19]:\n    print(z, shells(z))"
+    "code": "electrons = 11\n\nfor room in [2, 8, 8, 2]:\n    placed = min(electrons, room)\n    print(\"This shell gets\", placed)\n    electrons = electrons - placed"
    },
    {
     "t": "text",
-    "md": "A **function** is a named recipe. `def` writes it down, the value in brackets goes in, and `return` hands the answer back. Follow it for sodium, with 11 electrons. The first shell takes 2 and leaves 9. The second takes 8 and leaves 1. The third has room for 8, but only 1 electron is left, so it takes 1. `min(electrons, capacity)` makes that choice by picking the smaller number. The answer is `[2, 8, 1]`."
+    "md": "**In plain words.** `room` is the space in the shell: first 2, then 8, then 8, then 2. `min` picks the smaller of two numbers, so a shell never gets more electrons than it has room for. The last line takes away the electrons that have found a place. The lines that belong to the loop are pushed in by four spaces.\n\nFollow it for sodium. The first shell takes 2 and leaves 9. The second takes 8 and leaves 1. The third has room for 8, but only 1 is left. The fourth gets 0, so it is empty."
    },
    {
     "t": "quiz",
-    "q": "What does `shells(17)` return?",
+    "q": "You change the first line to `electrons = 17`. What do the four lines of output say?",
     "options": [
      {
       "ok": false,
-      "text": "[2, 8, 8]"
+      "text": "2, 8, 8, 0"
      },
      {
       "ok": true,
-      "text": "[2, 8, 7]"
+      "text": "2, 8, 7, 0"
      },
      {
       "ok": false,
-      "text": "[2, 15]"
+      "text": "2, 15, 0, 0"
      },
      {
       "ok": false,
-      "text": "[8, 8, 1]"
+      "text": "8, 8, 1, 0"
      }
     ],
     "why": "Two electrons fill the first shell and eight fill the second. That leaves 17 − 10 = 7 for the third. Chlorine is one electron short of a full set of eight, which is why it forms Cl^−^."
@@ -115,34 +136,16 @@ const BOOK = [
    },
    {
     "t": "text",
-    "md": "## One dictionary per element\n\nAn element has many properties, and separate variables soon get messy. A **dictionary** keeps them together. You look things up by a **key** in square brackets, as you would look up a word. A list answers \"what is in position 2?\", while a dictionary answers \"what is the mass?\""
-   },
-   {
-    "t": "run",
-    "id": "dictionary",
-    "code": "sodium = {\"symbol\": \"Na\", \"z\": 11, \"mass\": 22.990, \"radius\": 186}\n\nprint(sodium[\"mass\"])\nprint(sodium[\"symbol\"], \"has\", sodium[\"z\"], \"protons\")\n\nsodium[\"melting_point\"] = 98\nprint(sodium)"
-   },
-   {
-    "t": "text",
-    "md": "Put many dictionaries in one list and you have a periodic table that Python can search. The radii here are in picometres (1 pm = 10^−12^ m), using metallic radii for metals and covalent radii for non-metals, as NCERT does."
-   },
-   {
-    "t": "run",
-    "id": "table",
-    "code": "elements = [\n    {\"symbol\": \"Li\", \"z\": 3,  \"mass\": 6.94,   \"radius\": 152, \"group\": 1},\n    {\"symbol\": \"Be\", \"z\": 4,  \"mass\": 9.012,  \"radius\": 111, \"group\": 2},\n    {\"symbol\": \"B\",  \"z\": 5,  \"mass\": 10.81,  \"radius\": 88,  \"group\": 13},\n    {\"symbol\": \"C\",  \"z\": 6,  \"mass\": 12.011, \"radius\": 77,  \"group\": 14},\n    {\"symbol\": \"N\",  \"z\": 7,  \"mass\": 14.007, \"radius\": 74,  \"group\": 15},\n    {\"symbol\": \"O\",  \"z\": 8,  \"mass\": 15.999, \"radius\": 66,  \"group\": 16},\n    {\"symbol\": \"F\",  \"z\": 9,  \"mass\": 18.998, \"radius\": 64,  \"group\": 17},\n    {\"symbol\": \"Na\", \"z\": 11, \"mass\": 22.990, \"radius\": 186, \"group\": 1},\n    {\"symbol\": \"Mg\", \"z\": 12, \"mass\": 24.305, \"radius\": 160, \"group\": 2},\n    {\"symbol\": \"Al\", \"z\": 13, \"mass\": 26.982, \"radius\": 143, \"group\": 13},\n    {\"symbol\": \"Si\", \"z\": 14, \"mass\": 28.085, \"radius\": 117, \"group\": 14},\n    {\"symbol\": \"P\",  \"z\": 15, \"mass\": 30.974, \"radius\": 110, \"group\": 15},\n    {\"symbol\": \"S\",  \"z\": 16, \"mass\": 32.06,  \"radius\": 104, \"group\": 16},\n    {\"symbol\": \"Cl\", \"z\": 17, \"mass\": 35.45,  \"radius\": 99,  \"group\": 17},\n]\n\nfor e in elements:\n    if e[\"group\"] == 1:\n        print(e[\"symbol\"], \"is an alkali metal, mass\", e[\"mass\"])\n\nprint(\"Heaviest here:\", max(elements, key=lambda e: e[\"mass\"])[\"symbol\"])"
-   },
-   {
-    "t": "text",
-    "md": "## Seeing the trend\n\nA table of numbers hides a pattern that a graph shows at once. Before you run this cell, predict: will atomic radius go up or down from Li to F? What will happen at Na?"
+    "md": "## Seeing the trend\n\nA list of numbers hides a pattern that a graph shows at once. Here are the atomic radii of two periods in picometres (1 pm = 10^−12^ m), using metallic radii for metals and covalent radii for non-metals, as NCERT does. Before you run this program, predict: will the radius go up or down from Li to F? What will happen at Na?"
    },
    {
     "t": "run",
     "id": "trend",
-    "code": "import matplotlib.pyplot as plt\n\nz = [e[\"z\"] for e in elements]\nradius = [e[\"radius\"] for e in elements]\n\nplt.plot(z, radius, \"o-\")\nfor e in elements:\n    plt.text(e[\"z\"], e[\"radius\"] + 5, e[\"symbol\"])\nplt.xlabel(\"Atomic number\")\nplt.ylabel(\"Atomic radius (pm)\")\nplt.title(\"Radius falls across a period, then jumps\")\nplt.show()"
+    "code": "import matplotlib.pyplot as plt\n\n# Li  Be  B   C   N   O   F   Na  Mg  Al  Si  P   S   Cl\nnumber = [3, 4, 5, 6, 7, 8, 9, 11, 12, 13, 14, 15, 16, 17]\nradius = [152, 111, 88, 77, 74, 66, 64, 186, 160, 143, 117, 110, 104, 99]\n\nplt.plot(number, radius, \"o-\")\nplt.xlabel(\"Atomic number\")\nplt.ylabel(\"Atomic radius (pm)\")\nplt.show()"
    },
    {
     "t": "text",
-    "md": "Across a period each new electron joins the *same* shell while the nucleus gains a proton, so the pull gets stronger and the atom shrinks. At sodium a new shell opens, further out and shielded from the nucleus by the full shells inside it, so the atom is suddenly much larger. For the same reason atoms grow as you go down a group. That saw-tooth is the periodic law in one picture."
+    "md": "**In plain words.** The first line fetches a drawing tool and gives it the short name `plt`. You will copy that line whenever you want a graph. `plt.plot` takes the list for the bottom axis first, then the list for the side axis. `\"o-\"` asks for dots joined by a line. Anything after a `#` is a note for people, and Python skips it.\n\nAcross a period each new electron joins the *same* shell while the nucleus gains a proton, so the pull gets stronger and the atom shrinks. At sodium a new shell opens, further out and shielded from the nucleus by the full shells inside it, so the atom is suddenly much larger. For the same reason atoms grow as you go down a group. That saw-tooth is the periodic law in one picture."
    },
    {
     "t": "figure",
@@ -160,19 +163,19 @@ const BOOK = [
    },
    {
     "t": "text",
-    "md": "## Predict germanium\n\nProperties change smoothly along a row and down a column, so an unknown element should lie between its neighbours. Mendeleev's method was to average them. Germanium's neighbours above and below are silicon (28.085) and tin (118.71). On its left and right are gallium (69.723) and arsenic (74.922)."
+    "md": "## Predict germanium\n\nProperties change smoothly along a row and down a column, so an unknown element should lie between its neighbours. Mendeleev's method was to average them. Above and below germanium are silicon (28.1) and tin (118.7). On its left and right are gallium (69.7) and arsenic (74.9)."
    },
    {
     "t": "try",
     "id": "ge",
-    "md": "Write a function `average(values)` that returns the mean of a list of numbers. Then store Mendeleev's estimate for germanium's atomic mass in a variable called `prediction`.",
-    "starter": "neighbours = [28.085, 118.71, 69.723, 74.922]\n\ndef average(values):\n    # add up the values, then divide by how many there are\n    return 0\n\nprediction = average(neighbours)\nprint(\"Predicted mass of germanium:\", round(prediction, 1))",
-    "check": "assert average([2, 4]) == 3, \"average([2, 4]) should be 3. Use sum(values) and len(values).\"\nassert average([5]) == 5, \"average([5]) should be 5. Did you divide by a fixed number instead of len(values)?\"\nassert abs(prediction - 72.86) < 0.01, \"average works. Now set prediction = average(neighbours).\"",
-    "solution": "neighbours = [28.085, 118.71, 69.723, 74.922]\n\ndef average(values):\n    return sum(values) / len(values)\n\nprediction = average(neighbours)\nprint(\"Predicted mass of germanium:\", round(prediction, 1))"
+    "md": "Finish the third line so that `prediction` is the average of the four masses.",
+    "starter": "neighbours = [28.1, 118.7, 69.7, 74.9]\ntotal = sum(neighbours)\nprediction = 0\n\nprint(\"Predicted mass of germanium:\", round(prediction, 2))",
+    "check": "assert abs(total - 291.4) < 0.01, \"Leave the first two lines as they were. The total should be 291.4.\"\nassert prediction != 0, \"To find an average, divide the total by how many numbers there are.\"\nassert abs(prediction - 72.85) < 0.01, \"There are four neighbours, so write prediction = total / 4.\"",
+    "solution": "neighbours = [28.1, 118.7, 69.7, 74.9]\ntotal = sum(neighbours)\nprediction = total / 4\n\nprint(\"Predicted mass of germanium:\", round(prediction, 2))"
    },
    {
     "t": "text",
-    "md": "You should get 72.9. The measured value is 72.6. A four-number average came within half a per cent of an element that was still hidden in a rock."
+    "md": "`sum` adds up a list, and `round(…, 2)` keeps two decimal places. The prediction is 72.85 and the measured value is 72.63. An average of four numbers came within half a per cent of an element that was still hidden in a rock."
    },
    {
     "t": "number",
@@ -183,23 +186,15 @@ const BOOK = [
     "unit": "electrons"
    },
    {
-    "t": "try",
-    "id": "alkali",
-    "md": "Write a function `find(symbol)` that searches `elements` and returns the matching dictionary. If nothing matches, return `None`.",
-    "starter": "def find(symbol):\n    for e in elements:\n        pass  # replace this line\n\nprint(find(\"Mg\"))",
-    "check": "assert find(\"Mg\") is not None, \"find('Mg') returned None. Inside the loop, compare e['symbol'] with symbol and return e when they match.\"\nassert find(\"Mg\")[\"z\"] == 12, \"find('Mg') returned the wrong element.\"\nassert find(\"Cl\")[\"mass\"] == 35.45, \"find('Cl') should reach the last element. Is there a return in the wrong place, stopping the loop early?\"\nassert find(\"Xx\") is None, \"An unknown symbol should give None.\"",
-    "solution": "def find(symbol):\n    for e in elements:\n        if e[\"symbol\"] == symbol:\n            return e\n    return None\n\nprint(find(\"Mg\"))"
-   },
-   {
     "t": "notebook",
-    "md": "**Go past calcium.** Real electrons fill subshells in the order 1s, 2s, 2p, 3s, 3p, 4s, 3d, 4p, with room for 2, 2, 6, 2, 6, 2, 10 and 6. Write `configuration(z)` that returns text such as `1s2 2s2 2p6 3s1`. Test it on iron (26). Then try chromium (24) and look up the real answer. Why does the simple rule fail there?",
-    "answer": "def configuration(z):\n    order = [(\"1s\", 2), (\"2s\", 2), (\"2p\", 6), (\"3s\", 2),\n             (\"3p\", 6), (\"4s\", 2), (\"3d\", 10), (\"4p\", 6)]\n    parts = []\n    for name, capacity in order:\n        n = min(z, capacity)\n        if n > 0:\n            parts.append(name + str(n))\n        z = z - n\n    return \" \".join(parts)\n\nprint(\"Fe\", configuration(26))\nprint(\"Cr\", configuration(24))\n# Real chromium is ... 3d5 4s1. Moving one 4s electron makes 3d half full,\n# which is slightly more stable. Copper (29) does something similar: 3d10 4s1."
+    "md": "**Go past calcium.** Real electrons fill subshells in the order 1s, 2s, 2p, 3s, 3p, 4s, 3d, 4p, with room for 2, 2, 6, 2, 6, 2, 10 and 6. Copy the shell program and change only its list. Test it on iron (26). Then try chromium (24) and look up the real answer. Why does the simple rule fail there?",
+    "answer": "electrons = 26\n\nfor room in [2, 2, 6, 2, 6, 2, 10, 6]:\n    placed = min(electrons, room)\n    print(\"This subshell gets\", placed)\n    electrons = electrons - placed\n\n# Iron is 1s2 2s2 2p6 3s2 3p6 4s2 3d6.\n# Real chromium ends in 3d5 4s1, not 3d4 4s2, because a half-full\n# 3d subshell is slightly more stable."
    }
   ],
   "title": "Atoms as data",
   "question": "How did Mendeleev describe an element nobody had found?",
   "chem": "Atomic number, mass, shells, periodic trends",
-  "python": "Variables, lists, dictionaries, for loops",
+  "python": "Printing, variables, lists, for loops, a first graph",
   "cbse": "Class XI, Unit 2 (Structure of Atom) and Unit 3 (Classification of Elements)",
   "colour": "#f6b81a",
   "substance": "sodium flame yellow",
@@ -210,7 +205,7 @@ const BOOK = [
   "blocks": [
    {
     "t": "text",
-    "md": "A common paracetamol tablet contains 500 mg of the drug, C~8~H~9~NO~2~. You cannot count the molecules, but you can weigh them. A mole is the bridge between the two: weigh out one molar mass of any substance and you have 6.022 × 10^23^ of its particles.\n\nSo the question becomes: what is the molar mass of C~8~H~9~NO~2~? By hand you read the formula, look up each atom, multiply and add. By the end of this chapter a program you wrote will do it for any formula, brackets included."
+    "md": "A common paracetamol tablet contains 500 mg of the drug, C~8~H~9~NO~2~. You cannot count the molecules, but you can weigh them. A mole is the bridge between the two: weigh out one molar mass of any substance and you have 6.022 × 10^23^ of its particles.\n\nSo the question becomes: what is the molar mass of C~8~H~9~NO~2~? By hand you read the formula, look up each atom, multiply and add. In this chapter Python does the arithmetic and you do the chemistry."
    },
    {
     "t": "figure",
@@ -222,80 +217,39 @@ const BOOK = [
    },
    {
     "t": "text",
-    "md": "## A formula is a string\n\nTo Python, `\"H2SO4\"` is five characters in a row. Each has a position, counted from 0, so `formula[0]` is the first character and `formula[4]` is the fifth."
+    "md": "## From atoms to grams\n\nA **mole** is a counting word, like a dozen, but for things as small as atoms. A dozen is 12 and a mole is 6.022 × 10^23^. That odd number was chosen so that one atom's mass in atomic mass units equals one mole's mass in grams. A water molecule has a mass of 18.02 u, so a mole of water weighs 18.02 g, less than four teaspoons.\n\nGive each atomic mass a name, and a molar mass is one line that looks just like the formula."
    },
    {
     "t": "run",
-    "id": "chars",
-    "code": "formula = \"H2SO4\"\n\nprint(\"Length:\", len(formula))\nprint(\"First character:\", formula[0])\n\nfor ch in formula:\n    if ch.isdigit():\n        print(ch, \"is a digit\")\n    elif ch.isupper():\n        print(ch, \"starts a new element\")"
-   },
-   {
-    "t": "figure",
-    "id": "ch02-string",
-    "no": "2.2",
-    "alt": "The characters H, 2, S, O and 4 in boxes numbered 0 to 4, beside a cobalt atom labelled Co and a carbon monoxide molecule labelled CO.",
-    "caption": "Left: H~2~SO~4~ as Python sees it. Right: why one lowercase letter matters.",
-    "h": 300
+    "id": "simple",
+    "code": "H = 1.008\nC = 12.011\nN = 14.007\nO = 15.999\n\nwater = 2*H + O\nparacetamol = 8*C + 9*H + N + 2*O\n\nprint(\"Water:\", round(water, 2), \"g/mol\")\nprint(\"Paracetamol:\", round(paracetamol, 2), \"g/mol\")"
    },
    {
     "t": "text",
-    "md": "The capital letter is what makes this possible. Chemists write cobalt as Co and carbon monoxide as CO, and a program can use the same rule: **a capital letter starts an element, a lowercase letter continues it, and digits say how many**.\n\n## Watch the parser work\n\nA **parser** is a program that reads text and works out its structure. Type a formula and step through it one move at a time."
-   },
-   {
-    "t": "sim",
-    "id": "parser",
-    "md": "Try Ca(OH)2. What happens to the counts inside the bracket when the parser reaches the 2?"
-   },
-   {
-    "t": "text",
-    "md": "## Reading simple formulas\n\nThis version has no brackets yet. A `while` loop suits it because we move forward by a different amount each time: one step for `H`, two for `Na`, more if there are digits."
-   },
-   {
-    "t": "run",
-    "id": "parse",
-    "code": "def count_atoms(formula):\n    \"\"\"Return a dictionary of atom counts, e.g. H2O gives {'H': 2, 'O': 1}.\"\"\"\n    counts = {}\n    i = 0\n    while i < len(formula):\n        # 1. read the element symbol\n        symbol = formula[i]\n        i += 1\n        while i < len(formula) and formula[i].islower():\n            symbol += formula[i]\n            i += 1\n        # 2. read the number after it, if there is one\n        digits = \"\"\n        while i < len(formula) and formula[i].isdigit():\n            digits += formula[i]\n            i += 1\n        number = int(digits) if digits else 1\n        # 3. add to the running total\n        counts[symbol] = counts.get(symbol, 0) + number\n    return counts\n\nprint(count_atoms(\"H2SO4\"))\nprint(count_atoms(\"CH3COOH\"))\nprint(count_atoms(\"CO\"), count_atoms(\"Co\"))"
-   },
-   {
-    "t": "text",
-    "md": "Follow it for `H2SO4`. At position 0 it reads `H`. No lowercase letter follows, but the digit `2` does, so it records 2 hydrogens. It then reads `S`, finds no digit, and records 1. Last it reads `O`, then `4`. The variable `i` is a finger moving along the text, and the outer loop stops when the finger runs off the end.\n\nLook at ethanoic acid, CH~3~COOH. Carbon and oxygen each appear twice and hydrogen appears in two places. `counts.get(symbol, 0)` means \"the total so far, or 0 if this is the first one\", so repeated elements add up."
+    "md": "**In plain words.** `*` means multiply. H~2~O has two hydrogens and one oxygen, so its mass is `2*H + O`. `round(water, 2)` keeps two decimal places."
    },
    {
     "t": "quiz",
-    "q": "What would go wrong if line 3 of the method were `counts[symbol] = number`?",
+    "q": "Which line gives the molar mass of ethanoic acid, CH~3~COOH?",
     "options": [
      {
       "ok": false,
-      "text": "Nothing, it is a shorter way to write the same thing"
+      "text": "`C + 3*H + C + O`"
      },
      {
       "ok": false,
-      "text": "Every element would count as 1"
+      "text": "`2*C + 3*H + 2*O`"
      },
      {
       "ok": true,
-      "text": "CH3COOH would give 1 hydrogen instead of 4"
+      "text": "`2*C + 4*H + 2*O`"
      },
      {
       "ok": false,
-      "text": "Python would stop with a KeyError"
+      "text": "`C + 4*H + O`"
      }
     ],
-    "why": "Each new H would *replace* the old total. The last hydrogen has no number after it, so the answer would be 1. Bugs like this are dangerous because the program still runs and prints a believable answer."
-   },
-   {
-    "t": "text",
-    "md": "## From atoms to grams\n\nA **mole** is a counting word, like a dozen, but for things as small as atoms. A dozen is 12 and a mole is 6.022 × 10^23^. That odd number was chosen so that one atom's mass in atomic mass units equals one mole's mass in grams. A water molecule has a mass of 18.02 u, so a mole of water weighs 18.02 g, less than four teaspoons.\n\nNow multiply each count by its atomic mass and add. The masses are in grams per mole."
-   },
-   {
-    "t": "run",
-    "id": "mass",
-    "code": "MASS = {\"H\": 1.008, \"C\": 12.011, \"N\": 14.007, \"O\": 15.999, \"Na\": 22.990,\n        \"Mg\": 24.305, \"Al\": 26.982, \"P\": 30.974, \"S\": 32.06, \"Cl\": 35.45,\n        \"K\": 39.098, \"Ca\": 40.078, \"Fe\": 55.845, \"Cu\": 63.546, \"Zn\": 65.38,\n        \"Br\": 79.904, \"Ag\": 107.868, \"I\": 126.904, \"Ba\": 137.327}\n\ndef molar_mass(formula):\n    total = 0\n    for symbol, number in count_atoms(formula).items():\n        total += MASS[symbol] * number\n    return total\n\nfor f in [\"H2O\", \"NaCl\", \"H2SO4\", \"C8H9NO2\"]:\n    print(f\"{f:10} {molar_mass(f):8.2f} g/mol\")"
-   },
-   {
-    "t": "note",
-    "kind": "python",
-    "title": "f-strings",
-    "md": "An `f` before the quotes lets you put values inside `{ }`. After a colon you choose the format: `:8.2f` means \"8 characters wide, 2 decimal places\", which is what lines the numbers up."
+    "why": "Count every atom in the formula, wherever it stands. Carbon appears twice, oxygen twice, and hydrogen 3 + 1 = 4 times."
    },
    {
     "t": "text",
@@ -304,7 +258,7 @@ const BOOK = [
    {
     "t": "figure",
     "id": "ch02-bridge",
-    "no": "2.3",
+    "no": "2.2",
     "alt": "Three boxes, grams, moles and particles, joined by arrows. Divide by molar mass to go from grams to moles, multiply by 6.022 times 10 to the 23 to go from moles to particles, and reverse each step to come back.",
     "caption": "Moles stand in the middle, so every conversion passes through them.",
     "h": 280
@@ -312,11 +266,11 @@ const BOOK = [
    {
     "t": "run",
     "id": "tablet",
-    "code": "AVOGADRO = 6.022e23\n\nmass_g = 500 / 1000                      # 500 mg in grams\nmoles = mass_g / molar_mass(\"C8H9NO2\")\nmolecules = moles * AVOGADRO\n\nprint(f\"Moles:     {moles:.5f}\")\nprint(f\"Molecules: {molecules:.2e}\")\nprint(f\"Per person on Earth: {molecules / 8.2e9:.1e}\")"
+    "code": "grams = 0.500\nmoles = grams / paracetamol\nmolecules = moles * 6.022e23\n\nprint(\"Moles:\", round(moles, 5))\nprint(\"Molecules:\", molecules)"
    },
    {
     "t": "text",
-    "md": "About 2 × 10^21^ molecules. Shared among everyone alive, each person would receive more than two hundred billion from a single tablet."
+    "md": "**In plain words.** Divide grams by the molar mass to get moles, then multiply by the Avogadro constant to get molecules. Python writes 6.022 × 10^23^ as `6.022e23`. In the answer, `e+21` means \"times 10^21^\".\n\nOne tablet holds about 2 × 10^21^ molecules. Shared among everyone alive, each person would receive more than two hundred billion."
    },
    {
     "t": "number",
@@ -328,15 +282,32 @@ const BOOK = [
    },
    {
     "t": "text",
-    "md": "## Percentage composition\n\nFarmers buy nitrogen, not urea. Which fertiliser gives more nitrogen per kilogram: urea, CO(NH~2~)~2~, or ammonium nitrate, NH~4~NO~3~? Written without brackets, urea is CON2H4.\n\nPercentage composition asks what share of the mass belongs to one element. One mole of urea weighs 60.06 g, and its two nitrogen atoms account for 2 × 14.007 = 28.01 g of that. The share is 28.01 ÷ 60.06 × 100 = 46.6 %."
+    "md": "## Brackets in a formula\n\nIn Ca(OH)~2~ the 2 belongs to everything inside the bracket: one calcium, two oxygens and two hydrogens. Python's own brackets do the same job."
+   },
+   {
+    "t": "run",
+    "id": "brackets",
+    "code": "Ca = 40.078\nS = 32.06\n\ncalcium_hydroxide = Ca + 2*(O + H)\nammonium_sulphate = 2*(N + 4*H) + S + 4*O\n\nprint(\"Ca(OH)2:\", round(calcium_hydroxide, 2))\nprint(\"(NH4)2SO4:\", round(ammonium_sulphate, 2))"
+   },
+   {
+    "t": "try",
+    "id": "hydrate",
+    "md": "Blue copper sulphate is CuSO~4~·5H~2~O. The dot means \"plus\": five water molecules sit in the crystal beside each CuSO~4~. Finish the last calculation.",
+    "starter": "Cu = 63.546\ncopper_sulphate = Cu + S + 4*O\nblue_crystal = copper_sulphate\n\nprint(\"Blue crystals:\", round(blue_crystal, 2), \"g/mol\")",
+    "check": "assert abs(copper_sulphate - 159.60) < 0.1, \"Leave copper_sulphate as it was, 159.60 g/mol.\"\nassert abs(blue_crystal - 249.68) < 0.1, \"blue_crystal should be about 249.68. Add 5*water to copper_sulphate.\"",
+    "solution": "Cu = 63.546\ncopper_sulphate = Cu + S + 4*O\nblue_crystal = copper_sulphate + 5*water\n\nprint(\"Blue crystals:\", round(blue_crystal, 2), \"g/mol\")"
+   },
+   {
+    "t": "text",
+    "md": "## Percentage composition\n\nFarmers buy nitrogen, not urea. Which fertiliser gives more nitrogen per kilogram: urea, CO(NH~2~)~2~, or ammonium nitrate, NH~4~NO~3~? Percentage composition asks what share of the mass belongs to one element. One mole of urea weighs 60.06 g, and its two nitrogen atoms account for 2 × 14.007 = 28.01 g of that. The share is 28.01 ÷ 60.06 × 100 = 46.6 %."
    },
    {
     "t": "try",
     "id": "percent",
-    "md": "Write `percent(formula, symbol)` that returns the percentage by mass of one element in a compound. Use `count_atoms`, `MASS` and `molar_mass`.",
-    "starter": "def percent(formula, symbol):\n    # mass of that element / mass of whole compound * 100\n    return 0\n\nprint(\"Urea:\", round(percent(\"CON2H4\", \"N\"), 1), \"% N\")\nprint(\"Ammonium nitrate:\", round(percent(\"NH4NO3\", \"N\"), 1), \"% N\")",
-    "check": "assert abs(percent(\"H2O\", \"O\") - 88.81) < 0.05, \"percent('H2O', 'O') should be about 88.8.\"\nassert abs(percent(\"H2O\", \"H\") - 11.19) < 0.05, \"percent('H2O', 'H') should be about 11.2. Did you multiply the atomic mass by the number of atoms?\"\nassert abs(percent(\"CON2H4\", \"N\") - 46.65) < 0.05, \"Urea should be about 46.6 % nitrogen.\"",
-    "solution": "def percent(formula, symbol):\n    number = count_atoms(formula)[symbol]\n    return MASS[symbol] * number / molar_mass(formula) * 100\n\nprint(\"Urea:\", round(percent(\"CON2H4\", \"N\"), 1), \"% N\")\nprint(\"Ammonium nitrate:\", round(percent(\"NH4NO3\", \"N\"), 1), \"% N\")"
+    "md": "The program works for urea. Finish the last calculation for ammonium nitrate, NH~4~NO~3~.",
+    "starter": "urea = C + O + 2*(N + 2*H)\nurea_percent = 2*N / urea * 100\nprint(\"Urea:\", round(urea_percent, 1), \"% nitrogen\")\n\nnitrate = 2*N + 4*H + 3*O\nnitrate_percent = 0\nprint(\"Ammonium nitrate:\", round(nitrate_percent, 1), \"% nitrogen\")",
+    "check": "assert abs(urea_percent - 46.65) < 0.05, \"Leave the urea lines as they were.\"\nassert abs(nitrate_percent - 35.0) < 0.05, \"It should be about 35.0. Ammonium nitrate also has two nitrogens: copy the urea line and change the name.\"",
+    "solution": "urea = C + O + 2*(N + 2*H)\nurea_percent = 2*N / urea * 100\nprint(\"Urea:\", round(urea_percent, 1), \"% nitrogen\")\n\nnitrate = 2*N + 4*H + 3*O\nnitrate_percent = 2*N / nitrate * 100\nprint(\"Ammonium nitrate:\", round(nitrate_percent, 1), \"% nitrogen\")"
    },
    {
     "t": "text",
@@ -345,20 +316,45 @@ const BOOK = [
    {
     "t": "figure",
     "id": "ch02-fertiliser",
-    "no": "2.4",
+    "no": "2.3",
     "alt": "Structures of urea and of the ammonium and nitrate ions, with bars showing 47 percent and 35 percent nitrogen by mass.",
     "caption": "Each contains two nitrogen atoms, but urea carries less extra mass with them.",
     "h": 330
    },
    {
-    "t": "note",
-    "kind": "exam",
-    "title": "Exam link",
-    "md": "Empirical formula questions run this calculation backwards. Divide each percentage by the atomic mass, then divide every result by the smallest. If you get 1.5, multiply everything by 2. The Lab Notebook asks you to automate it."
+    "t": "text",
+    "md": "## Let a loop do the adding\n\nFor many elements it is tidier to keep the masses together. A **dictionary** stores values under names, as a real dictionary stores meanings under words. Curly brackets hold it, and `mass[\"C\"]` looks up carbon."
+   },
+   {
+    "t": "run",
+    "id": "dictionary",
+    "code": "mass = {\"H\": 1.008, \"C\": 12.011, \"N\": 14.007, \"O\": 15.999}\natoms = {\"C\": 8, \"H\": 9, \"N\": 1, \"O\": 2}\n\ntotal = 0\nfor element in atoms:\n    total = total + atoms[element] * mass[element]\n    print(\"After\", element, \"the total is\", round(total, 2))"
    },
    {
     "t": "text",
-    "md": "## Brackets need a stack\n\n`Ca(OH)2` breaks our parser, because the 2 belongs to everything inside the bracket. The fix is to start a fresh count at `(` and, at `)`, multiply it and pour it into the count underneath. A pile where you only touch the top item is called a **stack**."
+    "md": "**In plain words.** `mass` is your data table and `atoms` is the formula of paracetamol. The loop visits C, H, N and O in turn. Each time it multiplies \"how many\" by \"how heavy\" and adds the result to `total`, exactly as you would on paper. For another compound, change only the `atoms` line.\n\n## How a computer reads a formula\n\nTo Python, `\"H2SO4\"` is just five characters in a row. Each has a position, counted from 0, so `formula[0]` is the first."
+   },
+   {
+    "t": "run",
+    "id": "chars",
+    "code": "formula = \"H2SO4\"\n\nprint(\"First character:\", formula[0])\nfor character in formula:\n    print(character)"
+   },
+   {
+    "t": "figure",
+    "id": "ch02-string",
+    "no": "2.4",
+    "alt": "The characters H, 2, S, O and 4 in boxes numbered 0 to 4, beside a cobalt atom labelled Co and a carbon monoxide molecule labelled CO.",
+    "caption": "Left: H~2~SO~4~ as Python sees it. Right: why one lowercase letter matters.",
+    "h": 300
+   },
+   {
+    "t": "text",
+    "md": "Chemists follow a rule that a computer can follow too: **a capital letter starts an element, a small letter continues it, and a digit says how many**. A program that uses the rule is called a **parser**. You do not have to write one. Type a formula and watch one work."
+   },
+   {
+    "t": "sim",
+    "id": "parser",
+    "md": "Try Ca(OH)2. What happens to the counts inside the bracket when the parser reaches the 2?"
    },
    {
     "t": "figure",
@@ -369,32 +365,21 @@ const BOOK = [
     "h": 290
    },
    {
-    "t": "run",
-    "id": "stack",
-    "code": "def count_atoms(formula):\n    stack = [{}]\n    i = 0\n    while i < len(formula):\n        ch = formula[i]\n        i += 1\n        if ch == \"(\":\n            stack.append({})            # start a fresh count\n            continue\n        if ch == \")\":\n            group = stack.pop()         # finished with this bracket\n        else:\n            while i < len(formula) and formula[i].islower():\n                ch += formula[i]\n                i += 1\n            group = {ch: 1}\n        digits = \"\"\n        while i < len(formula) and formula[i].isdigit():\n            digits += formula[i]\n            i += 1\n        number = int(digits) if digits else 1\n        for symbol, n in group.items():\n            stack[-1][symbol] = stack[-1].get(symbol, 0) + n * number\n    return stack[0]\n\nfor f in [\"Ca(OH)2\", \"(NH4)2SO4\", \"K4Fe(CN)6\"]:\n    print(f\"{f:10} {molar_mass(f):7.2f}  {count_atoms(f)}\")"
-   },
-   {
-    "t": "text",
-    "md": "Notice that `molar_mass` now handles brackets too, although you did not touch it. It calls `count_atoms`, and you improved `count_atoms`. This is the main reason programmers split work into functions."
-   },
-   {
-    "t": "try",
-    "id": "hydrate",
-    "md": "Blue copper sulphate is CuSO~4~·5H~2~O. The dot means \"plus\". Write `hydrate_mass(salt, waters)` so that `hydrate_mass(\"CuSO4\", 5)` gives the molar mass of the whole crystal.",
-    "starter": "def hydrate_mass(salt, waters):\n    return 0\n\nprint(round(hydrate_mass(\"CuSO4\", 5), 2))",
-    "check": "assert abs(hydrate_mass(\"CuSO4\", 0) - 159.6) < 0.1, \"With 0 waters the answer should be the mass of CuSO4 alone, 159.60.\"\nassert abs(hydrate_mass(\"CuSO4\", 5) - 249.68) < 0.1, \"hydrate_mass('CuSO4', 5) should be about 249.68. Add 5 times the mass of H2O.\"\nassert abs(hydrate_mass(\"Na2CO3\", 10) - 286.14) < 0.1, \"Washing soda, Na2CO3 with 10 waters, should be about 286.14. Did you use the waters value?\"",
-    "solution": "def hydrate_mass(salt, waters):\n    return molar_mass(salt) + waters * molar_mass(\"H2O\")\n\nprint(round(hydrate_mass(\"CuSO4\", 5), 2))"
+    "t": "note",
+    "kind": "exam",
+    "title": "Exam link",
+    "md": "Empirical formula questions run percentage composition backwards. Divide each percentage by the atomic mass, then divide every result by the smallest. If you get 1.5, multiply everything by 2. The Lab Notebook asks you to try it."
    },
    {
     "t": "notebook",
-    "md": "**Work backwards.** A compound is 40.0 % carbon, 6.7 % hydrogen and 53.3 % oxygen by mass. Write a program that finds its empirical formula. Its molar mass is 180 g/mol: what is the molecular formula, and what might the substance be?",
-    "answer": "percentages = {\"C\": 40.0, \"H\": 6.7, \"O\": 53.3}\n\nmoles = {s: p / MASS[s] for s, p in percentages.items()}\nsmallest = min(moles.values())\n\n# Try multiplying by 1, 2, 3... until every ratio is close to a whole number\nfor k in range(1, 7):\n    ratios = {s: n / smallest * k for s, n in moles.items()}\n    if all(abs(r - round(r)) < 0.1 for r in ratios.values()):\n        break\n\nempirical = {s: round(r) for s, r in ratios.items()}\nunit = sum(MASS[s] * n for s, n in empirical.items())\ntimes = round(180 / unit)\nprint(\"Empirical:\", empirical, \" unit mass\", round(unit, 1))\nprint(\"Molecular:\", {s: n * times for s, n in empirical.items()})\n# CH2O, six times over, is C6H12O6. Glucose and fructose both fit."
+    "md": "**Work backwards.** A compound is 40.0 % carbon, 6.7 % hydrogen and 53.3 % oxygen by mass. Find its empirical formula with a short program. Its molar mass is 180 g/mol: what is the molecular formula, and what might the substance be?",
+    "answer": "carbon = 40.0 / 12.011\nhydrogen = 6.7 / 1.008\noxygen = 53.3 / 15.999\nsmallest = min(carbon, hydrogen, oxygen)\n\nprint(\"C\", round(carbon / smallest, 1))\nprint(\"H\", round(hydrogen / smallest, 1))\nprint(\"O\", round(oxygen / smallest, 1))\n\nunit = 12.011 + 2*1.008 + 15.999\nprint(\"CH2O units in the molecule:\", round(180 / unit))\n# CH2O, six times over, is C6H12O6. Glucose and fructose both fit."
    }
   ],
   "title": "The molar mass machine",
   "question": "How many molecules are in one paracetamol tablet?",
   "chem": "Chemical formulas, moles, Avogadro constant, percentage composition",
-  "python": "Strings, indexing, while loops, functions",
+  "python": "Naming values, rounding, dictionaries",
   "cbse": "Class XI, Unit 1 (Some Basic Concepts of Chemistry)",
   "colour": "#1f7fd1",
   "substance": "copper sulphate blue",
@@ -434,25 +419,37 @@ const BOOK = [
    },
    {
     "t": "text",
-    "md": "You probably fixed carbon first, then hydrogen, then oxygen. That is a good human strategy. A computer has a different strength: it can try every possibility without getting bored.\n\n## Checking an equation\n\nWe need the atom counter from Chapter 2. Here is a shorter version that uses a **regular expression**, a pattern for matching text. `[A-Z][a-z]*` means \"a capital followed by any lowercase letters\"."
+    "md": "You probably fixed carbon first, then hydrogen, then oxygen. That is a good human strategy. A computer has a different strength: it can try every possibility without getting bored.\n\n## Checking an equation\n\nIs CH~4~ + 2 O~2~ → CO~2~ + 2 H~2~O balanced? Count each element on both sides and ask Python whether the two counts are equal."
    },
    {
     "t": "run",
-    "id": "atoms",
-    "code": "import re\n\ndef count_atoms(formula):\n    \"\"\"Atom counts for a formula without brackets.\"\"\"\n    counts = {}\n    for symbol, digits in re.findall(r\"([A-Z][a-z]*)(\\d*)\", formula):\n        counts[symbol] = counts.get(symbol, 0) + int(digits or 1)\n    return counts\n\ndef side_total(formulas, coefficients):\n    \"\"\"Total atoms on one side of an equation.\"\"\"\n    total = {}\n    for formula, k in zip(formulas, coefficients):\n        for symbol, n in count_atoms(formula).items():\n            total[symbol] = total.get(symbol, 0) + k * n\n    return total\n\nleft = side_total([\"CH4\", \"O2\"], [1, 2])\nright = side_total([\"CO2\", \"H2O\"], [1, 2])\nprint(\"Left: \", left)\nprint(\"Right:\", right)\nprint(\"Balanced?\", left == right)"
+    "id": "check",
+    "code": "carbon_left = 1\ncarbon_right = 1\nprint(\"Carbon:\", carbon_left == carbon_right)\n\nhydrogen_left = 4\nhydrogen_right = 2 * 2\nprint(\"Hydrogen:\", hydrogen_left == hydrogen_right)\n\noxygen_left = 2 * 2\noxygen_right = 2 + 2 * 1\nprint(\"Oxygen:\", oxygen_left == oxygen_right)"
    },
    {
     "t": "text",
-    "md": "`count_atoms` counts one molecule. `side_total` multiplies that count by the coefficient `k` and adds up everything on one side. `zip` pairs each formula with its own coefficient, as a zip fastener joins two rows of teeth.\n\n`==` asks a question, and `=` gives an order. Two dictionaries are equal when they hold the same keys with the same values, whatever the order.\n\n## Brute force\n\nNow let the computer try everything from 1 to 6 for each coefficient. Four substances need four loops, one inside another."
+    "md": "**In plain words.** One `=` stores a value. Two of them, `==`, ask a question: \"are these equal?\" Python answers `True` or `False`. For the oxygen on the right, count 2 atoms in CO~2~ and 1 in each of the two waters."
+   },
+   {
+    "t": "try",
+    "id": "rust",
+    "md": "Iron rusts: Fe + O~2~ → Fe~2~O~3~. Change the first three numbers until both lines say `True`.",
+    "starter": "iron = 1\noxygen = 1\nrust = 1\n\nprint(\"Iron:\", iron == 2 * rust)\nprint(\"Oxygen:\", 2 * oxygen == 3 * rust)",
+    "check": "assert iron == 2 * rust, \"Iron does not match yet. Each Fe2O3 needs two Fe atoms.\"\nassert 2 * oxygen == 3 * rust, \"Oxygen does not match yet. Try rust = 2, so that the oxygen atoms come to 6.\"\nassert (iron, oxygen, rust) == (4, 3, 2), \"Both sides match, but use the smallest whole numbers.\"",
+    "solution": "iron = 4\noxygen = 3\nrust = 2\n\nprint(\"Iron:\", iron == 2 * rust)\nprint(\"Oxygen:\", 2 * oxygen == 3 * rust)"
+   },
+   {
+    "t": "text",
+    "md": "## Let the computer search\n\nNow balance propane: C~3~H~8~ + *b* O~2~ → *c* CO~2~ + *d* H~2~O. We need *b*, *c* and *d*. Python can try every number from 1 to 10 for each. That takes one loop for each letter, with one loop inside another."
    },
    {
     "t": "run",
-    "id": "brute",
-    "code": "def balance_four(a, b, c, d, limit=6):\n    \"\"\"Balance  a + b -> c + d  by trying every combination.\"\"\"\n    tries = 0\n    for i in range(1, limit + 1):\n        for j in range(1, limit + 1):\n            for k in range(1, limit + 1):\n                for m in range(1, limit + 1):\n                    tries += 1\n                    if side_total([a, b], [i, j]) == side_total([c, d], [k, m]):\n                        return (i, j, k, m), tries\n    return None, tries\n\nanswer, tries = balance_four(\"C3H8\", \"O2\", \"CO2\", \"H2O\")\nprint(\"Propane:\", answer, \"after\", tries, \"tries\")"
+    "id": "search",
+    "code": "for b in range(1, 11):\n    for c in range(1, 11):\n        for d in range(1, 11):\n            if 3 == c and 8 == 2*d and 2*b == 2*c + d:\n                print(\"b =\", b, \" c =\", c, \" d =\", d)"
    },
    {
     "t": "text",
-    "md": "The loops work like the wheels of a number lock. The innermost, `m`, turns fastest. When it has gone from 1 to 6, `k` moves on by one and `m` starts again. The moment the two sides match, `return` leaves all four loops at once."
+    "md": "**In plain words.** `range(1, 11)` counts 1, 2, 3 up to 10. It stops just before the last number. The line with `if` checks carbon, then hydrogen, then oxygen, and `and` means that all three must be true. Only then does Python print. The loops turn like the wheels of a number lock: `d` runs through all its values before `c` moves on by one.\n\nPython tried 10 × 10 × 10 = 1000 combinations and found one that fits: C~3~H~8~ + 5 O~2~ → 3 CO~2~ + 4 H~2~O. Trying everything is called **brute force**.\n\nOne propane needs five oxygens. Air is only about 21 % oxygen, so each litre of propane needs roughly 5 ÷ 0.21 ≈ 24 litres of air. Block the air holes and you no longer have it."
    },
    {
     "t": "figure",
@@ -463,12 +460,8 @@ const BOOK = [
     "h": 250
    },
    {
-    "t": "text",
-    "md": "One propane needs five oxygens. Air is only about 21 % oxygen, so each litre of propane needs roughly 5 ÷ 0.21 ≈ 24 litres of air. Block the air holes and you no longer have it."
-   },
-   {
     "t": "quiz",
-    "q": "With 4 substances and coefficients from 1 to 6 there are 6 × 6 × 6 × 6 = 1296 combinations. How many are there for 6 substances with coefficients up to 20?",
+    "q": "With 3 unknown numbers from 1 to 10 there are 1000 combinations. How many are there for 6 unknown numbers from 1 to 20?",
     "options": [
      {
       "ok": false,
@@ -476,7 +469,7 @@ const BOOK = [
      },
      {
       "ok": false,
-      "text": "46 656"
+      "text": "8000"
      },
      {
       "ok": true,
@@ -492,19 +485,14 @@ const BOOK = [
    {
     "t": "try",
     "id": "butane",
-    "md": "The other half of cooking gas is butane, C~4~H~10~. Use `balance_four` to find its coefficients and store them in `butane`. If you get `None`, think about the `limit`.",
-    "starter": "butane, tries = balance_four(\"C4H10\", \"O2\", \"CO2\", \"H2O\")\nprint(butane)",
-    "check": "assert butane is not None, \"No answer was found. The coefficients are larger than 6, so pass a bigger limit, such as limit=15.\"\nassert tuple(butane) == (2, 13, 8, 10), \"Not balanced with the smallest whole numbers yet.\"",
-    "solution": "butane, tries = balance_four(\"C4H10\", \"O2\", \"CO2\", \"H2O\", limit=15)\nprint(butane, \"after\", tries, \"tries\")"
+    "md": "The other half of cooking gas is butane: *a* C~4~H~10~ + *b* O~2~ → *c* CO~2~ + *d* H~2~O. The `if` line below is still the one for propane. Change **two numbers** in it.",
+    "starter": "answer = 0\nfor a in range(1, 4):\n    for b in range(1, 14):\n        for c in range(1, 14):\n            for d in range(1, 14):\n                if 3*a == c and 8*a == 2*d and 2*b == 2*c + d:\n                    answer = [a, b, c, d]\nprint(answer)",
+    "check": "assert answer != [2, 10, 6, 8], \"That is still propane. Butane has 4 carbons and 10 hydrogens, so change 3*a and 8*a.\"\nassert answer == [2, 13, 8, 10], \"Not yet. The conditions should be 4*a == c and 10*a == 2*d. Leave the oxygen part as it was.\"",
+    "solution": "answer = 0\nfor a in range(1, 4):\n    for b in range(1, 14):\n        for c in range(1, 14):\n            for d in range(1, 14):\n                if 4*a == c and 10*a == 2*d and 2*b == 2*c + d:\n                    answer = [a, b, c, d]\nprint(answer)"
    },
    {
     "t": "text",
-    "md": "## A cleverer way: algebra\n\nWrite a letter for each unknown coefficient: *a* C~3~H~8~ + *b* O~2~ → *c* CO~2~ + *d* H~2~O. Each element gives one equation:\n\n- Carbon: 3*a* = *c*\n- Hydrogen: 8*a* = 2*d*\n- Oxygen: 2*b* = 2*c* + *d*\n\nSet *a* = 1 and the rest follow: *c* = 3, *d* = 4, *b* = 5. There was no searching at all. Python can do this for any reaction if we store the equations as a grid of numbers, called a **matrix**, with one row per element and one column per substance. Products get a minus sign, so that each row must add up to zero."
-   },
-   {
-    "t": "run",
-    "id": "matrix",
-    "code": "def make_matrix(reactants, products):\n    substances = reactants + products\n    symbols = []\n    for s in substances:\n        for symbol in count_atoms(s):\n            if symbol not in symbols:\n                symbols.append(symbol)\n    rows = []\n    for symbol in symbols:\n        row = []\n        for s in substances:\n            sign = 1 if s in reactants else -1\n            row.append(sign * count_atoms(s).get(symbol, 0))\n        rows.append(row)\n    return symbols, rows\n\nsymbols, rows = make_matrix([\"C3H8\", \"O2\"], [\"CO2\", \"H2O\"])\nfor symbol, row in zip(symbols, rows):\n    print(symbol, row)"
+    "md": "The balanced equation is 2 C~4~H~10~ + 13 O~2~ → 8 CO~2~ + 10 H~2~O.\n\n## A cleverer way: algebra\n\nYou can also reason it out. Write a letter for each unknown coefficient: *a* C~3~H~8~ + *b* O~2~ → *c* CO~2~ + *d* H~2~O. Each element gives one equation:\n\n- Carbon: 3*a* = *c*\n- Hydrogen: 8*a* = 2*d*\n- Oxygen: 2*b* = 2*c* + *d*"
    },
    {
     "t": "figure",
@@ -516,30 +504,16 @@ const BOOK = [
    },
    {
     "t": "text",
-    "md": "Compare each row with the equations above. The carbon row, `[3, 0, -1, 0]`, says 3*a* − *c* = 0.\n\n## Solving the grid\n\nThis is the elimination method you use for simultaneous equations in maths. Use one row to remove an unknown from all the others, then move on to the next row. `Fraction` keeps exact values such as 1/3, so there are no rounding errors."
+    "md": "Set *a* = 1 and the rest follow, one after another."
    },
    {
     "t": "run",
-    "id": "solve",
-    "code": "from fractions import Fraction\nfrom math import gcd\n\ndef balance(reactants, products):\n    symbols, rows = make_matrix(reactants, products)\n    rows = [[Fraction(v) for v in row] for row in rows]\n    n = len(reactants) + len(products)\n    pivots = []                       # columns already solved for\n    r = 0\n    for col in range(n):\n        # find a row, from r downward, that uses this unknown\n        for i in range(r, len(rows)):\n            if rows[i][col] != 0:\n                break\n        else:\n            continue                  # none: this unknown is free\n        rows[r], rows[i] = rows[i], rows[r]\n        rows[r] = [v / rows[r][col] for v in rows[r]]\n        for i in range(len(rows)):\n            if i != r:\n                factor = rows[i][col]\n                rows[i] = [x - factor * y for x, y in zip(rows[i], rows[r])]\n        pivots.append(col)\n        r += 1\n        if r == len(rows):\n            break\n    if len(pivots) != n - 1:\n        return None                   # no single answer\n    # set the last (free) coefficient to 1 and read off the others\n    free = [c for c in range(n) if c not in pivots][0]\n    values = [Fraction(0)] * n\n    values[free] = Fraction(1)\n    for row, col in zip(rows, pivots):\n        values[col] = -row[free]\n    # turn fractions into the smallest whole numbers\n    bottom = 1\n    for v in values:\n        bottom = bottom * v.denominator // gcd(bottom, v.denominator)\n    return [int(v * bottom) for v in values]\n\nprint(balance([\"C3H8\", \"O2\"], [\"CO2\", \"H2O\"]))\nprint(balance([\"Fe2O3\", \"CO\"], [\"Fe\", \"CO2\"]))\nprint(balance([\"KMnO4\", \"HCl\"], [\"KCl\", \"MnCl2\", \"H2O\", \"Cl2\"]))"
+    "id": "algebra",
+    "code": "a = 1\nc = 3 * a\nd = 8 * a / 2\nb = (2 * c + d) / 2\n\nprint(\"a =\", a, \" b =\", b, \" c =\", c, \" d =\", d)"
    },
    {
     "t": "text",
-    "md": "The program is longer than usual, but it has only three stages. First it picks one unknown at a time and clears it from every other row. Then it sets the one unknown that is left to 1 and reads off the rest. Last, it multiplies away any fractions, because you cannot have a third of a molecule.\n\nThe last one is the laboratory preparation of chlorine: 2 KMnO~4~ + 16 HCl → 2 KCl + 2 MnCl~2~ + 8 H~2~O + 5 Cl~2~. It takes several minutes by hand and brute force would crawl through millions of combinations. Algebra finds it almost instantly."
-   },
-   {
-    "t": "note",
-    "kind": "note",
-    "title": "When there is no single answer",
-    "md": "Some equations have more than one independent solution, because two separate reactions are mixed together. Others have none, because something is missing. `balance` returns `None` in these cases. A good program says when it cannot answer."
-   },
-   {
-    "t": "try",
-    "id": "pretty",
-    "md": "Turn numbers into chemistry. Write `show(reactants, products)` that returns text such as `C3H8 + 5 O2 -> 3 CO2 + 4 H2O`. Leave out a coefficient of 1.",
-    "starter": "def show(reactants, products):\n    numbers = balance(reactants, products)\n    parts = []\n    for k, formula in zip(numbers, reactants + products):\n        parts.append(f\"{k} {formula}\")\n    left = \" + \".join(parts[:len(reactants)])\n    right = \" + \".join(parts[len(reactants):])\n    return left + \" -> \" + right\n\nprint(show([\"C3H8\", \"O2\"], [\"CO2\", \"H2O\"]))",
-    "check": "r = show([\"C3H8\", \"O2\"], [\"CO2\", \"H2O\"])\nassert \"1 C3H8\" not in r, \"Nearly there. When k is 1, append the formula alone.\"\nassert r == \"C3H8 + 5 O2 -> 3 CO2 + 4 H2O\", \"Expected C3H8 + 5 O2 -> 3 CO2 + 4 H2O but got \" + r\nassert show([\"H2\", \"O2\"], [\"H2O\"]) == \"2 H2 + O2 -> 2 H2O\", \"Check H2 + O2: expected 2 H2 + O2 -> 2 H2O\"",
-    "solution": "def show(reactants, products):\n    numbers = balance(reactants, products)\n    parts = []\n    for k, formula in zip(numbers, reactants + products):\n        parts.append(formula if k == 1 else f\"{k} {formula}\")\n    left = \" + \".join(parts[:len(reactants)])\n    right = \" + \".join(parts[len(reactants):])\n    return left + \" -> \" + right\n\nprint(show([\"C3H8\", \"O2\"], [\"CO2\", \"H2O\"]))"
+    "md": "Four short lines did the work of a thousand guesses. Change 3 and 8 to 4 and 10 for butane, and *b* comes out as 6.5. You cannot use half a molecule in an equation, so double everything: 2, 13, 8, 10. Chemistry programs balance long equations with the same grid."
    },
    {
     "t": "number",
@@ -553,7 +527,7 @@ const BOOK = [
     "t": "note",
     "kind": "exam",
     "title": "Exam link",
-    "md": "Your program balances atoms. For ionic equations, such as MnO~4~^−^ with Fe^2+^ in acid, charge must balance as well. In the ion-electron method you balance each half-reaction, then make the electrons equal. The Lab Notebook shows that charge is one more row in the matrix."
+    "md": "For ionic equations, such as MnO~4~^−^ with Fe^2+^ in acid, charge must balance as well as atoms. In the ion-electron method you balance each half-reaction, then make the electrons equal. The Lab Notebook shows how to check your answer."
    },
    {
     "t": "figure",
@@ -565,14 +539,14 @@ const BOOK = [
    },
    {
     "t": "notebook",
-    "md": "**Balance the charge too.** Write a version for ions. Describe each species as a dictionary and add a `\"charge\"` entry, for example `{\"Mn\": 1, \"O\": 4, \"charge\": -1}` for MnO~4~^−^. Balance MnO~4~^−^ + Fe^2+^ + H^+^ → Mn^2+^ + Fe^3+^ + H~2~O. Which parts of the solver need to change? (Very few.)",
-    "answer": "species = {\n    \"MnO4-\": {\"Mn\": 1, \"O\": 4, \"charge\": -1},\n    \"Fe2+\": {\"Fe\": 1, \"charge\": 2},\n    \"H+\": {\"H\": 1, \"charge\": 1},\n    \"Mn2+\": {\"Mn\": 1, \"charge\": 2},\n    \"Fe3+\": {\"Fe\": 1, \"charge\": 3},\n    \"H2O\": {\"H\": 2, \"O\": 1},\n}\n\n# Only the counting step changes: look ions up instead of reading the text.\nold_count = count_atoms\ndef count_atoms(name):\n    return species[name] if name in species else old_count(name)\n\nprint(balance([\"MnO4-\", \"Fe2+\", \"H+\"], [\"Mn2+\", \"Fe3+\", \"H2O\"]))\n# [1, 5, 8, 1, 5, 4]: the charge row is balanced exactly like an element."
+    "md": "**Check the charge too.** For MnO~4~^−^ + 5 Fe^2+^ + 8 H^+^ → Mn^2+^ + 5 Fe^3+^ + 4 H~2~O, write a short program that adds up the charge on each side and compares the two. Then do the same for hydrogen and oxygen. Change the 5 in front of Fe^2+^ and Fe^3+^ to 4. Which check notices the mistake?",
+    "answer": "iron = 5\n\ncharge_left = -1 + iron * 2 + 8 * 1\ncharge_right = 2 + iron * 3\nprint(\"Charge:\", charge_left, charge_right, charge_left == charge_right)\n\nprint(\"Hydrogen:\", 8 == 4 * 2)\nprint(\"Oxygen:\", 4 == 4 * 1)\n# With iron = 4 every atom still matches, but the charges are 15 and 14.\n# Only the charge check notices."
    }
   ],
   "title": "Teaching Python to balance",
   "question": "Why does a gas stove burn blue on some days and yellow on others?",
   "chem": "Conservation of mass, balancing equations, combustion",
-  "python": "Functions, nested loops, lists of lists, algorithms",
+  "python": "True or false with ==, if, loops inside loops",
   "cbse": "Class XI, Unit 1 (stoichiometry) and Unit 7 (Redox Reactions)",
   "colour": "#ee6a24",
   "substance": "methyl orange",
@@ -622,7 +596,7 @@ const BOOK = [
    },
    {
     "t": "text",
-    "md": "A common mistake is to say that the limiting reagent is the one with fewer moles. Try 4 H~2~ and 3 O~2~: there is more hydrogen, yet hydrogen runs out first, because the reaction uses it twice as fast. Compare **moles ÷ coefficient**, not moles alone.\n\nThe coefficient says how many you need each time the reaction happens once. Dividing by it tells you how many times the reaction could happen before that reactant is gone. The smallest answer wins, because the reaction stops there."
+    "md": "A common mistake is to say that the limiting reagent is the one with fewer moles. Try 4 H~2~ and 3 O~2~: there is more hydrogen, yet hydrogen runs out first, because the reaction uses it twice as fast. Compare **moles ÷ coefficient**, not moles alone.\n\nThe coefficient says how many you need each time the reaction happens once. Call that one \"round\". Dividing by the coefficient tells you how many rounds are possible before that reactant is gone. The smallest answer wins, because the reaction stops there."
    },
    {
     "t": "figure",
@@ -634,25 +608,25 @@ const BOOK = [
    },
    {
     "t": "text",
-    "md": "## Asking questions with if"
+    "md": "## Asking questions with if\n\nA program can choose what to do. `if` asks a question, and the line pushed in under it runs only when the answer is yes."
    },
    {
     "t": "run",
     "id": "limiting",
-    "code": "M_FE2O3 = 159.69     # molar masses in g/mol\nM_AL = 26.982\nM_FE = 55.845\n\niron_oxide_g = 1000\naluminium_g = 300\n\nn_oxide = iron_oxide_g / M_FE2O3\nn_al = aluminium_g / M_AL\n\nprint(f\"Iron oxide: {n_oxide:.2f} mol, enough for {n_oxide / 1:.2f} rounds\")\nprint(f\"Aluminium:  {n_al:.2f} mol, enough for {n_al / 2:.2f} rounds\")\n\nif n_oxide / 1 < n_al / 2:\n    print(\"Iron oxide is limiting\")\nelif n_oxide / 1 > n_al / 2:\n    print(\"Aluminium is limiting\")\nelse:\n    print(\"A perfect mixture\")"
+    "code": "hydrogen = 4\noxygen = 3\n\nhydrogen_rounds = hydrogen / 2\noxygen_rounds = oxygen / 1\n\nif hydrogen_rounds < oxygen_rounds:\n    print(\"Hydrogen is limiting\")\nelif hydrogen_rounds > oxygen_rounds:\n    print(\"Oxygen is limiting\")\nelse:\n    print(\"A perfect mixture\")"
    },
    {
     "t": "text",
-    "md": "One \"round\" means the equation happening once: 1 mol of Fe~2~O~3~ with 2 mol of Al. Python tests each condition from the top and stops at the first true one. The indented line under it runs and the others are skipped. `elif` is short for \"else if\", and `else` catches whatever is left. Change the aluminium to 400 g and run it again.\n\n## A general solver\n\nThe thermite code works for one reaction. Put the reaction into dictionaries, and the same few lines work for all of them."
+    "md": "**In plain words.** `<` means \"is less than\" and `>` means \"is greater than\". `elif` is short for \"else if\": it asks a second question when the first answer was no. `else` catches whatever is left. Python takes the first line that fits and skips the others. Now give it 6 hydrogen and 3 oxygen. What will it say?\n\nThe number of rounds also tells you how much you make and how much is left over."
    },
    {
     "t": "run",
-    "id": "solver",
-    "code": "def react(have, need, make):\n    \"\"\"\n    have: moles you start with,  e.g. {\"H2\": 6, \"O2\": 5}\n    need: reactant coefficients, e.g. {\"H2\": 2, \"O2\": 1}\n    make: product coefficients,  e.g. {\"H2O\": 2}\n    \"\"\"\n    rounds = {r: have[r] / need[r] for r in need}\n    limiting = min(rounds, key=rounds.get)\n    n = rounds[limiting]\n    left = {r: have[r] - n * need[r] for r in need}\n    made = {p: n * make[p] for p in make}\n    return limiting, left, made\n\nlimiting, left, made = react({\"H2\": 6, \"O2\": 5}, {\"H2\": 2, \"O2\": 1}, {\"H2O\": 2})\nprint(\"Limiting:\", limiting)\nprint(\"Left over:\", left)\nprint(\"Made:\", made)"
+    "id": "made",
+    "code": "rounds = min(hydrogen / 2, oxygen / 1)\n\nprint(\"Water made:\", 2 * rounds)\nprint(\"Hydrogen left:\", hydrogen - 2 * rounds)\nprint(\"Oxygen left:\", oxygen - 1 * rounds)"
    },
    {
     "t": "text",
-    "md": "Check it against the simulation above. `min(rounds, key=rounds.get)` reads as \"the reactant whose number of rounds is smallest\"."
+    "md": "`min` picks the smaller number of rounds. Each round uses 2 hydrogens and 1 oxygen and makes 2 waters, so the three `print` lines come straight from the equation."
    },
    {
     "t": "quiz",
@@ -692,28 +666,28 @@ const BOOK = [
    {
     "t": "run",
     "id": "grams",
-    "code": "def iron_from(iron_oxide_g, aluminium_g):\n    \"\"\"Grams of iron from a thermite mixture, and what limits it.\"\"\"\n    have = {\"Fe2O3\": iron_oxide_g / M_FE2O3, \"Al\": aluminium_g / M_AL}\n    limiting, left, made = react(have, {\"Fe2O3\": 1, \"Al\": 2}, {\"Fe\": 2, \"Al2O3\": 1})\n    return made[\"Fe\"] * M_FE, limiting\n\nfor al in [100, 200, 300, 400, 500]:\n    iron, limiting = iron_from(1000, al)\n    print(f\"{al:4} g Al -> {iron:6.1f} g Fe   limited by {limiting}\")"
+    "code": "oxide_grams = 1000\naluminium_grams = 300\n\noxide_moles = oxide_grams / 159.69\naluminium_moles = aluminium_grams / 26.98\n\nrounds = min(oxide_moles / 1, aluminium_moles / 2)\niron_grams = 2 * rounds * 55.85\n\nprint(\"Iron made:\", round(iron_grams), \"g\")"
    },
    {
     "t": "text",
-    "md": "Up to a point, more aluminium means more iron. After that, extra aluminium does nothing. A graph shows exactly where the change comes."
+    "md": "**In plain words.** Lines 1 and 2 are what you weigh. The next two divide by the molar masses. `rounds` finds the limiting reagent, as before. Each round makes 2 mol of iron, and one mole of iron weighs 55.85 g.\n\nChange the aluminium to 400 g, then to 500 g. The iron stops increasing, because now the iron oxide runs out first. To see where that happens, let a loop repeat the calculation and draw a graph."
    },
    {
     "t": "run",
     "id": "sweep",
-    "code": "import matplotlib.pyplot as plt\n\nal_values = list(range(0, 601, 10))\niron_values = [iron_from(1000, al)[0] for al in al_values]\n\nplt.plot(al_values, iron_values)\nplt.axvline(2 * 1000 / M_FE2O3 * M_AL, linestyle=\"--\", color=\"gray\", label=\"exact mixture\")\nplt.xlabel(\"Aluminium added (g)\")\nplt.ylabel(\"Iron made (g)\")\nplt.title(\"1 kg of iron oxide with more and more aluminium\")\nplt.legend()\nplt.show()"
+    "code": "import matplotlib.pyplot as plt\n\naluminium = []\niron = []\nfor grams in range(0, 601, 10):\n    rounds = min(1000 / 159.69, grams / 26.98 / 2)\n    aluminium.append(grams)\n    iron.append(2 * rounds * 55.85)\n\nplt.plot(aluminium, iron)\nplt.xlabel(\"Aluminium added (g)\")\nplt.ylabel(\"Iron made (g)\")\nplt.show()"
    },
    {
     "t": "text",
-    "md": "The line climbs steadily at first, because every extra gram of aluminium gives another 2.07 g of iron. Then it turns flat: there is no iron oxide left to react.\n\nThe corner is at 338 g. On the left aluminium is limiting and on the right iron oxide is. Every limiting reagent problem you will ever solve is a point on a graph of this shape."
+    "md": "**In plain words.** `[]` is an empty list, like a clean results table. `range(0, 601, 10)` counts 0, 10, 20 up to 600. Each time round, `append` writes one more result at the end of each list. When the loop is finished, the two lists are ready to plot.\n\nThe line climbs steadily at first, because every extra gram of aluminium gives another 2.07 g of iron. Then it turns flat: there is no iron oxide left to react. The corner is at 338 g. On the left aluminium is limiting and on the right iron oxide is."
    },
    {
     "t": "try",
     "id": "mix",
-    "md": "Write `best_aluminium(iron_oxide_g)` that returns the mass of aluminium that exactly uses up the iron oxide.",
-    "starter": "def best_aluminium(iron_oxide_g):\n    return 0\n\nprint(round(best_aluminium(1000)), \"g\")",
-    "check": "assert abs(best_aluminium(159.69) - 53.964) < 0.1, \"One mole of Fe2O3 (159.69 g) needs two moles of Al, which is 53.96 g.\"\nassert abs(best_aluminium(1000) - 337.93) < 0.5, \"best_aluminium(1000) should be about 338 g.\"",
-    "solution": "def best_aluminium(iron_oxide_g):\n    moles_oxide = iron_oxide_g / M_FE2O3\n    return 2 * moles_oxide * M_AL\n\nprint(round(best_aluminium(1000)), \"g\")"
+    "md": "How much aluminium exactly uses up 1000 g of iron oxide? The equation needs 2 mol of Al for each mole of Fe~2~O~3~. Finish the last two calculations.",
+    "starter": "oxide_moles = 1000 / 159.69\naluminium_moles = 0\naluminium_grams = 0\n\nprint(\"Aluminium needed:\", round(aluminium_grams), \"g\")",
+    "check": "assert abs(aluminium_moles - 12.524) < 0.01, \"You need twice as many moles of aluminium: aluminium_moles = 2 * oxide_moles.\"\nassert abs(aluminium_grams - 337.9) < 0.5, \"The moles are right. Multiply them by 26.98 to get grams.\"",
+    "solution": "oxide_moles = 1000 / 159.69\naluminium_moles = 2 * oxide_moles\naluminium_grams = aluminium_moles * 26.98\n\nprint(\"Aluminium needed:\", round(aluminium_grams), \"g\")"
    },
    {
     "t": "text",
@@ -730,10 +704,10 @@ const BOOK = [
    {
     "t": "try",
     "id": "yield",
-    "md": "A workshop reacts 1000 g of Fe~2~O~3~ with 300 g of Al and collects 545 g of iron. Write `percent_yield(actual, theoretical)` and store the workshop's result in `result`. Take care: which reagent is limiting?",
-    "starter": "def percent_yield(actual, theoretical):\n    return 0\n\ntheoretical, limiting = iron_from(1000, 300)\nresult = percent_yield(545, theoretical)\nprint(f\"{result:.1f} %\")",
-    "check": "assert percent_yield(50, 200) == 25, \"percent_yield(50, 200) should be 25.\"\nassert abs(result - 87.77) < 0.2, \"The function works, but result should be about 87.8. Use iron_from(1000, 300) for the theoretical yield.\"",
-    "solution": "def percent_yield(actual, theoretical):\n    return actual / theoretical * 100\n\ntheoretical, limiting = iron_from(1000, 300)\nresult = percent_yield(545, theoretical)\nprint(f\"{result:.1f} %\")"
+    "md": "With 1000 g of iron oxide and 300 g of aluminium the theoretical yield is 621 g of iron. A workshop collects 545 g. Finish the calculation.",
+    "starter": "theoretical = 621\nactual = 545\npercentage_yield = 0\n\nprint(\"Yield:\", round(percentage_yield, 1), \"%\")",
+    "check": "assert percentage_yield != 0, \"Use the formula above: actual / theoretical * 100.\"\nassert abs(percentage_yield - 87.76) < 0.1, \"It should be about 87.8. Divide the actual yield by the theoretical one, not the other way round.\"",
+    "solution": "theoretical = 621\nactual = 545\npercentage_yield = actual / theoretical * 100\n\nprint(\"Yield:\", round(percentage_yield, 1), \"%\")"
    },
    {
     "t": "text",
@@ -755,14 +729,14 @@ const BOOK = [
    },
    {
     "t": "notebook",
-    "md": "**Yields multiply.** A medicine takes 5 steps to make and each step has a 90 % yield. What is the overall yield? Plot overall yield against the number of steps, from 1 to 20, for step yields of 95 %, 90 % and 70 %. Use the graph to explain why chemists work hard to remove a single step.",
-    "answer": "import matplotlib.pyplot as plt\n\nsteps = list(range(1, 21))\nfor y in [0.95, 0.90, 0.70]:\n    plt.plot(steps, [100 * y ** n for n in steps], label=f\"{y:.0%} per step\")\nplt.xlabel(\"Number of steps\")\nplt.ylabel(\"Overall yield (%)\")\nplt.legend()\nplt.show()\n\nprint(f\"5 steps at 90 %: {100 * 0.9 ** 5:.0f} %\")\n# 59 %. At 70 % per step, five steps leave only 17 %."
+    "md": "**Yields multiply.** A medicine takes 5 steps to make and each step has a 90 % yield. What is the overall yield? Write a loop that starts with 100 g and keeps 90 % of it at each step. Then try 20 steps, and a yield of 70 %. Use the results to explain why chemists work hard to remove a single step.",
+    "answer": "grams = 100\nfor step in range(1, 6):\n    grams = grams * 0.90\n    print(\"After step\", step, \"you have\", round(grams, 1), \"g\")\n# 59 g are left. At 70 % per step, five steps leave only 17 g."
    }
   ],
   "title": "The limiting reagent",
   "question": "How do you weld a railway line where there is no electricity?",
   "chem": "Mole ratios, limiting reagent, theoretical and percentage yield",
-  "python": "Conditionals, functions that call functions, tables of results",
+  "python": "Decisions with if and else, building lists in a loop",
   "cbse": "Class XI, Unit 1 (stoichiometry and stoichiometric calculations)",
   "colour": "#b3372b",
   "substance": "iron(III) oxide red",
@@ -820,42 +794,42 @@ const BOOK = [
    },
    {
     "t": "text",
-    "md": "## The equation as a function\n\nR is 8.314 J K^−1^ mol^−1^ when pressure is in pascals and volume is in cubic metres. It is handier to use kilopascals and litres, and the number is still 8.314, because the two factors of 1000 cancel."
+    "md": "## Make your own calculator button\n\nA calculator has a √ button. You press it, a number goes in, and an answer comes out. In Python you can make your own buttons, called **functions**. This one uses *V* = *nRT*/*P*. With pressure in kilopascals and volume in litres, *R* is 8.314."
    },
    {
     "t": "run",
     "id": "ideal",
-    "code": "R = 8.314   # kPa L / (K mol)\n\ndef volume(n, T, P):\n    \"\"\"Volume in litres of n moles at T kelvin and P kilopascals.\"\"\"\n    return n * R * T / P\n\nprint(f\"1 mol at 0 C and 100 kPa:     {volume(1, 273.15, 100):.2f} L\")\nprint(f\"1 mol at 0 C and 101.325 kPa: {volume(1, 273.15, 101.325):.2f} L\")\nprint(f\"1 mol at 25 C and 100 kPa:    {volume(1, 298.15, 100):.2f} L\")"
+    "code": "def volume(n, T, P):\n    return n * 8.314 * T / P\n\nprint(\"At 0 C:\", round(volume(1, 273.15, 100), 1), \"L\")\nprint(\"At 25 C:\", round(volume(1, 298.15, 100), 1), \"L\")"
    },
    {
     "t": "text",
-    "md": "You may know 22.4 L as the molar volume. That belongs to the old standard pressure of 1 atm. Since 1982 the IUPAC standard has been 1 bar (100 kPa), which gives 22.7 L.\n\n## The packet on the mountain\n\nAir pressure falls with height roughly as *P* = *P*~0~ e^−h/8400^, where *h* is the height in metres. Python's `math.exp` does the work."
+    "md": "**In plain words.** `def` means \"define\", or make, a function. `volume` is its name, and `n, T, P` are the values it needs. `return` hands back the answer. Making the function prints nothing. It works only when you use it, as in `volume(1, 273.15, 100)`: 1 mole, 273.15 kelvin, 100 kilopascals. Keep the values in that order.\n\nYou may know 22.4 L as the molar volume. That belongs to the old standard pressure of 1 atm. Since 1982 the IUPAC standard has been 1 bar (100 kPa), which gives 22.7 L.\n\n## The packet on the mountain\n\nAir pressure falls with height roughly as *P* = 101.3 e^−h/8400^, where *h* is the height in metres. Python writes e^x^ as `math.exp(x)`."
    },
    {
     "t": "run",
     "id": "leh",
-    "code": "import math\n\ndef air_pressure(height_m):\n    return 101.3 * math.exp(-height_m / 8400)\n\nplaces = {\"Mumbai\": 14, \"Bengaluru\": 920, \"Shimla\": 2276, \"Leh\": 3500, \"Everest\": 8849}\n\nfor place, h in places.items():\n    P = air_pressure(h)\n    swell = air_pressure(216) / P     # packed in Delhi, at 216 m\n    print(f\"{place:10} {P:6.1f} kPa   a soft bag would grow {swell:.2f} times\")"
+    "code": "import math\n\ndef air_pressure(height):\n    return 101.3 * math.exp(-height / 8400)\n\nprint(\"Mumbai:\", round(air_pressure(14)), \"kPa\")\nprint(\"Delhi:\", round(air_pressure(216)), \"kPa\")\nprint(\"Leh:\", round(air_pressure(3500)), \"kPa\")\nprint(\"Everest:\", round(air_pressure(8849)), \"kPa\")"
    },
    {
     "t": "text",
-    "md": "In Leh the gas wants nearly one and a half times its volume. The packet cannot stretch that far, so it goes tight instead.\n\n## Drawing the laws\n\nAt constant temperature *P* and *V* are inversely related (Boyle). At constant pressure *V* grows in a straight line with *T* (Charles). One loop draws a whole family of curves."
+    "md": "`import math` fetches Python's scientific calculator. Look up the height of your own town and add a line for it.\n\nDivide Delhi by Leh: 99 ÷ 67 is nearly one and a half. In Leh the gas wants nearly one and a half times its volume. The packet cannot stretch that far, so it goes tight instead.\n\n## Drawing the laws\n\nAt constant temperature *P* and *V* are inversely related (Boyle). Here are two temperatures on one graph."
    },
    {
     "t": "run",
     "id": "boyle",
-    "code": "import matplotlib.pyplot as plt\n\nvolumes = [v / 2 for v in range(10, 101)]        # 5 to 50 litres\nfor T in [200, 300, 400, 500]:\n    pressures = [1 * R * T / V for V in volumes]\n    plt.plot(volumes, pressures, label=f\"{T} K\")\n\nplt.xlabel(\"Volume (L)\")\nplt.ylabel(\"Pressure (kPa)\")\nplt.title(\"Boyle's law at four temperatures\")\nplt.legend()\nplt.show()"
+    "code": "import matplotlib.pyplot as plt\n\nvolumes = []\ncold = []\nhot = []\nfor V in range(5, 51):\n    volumes.append(V)\n    cold.append(1 * 8.314 * 200 / V)\n    hot.append(1 * 8.314 * 500 / V)\n\nplt.plot(volumes, cold, label=\"200 K\")\nplt.plot(volumes, hot, \"--\", label=\"500 K\")\nplt.xlabel(\"Volume (L)\")\nplt.ylabel(\"Pressure (kPa)\")\nplt.legend()\nplt.show()"
    },
    {
     "t": "text",
-    "md": "Each curve is called an **isotherm**, meaning \"same temperature\". Hotter curves lie further from the axes."
+    "md": "**In plain words.** The loop fills three lists, as in Chapter 4: the volume, the pressure at 200 K and the pressure at 500 K. `label` names each line, `\"--\"` draws it dashed, and `plt.legend()` shows the names. Each curve is called an **isotherm**, meaning \"same temperature\". The hotter curve lies further from the axes."
    },
    {
     "t": "try",
     "id": "charles",
-    "md": "Plot Charles's law. Make a list called `temps` from 0 to 600 K in steps of 50, and a list called `vols` holding the volume of 1 mol at each temperature at 100 kPa. Then plot `vols` against `temps`.",
-    "starter": "temps = []\nvols = []\n\nplt.plot(temps, vols, \"o-\")\nplt.xlabel(\"Temperature (K)\")\nplt.ylabel(\"Volume (L)\")\nplt.show()",
-    "check": "assert list(temps)[:2] == [0, 50] and list(temps)[-1] == 600, \"temps should run 0, 50, 100 ... 600. Try list(range(0, 601, 50)).\"\nassert len(vols) == len(temps), \"vols needs one volume for each temperature.\"\nassert abs(vols[-1] - 49.884) < 0.01, \"At 600 K the volume should be 49.88 L. Use volume(1, T, 100).\"",
-    "solution": "temps = list(range(0, 601, 50))\nvols = [volume(1, T, 100) for T in temps]\n\nplt.plot(temps, vols, \"o-\")\nplt.xlabel(\"Temperature (K)\")\nplt.ylabel(\"Volume (L)\")\nplt.show()"
+    "md": "Charles's law: at constant pressure *V* grows in a straight line with *T*. The loop below writes down the temperatures but forgets the volumes. Add **one line** inside the loop that appends `volume(1, T, 100)` to `volumes`.",
+    "starter": "temperatures = []\nvolumes = []\nfor T in range(0, 601, 50):\n    temperatures.append(T)\n\nprint(temperatures)\nprint(volumes)",
+    "check": "assert len(temperatures) == 13, \"Leave the temperatures line as it was.\"\nassert len(volumes) == 13, \"volumes needs one value for each temperature. The new line must be pushed in by four spaces, like the one above it.\"\nassert abs(volumes[-1] - 49.884) < 0.01, \"At 600 K the volume should be 49.88 L. Use volumes.append(volume(1, T, 100)).\"",
+    "solution": "temperatures = []\nvolumes = []\nfor T in range(0, 601, 50):\n    temperatures.append(T)\n    volumes.append(volume(1, T, 100))\n\nplt.plot(temperatures, volumes, \"o-\")\nplt.xlabel(\"Temperature (K)\")\nplt.ylabel(\"Volume (L)\")\nplt.show()"
    },
    {
     "t": "text",
@@ -870,8 +844,16 @@ const BOOK = [
     "unit": "L"
    },
    {
+    "t": "try",
+    "id": "tyre",
+    "md": "A car tyre is filled to 320 kPa on a 15 °C morning. After a long drive in May the air inside reaches 65 °C. The volume hardly changes, so *P* rises in step with *T*. This program gives an absurd answer. Change the first two lines so that they hold **kelvin**.",
+    "starter": "T1 = 15\nT2 = 65\n\nnew_pressure = 320 * T2 / T1\nprint(\"Hot tyre:\", round(new_pressure), \"kPa\")",
+    "check": "assert T1 > 200 and T2 > 200, \"Gas laws need kelvin. Write T1 = 15 + 273.15, and do the same for T2.\"\nassert abs(new_pressure - 375.5) < 0.5, \"It should be about 376 kPa. T1 is the cold morning and T2 the hot afternoon.\"",
+    "solution": "T1 = 15 + 273.15\nT2 = 65 + 273.15\n\nnew_pressure = 320 * T2 / T1\nprint(\"Hot tyre:\", round(new_pressure), \"kPa\")"
+   },
+   {
     "t": "text",
-    "md": "## When the ideal gas law fails\n\nThe ideal model pretends that molecules have no size and do not attract each other. Van der Waals corrected both in 1873. The constant *a* allows for attraction and *b* for the space the molecules take up:\n\n(*P* + *an*^2^/*V*^2^)(*V* − *nb*) = *nRT*\n\nRead it as two repairs. A molecule about to hit the wall is held back by its neighbours, so the measured pressure is a little low, and the *a* term adds the missing part. The molecules also fill some of the container themselves, so the free space is only *V* − *nb*."
+    "md": "The faulty version claimed 1387 kPa, enough to burst any car tyre. When an answer looks absurd, check the units first.\n\n## When the ideal gas law fails\n\nThe ideal model pretends that molecules have no size and do not attract each other. Van der Waals corrected both in 1873. The constant *a* allows for attraction and *b* for the space the molecules take up:\n\n(*P* + *an*^2^/*V*^2^)(*V* − *nb*) = *nRT*\n\nRead it as two repairs. A molecule about to hit the wall is held back by its neighbours, so the measured pressure is a little low, and the *a* term adds the missing part. The molecules also fill some of the container themselves, so the free space is only *V* − *nb*."
    },
    {
     "t": "figure",
@@ -884,17 +866,11 @@ const BOOK = [
    {
     "t": "run",
     "id": "vdw",
-    "code": "def p_ideal(V, T, n=1):\n    return n * R * T / V\n\ndef p_real(V, T, n=1, a=364, b=0.0427):      # carbon dioxide; a in kPa L^2 / mol^2\n    return n * R * T / (V - n * b) - a * n**2 / V**2\n\nprint(\"  V (L)   ideal    real   (kPa, CO2 at 300 K)\")\nfor V in [25, 5, 1, 0.5, 0.2]:\n    ideal, real = p_ideal(V, 300), p_real(V, 300)\n    print(f\"{V:7} {ideal:7.0f} {real:7.0f}   {100 * (real - ideal) / ideal:+.1f} %\")"
+    "code": "for V in [25, 5, 1, 0.2]:\n    ideal = 8.314 * 300 / V\n    real = 8.314 * 300 / (V - 0.0427) - 364 / V**2\n    print(V, \"L  ideal\", round(ideal), \" real\", round(real), \"kPa\")"
    },
    {
     "t": "text",
-    "md": "At 25 L per mole, close to ordinary conditions, the ideal law is wrong by less than 1 %. Squeeze the gas into 0.2 L and it predicts nearly twice the true pressure. At that density the molecules themselves fill about a fifth of the space, and they are close enough to pull on each other. A good scientist knows the equation. A better one knows when to stop trusting it."
-   },
-   {
-    "t": "note",
-    "kind": "python",
-    "title": "Default values",
-    "md": "In `def p_real(V, T, n=1, a=364, b=0.0427)`, the last three inputs have defaults. Leave them out and you get one mole of CO~2~. To switch to another gas, write `p_real(1, 300, a=137, b=0.0387)`, which is nitrogen."
+    "md": "This is one mole of CO~2~ at 300 K, with *a* = 364 and *b* = 0.0427. `V**2` means *V*^2^. The two equations are the same length as on paper, and the loop tries four volumes.\n\nAt 25 L, close to ordinary conditions, the two answers are nearly equal. Squeeze the gas into 0.2 L and the ideal law predicts nearly twice the true pressure. At that density the molecules themselves fill about a fifth of the space, and they are close enough to pull on each other. A good scientist knows the equation. A better one knows when to stop trusting it."
    },
    {
     "t": "quiz",
@@ -920,27 +896,15 @@ const BOOK = [
     "why": "At low pressure the molecules are far apart, so their own size hardly matters. At high temperature they move too fast for the weak attractions to have much effect."
    },
    {
-    "t": "try",
-    "id": "tyre",
-    "md": "A car tyre is filled to an absolute pressure of 320 kPa on a 15 °C morning. After a long drive in May the air inside reaches 65 °C. The volume hardly changes. Write `hot_pressure(P1, t1, t2)` with temperatures in **Celsius** that returns the new pressure.",
-    "starter": "def hot_pressure(P1, t1, t2):\n    return P1 * t2 / t1     # there is a mistake here\n\nprint(round(hot_pressure(320, 15, 65)), \"kPa\")",
-    "check": "assert abs(hot_pressure(320, 15, 65) - 375.5) < 0.5, \"hot_pressure(320, 15, 65) should be about 376 kPa. Gas laws need kelvin, so add 273.15 to both temperatures first.\"\nassert abs(hot_pressure(100, 0, 273.15) - 200) < 0.5, \"Going from 0 °C to 273.15 °C doubles the kelvin temperature, so 100 kPa should become 200 kPa. Use the pressure that was passed in.\"",
-    "solution": "def hot_pressure(P1, t1, t2):\n    T1 = t1 + 273.15\n    T2 = t2 + 273.15\n    return P1 * T2 / T1\n\nprint(round(hot_pressure(320, 15, 65)), \"kPa\")"
-   },
-   {
-    "t": "text",
-    "md": "The faulty version claimed 1387 kPa, enough to burst any car tyre. When an answer looks absurd, check the units first."
-   },
-   {
     "t": "notebook",
-    "md": "**A weather balloon.** A balloon is released at sea level with 10 L of helium at 25 °C. Use `air_pressure` and assume that the temperature falls by 6.5 °C for each kilometre climbed. Plot its volume from 0 to 11 000 m. If the rubber bursts at 25 L, how high does it get? Then name one thing your model leaves out.",
-    "answer": "heights = list(range(0, 11001, 100))\nsizes = []\nfor h in heights:\n    T = 298.15 - 6.5 * h / 1000\n    sizes.append(10 * (101.3 / air_pressure(h)) * (T / 298.15))\n\nplt.plot(heights, sizes)\nplt.axhline(25, linestyle=\"--\", color=\"red\", label=\"bursts\")\nplt.xlabel(\"Height (m)\")\nplt.ylabel(\"Balloon volume (L)\")\nplt.legend()\nplt.show()\n\nreached = [h for h, v in zip(heights, sizes) if v >= 25]\nprint(\"Bursts at about\", reached[0], \"m\")\nprint(\"Volume at the top:\", round(sizes[-1], 1), \"L\")\n# Left out: stretched rubber squeezes the gas, so the pressure inside is a\n# little higher than the air outside and the real balloon is smaller."
+    "md": "**A weather balloon.** A balloon is released at sea level with 10 L of helium at 25 °C. Use `air_pressure` and assume that the temperature falls by 6.5 °C for each kilometre climbed. Print its volume at every kilometre from 0 to 11. If the rubber bursts at 25 L, how high does it get? Then name one thing your model leaves out.",
+    "answer": "for km in range(0, 12):\n    T = 298.15 - 6.5 * km\n    P = air_pressure(1000 * km)\n    size = 10 * (101.3 / P) * (T / 298.15)\n    print(km, \"km:\", round(size, 1), \"L\")\n# It passes 25 L between 9 and 10 km.\n# Left out: stretched rubber squeezes the gas, so the balloon is smaller."
    }
   ],
   "title": "Gas laws you can push",
   "question": "Why does a packet of chips swell up on the road to Leh?",
   "chem": "Boyle's law, Charles's law, ideal gas equation, real gases",
-  "python": "matplotlib, functions with default values, comparing models",
+  "python": "Making your own functions, two lines on one graph",
   "cbse": "Class XI, The Gaseous State (assessed formatively in 2026-27); useful for JEE and NEET",
   "colour": "#2aa7a0",
   "substance": "verdigris green",
@@ -963,7 +927,7 @@ const BOOK = [
    },
    {
     "t": "text",
-    "md": "Thermodynamics tells you whether a reaction *can* happen. Kinetics tells you *when*. In this chapter you will simulate a reaction one small step at a time, and then find out why a few degrees matter so much.\n\n## Watch molecules decide\n\nEach molecule of A may turn into B at any moment. No molecule knows how long it has been waiting, and none can see the others. Start the reaction and watch what the crowd does."
+    "md": "Thermodynamics tells you whether a reaction *can* happen. Kinetics tells you *when*. In this chapter you will follow a reaction one small step at a time, and then find out why a few degrees matter so much.\n\n## Watch molecules decide\n\nEach molecule of A may turn into B at any moment. No molecule knows how long it has been waiting, and none can see the others. Start the reaction and watch what the crowd does."
    },
    {
     "t": "sim",
@@ -984,25 +948,25 @@ const BOOK = [
    },
    {
     "t": "text",
-    "md": "## Simulating with small steps\n\nYou do not need calculus to follow a reaction. In a very short time d*t*, the concentration drops by rate × d*t*. Take that step, recalculate the rate, and repeat. This is called **Euler's method**. By hand it goes like this. Start at 1.000 mol/L with *k* = 0.10 and steps of 0.1 min. The rate is 0.100, so the drop is 0.010 and 0.990 remains. The new rate is 0.099, so the next drop is 0.0099 and 0.980 remains. The computer does this 300 times without complaint."
+    "md": "## One step at a time\n\nYou do not need calculus to follow a reaction. Work out how much reacts in one minute, take it away, and repeat. This is called **Euler's method**."
    },
    {
     "t": "run",
     "id": "euler",
-    "code": "def simulate(A0, k, t_end, dt=0.1, order=1):\n    \"\"\"Follow A -> products. Returns lists of times and concentrations.\"\"\"\n    times, conc = [0], [A0]\n    A, t = A0, 0\n    while t < t_end - 1e-9:\n        rate = k * A ** order\n        A = A - rate * dt\n        t = t + dt\n        times.append(t)\n        conc.append(A)\n    return times, conc\n\ntimes, conc = simulate(A0=1.0, k=0.10, t_end=30)\nfor i in range(0, len(times), 50):\n    print(f\"t = {times[i]:4.0f} min   [A] = {conc[i]:.3f} mol/L\")"
+    "code": "A = 1.0\nk = 0.10\n\nfor minute in range(1, 11):\n    reacted = k * A\n    A = A - reacted\n    print(\"After\", minute, \"min:\", round(A, 3), \"mol/L\")"
    },
    {
     "t": "text",
-    "md": "The exact answer from calculus is [A] = [A]~0~ e^−kt^. How close did the small steps come?"
+    "md": "**In plain words.** We start with 1.0 mol/L of A. In the first minute 0.10 × 1.0 = 0.100 reacts and 0.900 is left. In the second minute the rate has dropped, because less A remains: 0.10 × 0.900 = 0.090 reacts and 0.810 is left. The line `A = A - reacted` means \"the new A is the old A minus what reacted\". The loop does this ten times.\n\nThe exact answer from calculus is [A] = [A]~0~ e^−kt^. How close did our steps come?"
    },
    {
     "t": "run",
     "id": "compare",
-    "code": "import matplotlib.pyplot as plt\nimport math\n\nexact = [math.exp(-0.10 * t) for t in times]\nrough_t, rough = simulate(1.0, 0.10, 30, dt=5)\n\nplt.plot(times, exact, label=\"exact\")\nplt.plot(times, conc, \"--\", label=\"steps of 0.1 min\")\nplt.plot(rough_t, rough, \"o-\", label=\"steps of 5 min\")\nplt.xlabel(\"Time (min)\")\nplt.ylabel(\"[A] (mol/L)\")\nplt.title(\"Small steps follow the truth, big steps cut corners\")\nplt.legend()\nplt.show()"
+    "code": "import math\nimport matplotlib.pyplot as plt\n\ntimes = []\nsteps = []\nexact = []\nA = 1.0\nfor minute in range(0, 31):\n    times.append(minute)\n    steps.append(A)\n    exact.append(math.exp(-0.10 * minute))\n    A = A - 0.10 * A\n\nplt.plot(times, exact, label=\"exact\")\nplt.plot(times, steps, \"--\", label=\"steps of 1 minute\")\nplt.xlabel(\"Time (min)\")\nplt.ylabel(\"[A] (mol/L)\")\nplt.legend()\nplt.show()"
    },
    {
     "t": "text",
-    "md": "With steps of 0.1 minutes the simulation sits on the exact curve. With steps of 5 minutes it drops too quickly, because it uses the starting rate for the whole step while the real rate is already falling."
+    "md": "This is the same calculation, with three lists to remember the results. The dashed line lies a little too low, because each step uses the rate at its start while the real rate is already falling. Smaller steps repair this. With ten steps a minute, you could not tell the two lines apart."
    },
    {
     "t": "figure",
@@ -1013,22 +977,26 @@ const BOOK = [
     "h": 340
    },
    {
-    "t": "note",
-    "kind": "python",
-    "title": "What while does",
-    "md": "A `for` loop runs a known number of times. A `while` loop runs as long as its condition is true. If the condition never becomes false it runs for ever. If that happens here, press **Stop**."
-   },
-   {
     "t": "text",
-    "md": "## Finding the half-life\n\nFor a first-order reaction *t*~½~ = 0.693 ÷ *k*. Get it from the simulation and check."
+    "md": "## Finding the half-life\n\nHow long until half the A is gone? We do not know how many steps that takes, so we use a **while loop**. It repeats *as long as* something is true."
    },
    {
     "t": "try",
     "id": "half",
-    "md": "Write `half_life(times, conc)` that returns the first time at which the concentration has fallen to half its starting value or below.",
-    "starter": "def half_life(times, conc):\n    for t, c in zip(times, conc):\n        pass   # return t when c is small enough\n\nprint(\"Simulated:\", half_life(times, conc))\nprint(\"Formula:  \", 0.693 / 0.10)",
-    "check": "assert half_life([0, 1, 2, 3], [8, 6, 4, 2]) == 2, \"For concentrations 8, 6, 4, 2 the half-life is at t = 2, when c reaches 4.\"\nassert half_life([0, 5, 10], [100, 40, 10]) == 5, \"Compare with half of conc[0], not with 0.5.\"\nassert abs(half_life(times, conc) - 6.93) < 0.11, \"For the simulated data the answer should be about 6.9 minutes.\"",
-    "solution": "def half_life(times, conc):\n    for t, c in zip(times, conc):\n        if c <= conc[0] / 2:\n            return t\n\nprint(\"Simulated:\", round(half_life(times, conc), 1))\nprint(\"Formula:  \", 0.693 / 0.10)"
+    "md": "The loop should run while more than half of the A is left. Change **one number** in the `while` line.",
+    "starter": "A = 1.0\nminutes = 0\nwhile A > 0.9:\n    A = A - 0.10 * A\n    minutes = minutes + 1\n\nprint(\"Half is gone after about\", minutes, \"minutes\")",
+    "check": "assert minutes != 1, \"The loop stops too early. We start with 1.0, so half of it is 0.5.\"\nassert minutes == 7, \"It should take 7 steps. Write while A > 0.5: and leave the rest as it was.\"",
+    "solution": "A = 1.0\nminutes = 0\nwhile A > 0.5:\n    A = A - 0.10 * A\n    minutes = minutes + 1\n\nprint(\"Half is gone after about\", minutes, \"minutes\")"
+   },
+   {
+    "t": "text",
+    "md": "The formula for a first-order reaction agrees: *t*~½~ = 0.693 ÷ *k* = 6.9 minutes."
+   },
+   {
+    "t": "note",
+    "kind": "python",
+    "title": "If a program never stops",
+    "md": "A `while` loop runs for ever if its question never becomes false. Press **Stop**, then look for the line that should change the value."
    },
    {
     "t": "number",
@@ -1051,13 +1019,17 @@ const BOOK = [
     "h": 290
    },
    {
+    "t": "text",
+    "md": "A straight line goes up or down by the **same amount** at every step, so a table is enough to find it. These readings were taken every 10 minutes."
+   },
+   {
     "t": "run",
     "id": "order",
-    "code": "import numpy as np\n\nt = np.array([0, 10, 20, 30, 40, 50, 60])                      # min\nA = np.array([0.500, 0.334, 0.250, 0.200, 0.167, 0.143, 0.125])  # mol/L\n\ndef straightness(x, y):\n    \"\"\"1 means a perfect line; smaller means more curved.\"\"\"\n    m, c = np.polyfit(x, y, 1)\n    miss = np.sum((y - (m * x + c)) ** 2)\n    spread = np.sum((y - np.mean(y)) ** 2)\n    return 1 - miss / spread, m\n\nfor name, y in [(\"zero:   [A]\", A), (\"first:  ln[A]\", np.log(A)), (\"second: 1/[A]\", 1 / A)]:\n    r2, slope = straightness(t, y)\n    print(f\"{name:15} straightness {r2:.4f}   slope {slope:.4f}\")"
+    "code": "readings = [0.500, 0.334, 0.250, 0.200, 0.167, 0.143, 0.125]\n\nprint(\"[A]    ln[A]   1/[A]\")\nfor A in readings:\n    print(A, \"  \", round(math.log(A), 2), \"  \", round(1 / A, 1))"
    },
    {
     "t": "text",
-    "md": "The second-order plot wins, with a value of almost exactly 1. Its slope gives the rate constant: *k* = 0.10 L mol^−1^ min^−1^. Look at the raw data again with that in mind. The first half-life is 20 minutes and the next is 40. Doubling half-lives are the mark of a second-order reaction."
+    "md": "**In plain words.** `math.log` is the natural logarithm, ln. Read down each column. [A] falls quickly at first and then slowly. So does ln[A]. But 1/[A] goes 2, 3, 4, 5, 6, 7, 8: equal steps, so a straight line. The reaction is **second order**.\n\nThe slope gives the rate constant. 1/[A] rises by 1 every 10 minutes, so *k* = 0.10 L mol^−1^ min^−1^. Look at the readings again. The first half-life is 20 minutes and the next is 40. Doubling half-lives are the mark of a second-order reaction."
    },
    {
     "t": "quiz",
@@ -1097,11 +1069,11 @@ const BOOK = [
    {
     "t": "run",
     "id": "arrhenius",
-    "code": "def rate_ratio(Ea_kJ, t1, t2):\n    \"\"\"How many times faster is a reaction at t2 than at t1 (Celsius)?\"\"\"\n    R = 8.314e-3                      # kJ / (K mol)\n    T1, T2 = t1 + 273.15, t2 + 273.15\n    return math.exp(-Ea_kJ / R * (1 / T2 - 1 / T1))\n\nfor Ea in [30, 50, 80]:\n    print(f\"Ea = {Ea} kJ/mol: 25 to 35 C speeds it up {rate_ratio(Ea, 25, 35):.1f} times\")\n\nprint()\nprint(f\"Milk, taking Ea = 80 kJ/mol: {rate_ratio(80, 4, 40):.0f} times faster at 40 C than at 4 C\")"
+    "code": "def times_faster(Ea, cold, hot):\n    return math.exp(Ea / 0.008314 * (1 / cold - 1 / hot))\n\nprint(\"Ea 50, 25 to 35 C:\", round(times_faster(50, 298, 308), 1))\nprint(\"Ea 80, 25 to 35 C:\", round(times_faster(80, 298, 308), 1))\nprint(\"Milk, 4 to 40 C:\", round(times_faster(80, 277, 313)))"
    },
    {
     "t": "text",
-    "md": "This is why people say \"10 °C doubles the rate\". It is true only when *E*~a~ is near 50 kJ/mol. With 80 kJ/mol as a reasonable stand-in for spoilage, a kitchen at 40 °C is more than fifty times faster than a fridge. What takes days in the cold takes a few hours on the counter."
+    "md": "**In plain words.** `times_faster` is a function, like `volume` in Chapter 5. Give it the activation energy in kJ/mol and two temperatures in kelvin, and it returns how many times faster the reaction goes at the higher one. The number 0.008314 is *R* in kilojoules.\n\nThis is why people say \"10 °C doubles the rate\". It is true only when *E*~a~ is near 50 kJ/mol. With 80 kJ/mol as a reasonable stand-in for spoilage, a kitchen at 40 °C is more than fifty times faster than a fridge. What takes days in the cold takes a few hours on the counter."
    },
    {
     "t": "note",
@@ -1112,27 +1084,27 @@ const BOOK = [
    {
     "t": "try",
     "id": "ea",
-    "md": "A reaction goes 3 times faster at 40 °C than at 25 °C. Find its activation energy in kJ/mol by searching. Try whole numbers from 1 to 200 and keep the one whose `rate_ratio` is closest to 3. Store it in `best`.",
-    "starter": "best = 1\nfor Ea in range(1, 201):\n    # compare how far this Ea is from 3 with how far best is from 3\n    pass\n\nprint(best, \"kJ/mol\")",
-    "check": "assert best != 1, \"best has not changed. Inside the loop, test abs(rate_ratio(Ea, 25, 40) - 3) < abs(rate_ratio(best, 25, 40) - 3).\"\nassert best == 57, \"Not quite. The closest whole number is 57 kJ/mol. Are you using 25 and 40 °C?\"",
-    "solution": "best = 1\nfor Ea in range(1, 201):\n    if abs(rate_ratio(Ea, 25, 40) - 3) < abs(rate_ratio(best, 25, 40) - 3):\n        best = Ea\n\nprint(best, \"kJ/mol\")"
+    "md": "A reaction goes 3 times faster at 40 °C (313 K) than at 25 °C (298 K). What is its activation energy? Find it by trial: change `Ea` until the answer is 3.0.",
+    "starter": "Ea = 20\n\nprint(round(times_faster(Ea, 298, 313), 1), \"times faster\")",
+    "check": "assert times_faster(Ea, 298, 313) > 2.9, \"Still too slow. A higher barrier makes temperature matter more, so try a larger Ea.\"\nassert times_faster(Ea, 298, 313) < 3.1, \"Now it is too fast. Try a smaller Ea.\"",
+    "solution": "Ea = 57\n\nprint(round(times_faster(Ea, 298, 313), 1), \"times faster\")"
    },
    {
     "t": "note",
     "kind": "exam",
     "title": "Exam link",
-    "md": "The board version of that last exercise uses log(*k*~2~/*k*~1~) = (*E*~a~/2.303*R*)(1/*T*~1~ − 1/*T*~2~). Solve it on paper too. You should get 57 kJ/mol, which confirms both your algebra and your code. In the practical, sodium thiosulphate with hydrochloric acid shows the same effect."
+    "md": "The board version of that last exercise uses log(*k*~2~/*k*~1~) = (*E*~a~/2.303*R*)(1/*T*~1~ − 1/*T*~2~). Solve it on paper too. You should get 57 kJ/mol. In the practical, sodium thiosulphate with hydrochloric acid shows the same effect."
    },
    {
     "t": "notebook",
-    "md": "**A reaction in two stages.** In A → B → C, B is made and then used up. Take *k*~1~ = 0.10 and *k*~2~ = 0.05 per minute and start with 1 mol/L of A. Extend the small-steps method to follow all three, and plot them for 60 minutes. When does B peak? Many medicines behave like B in the bloodstream. What does the peak mean for a patient?",
-    "answer": "dt, t = 0.1, 0\nA, B, C = 1.0, 0.0, 0.0\nts, As, Bs, Cs = [0], [A], [B], [C]\nwhile t < 60:\n    r1, r2 = 0.10 * A, 0.05 * B\n    A, B, C = A - r1 * dt, B + (r1 - r2) * dt, C + r2 * dt\n    t += dt\n    ts.append(t); As.append(A); Bs.append(B); Cs.append(C)\n\nplt.plot(ts, As, label=\"A\")\nplt.plot(ts, Bs, \"--\", label=\"B\")\nplt.plot(ts, Cs, \":\", label=\"C\")\nplt.xlabel(\"Time (min)\")\nplt.ylabel(\"Concentration (mol/L)\")\nplt.legend()\nplt.show()\nprint(f\"B peaks at {ts[Bs.index(max(Bs))]:.1f} min with {max(Bs):.2f} mol/L\")\n# For a medicine, the peak is when the effect, and any side effect, is strongest."
+    "md": "**A reaction in two stages.** In A → B → C, B is made and then used up. Take *k*~1~ = 0.10 and *k*~2~ = 0.05 per minute and start with 1 mol/L of A. Extend the one-minute steps to follow A and B for 30 minutes. When does B peak? Many medicines behave like B in the bloodstream. What does the peak mean for a patient?",
+    "answer": "A = 1.0\nB = 0.0\nfor minute in range(1, 31):\n    A_to_B = 0.10 * A\n    B_to_C = 0.05 * B\n    A = A - A_to_B\n    B = B + A_to_B - B_to_C\n    print(minute, \"min  A\", round(A, 3), \"  B\", round(B, 3))\n# B is highest at about 13 to 14 minutes. For a medicine, the peak is\n# when the effect, and any side effect, is strongest."
    }
   ],
   "title": "Racing reactions",
   "question": "Why does milk spoil overnight in May but last for days in the fridge?",
   "chem": "Rate laws, order, half-life, Arrhenius equation",
-  "python": "Step-by-step simulation, accumulating lists, fitting a line",
+  "python": "Repeating small steps, while loops",
   "cbse": "Class XII, Unit 3 (Chemical Kinetics)",
   "colour": "#d6336c",
   "substance": "cobalt chloride pink",
@@ -1143,7 +1115,7 @@ const BOOK = [
   "blocks": [
    {
     "t": "text",
-    "md": "The label on a bottle of white vinegar says \"acetic acid 5 %\". How would you check? You cannot see the acid, and pH paper will not tell you how much there is. Chemists add an alkali of known strength, drop by drop, until the acid is exactly used up. One drop too many turns the whole flask pink.\n\nThis is a titration. In this chapter you will do one on screen, calculate its curve from first principles, and then write the program that finds the exact end point."
+    "md": "The label on a bottle of white vinegar says \"acetic acid 5 %\". How would you check? You cannot see the acid, and pH paper will not tell you how much there is. Chemists add an alkali of known strength, drop by drop, until the acid is exactly used up. One drop too many turns the whole flask pink.\n\nThis is a titration. In this chapter you will do one on screen, calculate its curve, and then find the exact end point from a table of readings."
    },
    {
     "t": "figure",
@@ -1177,11 +1149,11 @@ const BOOK = [
    {
     "t": "run",
     "id": "ph",
-    "code": "import numpy as np\n\nliquids = [\"stomach acid\", \"lemon juice\", \"black coffee\", \"pure water\", \"baking soda\", \"lime water\"]\nH = np.array([3e-2, 6e-3, 1e-5, 1e-7, 5e-9, 4e-13])\n\npH = -np.log10(H)\n\nfor name, value in zip(liquids, pH):\n    print(f\"{name:13} pH {value:5.2f}\")"
+    "code": "import math\n\ndef pH(H):\n    return -math.log10(H)\n\nprint(\"Stomach acid:\", round(pH(0.03), 1))\nprint(\"Lemon juice:\", round(pH(0.006), 1))\nprint(\"Pure water:\", round(pH(1e-7), 1))\nprint(\"Lime water:\", round(pH(4e-13), 1))"
    },
    {
     "t": "text",
-    "md": "One line, `-np.log10(H)`, worked on all six values at once. That is the point of a **numpy array**: write the formula once and it applies to every element. An ordinary list needs a loop."
+    "md": "**In plain words.** `math.log10` is the log button of the calculator. We wrap it in a function called `pH`, so that a concentration goes in and a pH comes out. Python writes 10^−7^ as `1e-7`, and 4 × 10^−13^ as `4e-13`."
    },
    {
     "t": "quiz",
@@ -1208,26 +1180,16 @@ const BOOK = [
    },
    {
     "t": "text",
-    "md": "## Strong acid, strong base\n\nHydrochloric acid ionises completely, so before the end point the leftover acid sets the pH, and after it the leftover base does. Subtract moles, divide by the total volume, and take the log. For example, after 20 mL of base, 2.5 − 2.0 = 0.5 mmol of acid is left in 45 mL. That is 0.011 mol/L, so the pH is 1.95."
+    "md": "## Strong acid, strong base\n\nHydrochloric acid ionises completely, so before the end point the leftover acid sets the pH. The flask starts with 25 mL of 0.100 M acid, which is 2.5 mmol. Each millilitre of base removes 0.1 mmol. Subtract, divide by the total volume, and take the pH."
    },
    {
     "t": "run",
     "id": "strong",
-    "code": "def ph_strong(v_base, v_acid=25.0, c_acid=0.100, c_base=0.100):\n    \"\"\"pH when v_base mL of strong base is added to a strong acid.\"\"\"\n    excess = (c_acid * v_acid - c_base * v_base) / (v_acid + v_base)   # mol/L\n    # water always supplies a little H+ and OH-, and Kw = [H+][OH-] = 1e-14\n    if excess >= 0:\n        h = (excess + np.sqrt(excess**2 + 4e-14)) / 2\n    else:\n        oh = (-excess + np.sqrt(excess**2 + 4e-14)) / 2\n        h = 1e-14 / oh\n    return -np.log10(h)\n\nfor v in [0, 10, 20, 24, 24.9, 25, 25.1, 26, 30, 50]:\n    print(f\"{v:5} mL   pH {ph_strong(v):5.2f}\")"
+    "code": "for base in [0, 10, 20, 24, 24.9]:\n    acid_left = 2.5 - 0.1 * base\n    total_volume = 25 + base\n    print(base, \"mL  pH\", round(pH(acid_left / total_volume), 1))"
    },
    {
     "t": "text",
-    "md": "Look at the middle of the table. Between 24.9 and 25.1 mL, about four drops, the pH jumps from 3.7 to 10.3.\n\nWhy so sudden? Early on there is plenty of acid, and a drop of base removes only a small share of it. Near the end hardly any is left, so one drop can remove most of what remains, and each tenfold fall in H^+^ moves the pH by a whole unit."
-   },
-   {
-    "t": "note",
-    "kind": "note",
-    "title": "Why not just use 7?",
-    "md": "At the exact end point the leftover acid is zero, and log(0) does not exist. Real water always contains a little H^+^, 10^−7^ mol/L at 25 °C. The square root comes from solving the equation that includes it. Forgetting the water is a classic exam trap: a 10^−8^ M acid does not have pH 8."
-   },
-   {
-    "t": "text",
-    "md": "## Weak acid: let the computer solve it"
+    "md": "After 24.9 mL the pH is still only 3.7. At 25 mL the acid is gone and the pH is 7. After 25.1 mL there is a little NaOH left over, and the pH is 10.3. In about four drops it jumps by more than six units.\n\nWhy so sudden? Early on there is plenty of acid, and a drop of base removes only a small share of it. Near the end hardly any is left, so one drop can remove most of what remains, and each tenfold fall in H^+^ moves the pH by a whole unit.\n\n## Weak acid: guess and halve"
    },
    {
     "t": "figure",
@@ -1239,33 +1201,28 @@ const BOOK = [
    },
    {
     "t": "text",
-    "md": "Acetic acid only partly ionises. In a 0.1 mol/L solution about one molecule in 75 has let go of its H^+^. The constant *K*~a~, here 1.8 × 10^−5^, measures how willing an acid is to split: the smaller it is, the weaker the acid. Now several things are true at once, and the algebra becomes a cubic equation. There is a simpler way in: in any solution the positive and negative charges must balance.\n\n[H^+^] + [Na^+^] = [OH^−^] + [CH~3~COO^−^]\n\nGuess a pH. If there is too much positive charge, the guess is too acidic. If there is too little, it is not acidic enough. Halve the range and try again. This is **bisection**, and forty halvings give more accuracy than any pH meter."
+    "md": "Acetic acid only partly ionises. In a 0.1 mol/L solution about one molecule in 75 has let go of its H^+^. The constant *K*~a~, here 1.8 × 10^−5^, measures how willing an acid is to split: the smaller it is, the weaker the acid. If *h* is the concentration of H^+^, then\n\n*h* × *h* ÷ (0.1 − *h*) = 1.8 × 10^−5^\n\nYou could solve this as a quadratic. Here is a way that needs no algebra. Guess a pH in the middle of the range. If the guess is too acidic, the answer lies above it. If not, it lies below. Keep that half and guess again."
+   },
+   {
+    "t": "run",
+    "id": "weak",
+    "code": "low = 0\nhigh = 14\nfor guess in range(20):\n    middle = (low + high) / 2\n    h = 10 ** -middle\n    if h * h > 1.8e-5 * (0.1 - h):\n        low = middle\n    else:\n        high = middle\n\nprint(\"pH of 0.1 M acetic acid:\", round(middle, 2))"
+   },
+   {
+    "t": "text",
+    "md": "**In plain words.** `low` and `high` are the ends of the range that still holds the answer. `10 ** -middle` turns the guessed pH back into a concentration, because `**` means \"to the power of\". The `if` line asks \"is this too acidic?\" If so, `low` moves up to the middle. Otherwise `high` moves down. Twenty halvings are enough for five decimal places. This is called **bisection**, and it is how you find a word in a paper dictionary."
    },
    {
     "t": "figure",
     "id": "ch07-bisection",
     "no": "7.4",
-    "alt": "Three rows show the pH range from 0 to 14 being halved: test 7, too basic; test 3.5, too acidic; test 5.25, too basic.",
-    "caption": "Three steps of bisection. The answer is always inside the thick bar.",
+    "alt": "Three rows show the pH range from 0 to 14 being halved: test 7, too basic; test 3.5, too basic; test 1.75, too acidic.",
+    "caption": "Three guesses for the pH of acetic acid. The answer is always inside the thick bar.",
     "h": 290
    },
    {
-    "t": "run",
-    "id": "weak",
-    "code": "KA = 1.8e-5\nKW = 1e-14\n\ndef ph_weak(v_base, v_acid=25.0, c_acid=0.100, c_base=0.100):\n    \"\"\"pH when strong base is added to acetic acid.\"\"\"\n    total = v_acid + v_base\n    acid = c_acid * v_acid / total        # all forms of the acid, mol/L\n    sodium = c_base * v_base / total\n    low, high = 0.0, 14.0\n    for _ in range(40):\n        middle = (low + high) / 2\n        h = 10 ** -middle\n        charge = h + sodium - KW / h - acid * KA / (KA + h)\n        if charge > 0:\n            low = middle                  # too acidic: go up\n        else:\n            high = middle\n    return (low + high) / 2\n\nfor v in [0, 12.5, 25, 30]:\n    print(f\"{v:5} mL   strong {ph_strong(v):5.2f}   weak {ph_weak(v):5.2f}\")"
-   },
-   {
     "t": "text",
-    "md": "Two results are worth remembering. At the end point the weak acid gives pH 8.7, not 7, because the acetate ion is itself a weak base. Halfway there, at 12.5 mL, the pH is 4.75, which matches p*K*~a~."
-   },
-   {
-    "t": "run",
-    "id": "curves",
-    "code": "import matplotlib.pyplot as plt\n\nv = np.linspace(0, 50, 201)\nstrong = np.array([ph_strong(x) for x in v])\nweak = np.array([ph_weak(x) for x in v])\n\nplt.plot(v, strong, label=\"hydrochloric acid\")\nplt.plot(v, weak, \"--\", label=\"acetic acid\")\nplt.axhline(8.2, linestyle=\":\", color=\"magenta\", label=\"phenolphthalein starts to turn\")\nplt.xlabel(\"NaOH added (mL)\")\nplt.ylabel(\"pH\")\nplt.title(\"Titration curves\")\nplt.legend()\nplt.show()"
-   },
-   {
-    "t": "text",
-    "md": "Phenolphthalein changes colour between about pH 8.2 and 10, which lies on the steep part of both curves. Methyl orange changes between 3.1 and 4.4. On the acetic acid curve that is reached after only a few millilitres, so it would be useless for vinegar."
+    "md": "The answer is 2.88. Hydrochloric acid of the same concentration has pH 1.0.\n\n## The flat part and the steep part"
    },
    {
     "t": "figure",
@@ -1277,28 +1234,37 @@ const BOOK = [
    },
    {
     "t": "text",
-    "md": "## Find the end point with a slope\n\nThe end point is where the curve is steepest. `np.gradient` gives the slope at every point and `np.argmax` tells you where the largest value is."
+    "md": "Part-way through the titration the flask holds both acetic acid and its salt, sodium acetate. Then pH = p*K*~a~ + log([salt]/[acid]), where p*K*~a~ = −log *K*~a~ = 4.74."
+   },
+   {
+    "t": "run",
+    "id": "buffer",
+    "code": "for base in [5, 10, 12.5, 15, 20]:\n    salt = 0.1 * base\n    acid = 2.5 - salt\n    print(base, \"mL  pH\", round(4.74 + math.log10(salt / acid), 2))"
+   },
+   {
+    "t": "text",
+    "md": "From 5 to 20 mL the pH changes by only about 1.2. A mixture that resists change like this is a **buffer**. Added base is mopped up by the acid, and added acid by the salt. Halfway to the end point, at 12.5 mL, salt and acid are equal. The log of 1 is zero, so the pH equals p*K*~a~.\n\nAt the end point only salt is left. Acetate is itself a weak base, so the pH there is 8.7, not 7. Phenolphthalein changes colour between about pH 8.2 and 10, which lies on the steep part of the curve. Methyl orange changes between 3.1 and 4.4. For acetic acid that comes after only a few millilitres, so it would be useless for vinegar.\n\n## Find the end point from readings\n\nYou dilute vinegar ten times, take 25.0 mL, and titrate it with 0.100 M NaOH. A pH meter gives these readings. The end point is where the pH rises fastest."
    },
    {
     "t": "run",
     "id": "slope",
-    "code": "slope = np.gradient(weak, v)\nbest = np.argmax(slope)\n\nprint(\"Steepest at\", v[best], \"mL\")\nplt.plot(v, slope)\nplt.xlabel(\"NaOH added (mL)\")\nplt.ylabel(\"Change in pH per mL\")\nplt.show()"
+    "code": "import matplotlib.pyplot as plt\n\nml = [0, 5, 10, 15, 18, 19, 20, 20.5, 21, 21.5, 22, 23, 25, 30]\nreading = [2.91, 4.24, 4.70, 5.14, 5.52, 5.72, 6.05,\n           6.36, 8.70, 11.03, 11.33, 11.62, 11.90, 12.21]\n\nplt.plot(ml, reading, \"o-\")\nplt.axhline(8.2, linestyle=\":\", label=\"phenolphthalein turns\")\nplt.xlabel(\"NaOH added (mL)\")\nplt.ylabel(\"pH\")\nplt.legend()\nplt.show()"
    },
    {
     "t": "text",
-    "md": "Automatic titrators in food laboratories work on the same principle.\n\n## Test the vinegar\n\nYou dilute vinegar ten times, take 25.0 mL, and titrate it with 0.100 M NaOH. A pH meter records the readings below."
+    "md": "The two lists belong together: the first volume goes with the first pH, and so on. `plt.axhline` draws a level line across the graph. The curve is steepest at 21 mL. There the pH leaps from 6.36 to 11.03 within one millilitre."
    },
    {
     "t": "try",
     "id": "vinegar",
-    "md": "Find the end point volume `v_end` from the data with `np.gradient` and `np.argmax`. Then calculate `percent`, the grams of acetic acid (60.05 g/mol) in 100 mL of the *original* vinegar. Remember the tenfold dilution.",
-    "starter": "ml = np.array([0, 5, 10, 15, 18, 19, 20, 20.5, 21, 21.5, 22, 23, 25, 30])\nreading = np.array([2.91, 4.24, 4.70, 5.14, 5.52, 5.72, 6.05, 6.36, 8.70, 11.03, 11.33, 11.62, 11.90, 12.21])\n\nv_end = 0            # mL of NaOH at the end point\n\nmoles_in_flask = 0   # moles of acid = moles of NaOH used\nmolarity = 0         # of the original vinegar, in mol/L\npercent = 0          # grams of acetic acid in 100 mL\n\nprint(\"End point:\", v_end, \"mL\")\nprint(\"Acetic acid:\", round(percent, 1), \"g per 100 mL\")",
-    "check": "assert abs(v_end - 21) < 0.01, \"v_end should be 21 mL: ml[np.argmax(np.gradient(reading, ml))].\"\nassert abs(moles_in_flask - 0.0021) < 1e-6, \"At the end point, moles of acid = 0.100 mol/L x 0.021 L = 0.0021 mol.\"\nassert abs(molarity - 0.84) < 0.001, \"Divide the moles by 0.025 L, then multiply by 10 for the dilution. You should get 0.84 mol/L.\"\nassert abs(percent - 5.04) < 0.02, \"100 mL is 0.1 L, so multiply the molarity by 0.1 and by 60.05.\"",
-    "solution": "ml = np.array([0, 5, 10, 15, 18, 19, 20, 20.5, 21, 21.5, 22, 23, 25, 30])\nreading = np.array([2.91, 4.24, 4.70, 5.14, 5.52, 5.72, 6.05, 6.36, 8.70, 11.03, 11.33, 11.62, 11.90, 12.21])\n\nv_end = ml[np.argmax(np.gradient(reading, ml))]\n\nmoles_in_flask = 0.100 * v_end / 1000\nmolarity = moles_in_flask / 0.025 * 10\npercent = molarity * 0.1 * 60.05\n\nprint(\"End point:\", v_end, \"mL\")\nprint(\"Acetic acid:\", round(percent, 1), \"g per 100 mL\")"
+    "md": "Use the end point to finish the calculation. The first three steps are done. Then find `grams`, the mass of acetic acid (60.05 g/mol) in 100 mL, which is 0.1 L, of the original vinegar.",
+    "starter": "moles = 0.100 * 21 / 1000\ndiluted = moles / 0.025\noriginal = diluted * 10\ngrams = 0\n\nprint(\"Original vinegar:\", round(original, 2), \"mol/L\")\nprint(\"Acetic acid:\", round(grams, 1), \"g in 100 mL\")",
+    "check": "assert abs(original - 0.84) < 0.001, \"Leave the first three lines as they were. The original vinegar is 0.84 mol/L.\"\nassert grams != 0, \"Moles in 100 mL are original * 0.1. Multiply by the molar mass, 60.05.\"\nassert abs(grams - 5.04) < 0.02, \"It should be about 5.0 g: original * 0.1 * 60.05.\"",
+    "solution": "moles = 0.100 * 21 / 1000\ndiluted = moles / 0.025\noriginal = diluted * 10\ngrams = original * 0.1 * 60.05\n\nprint(\"Original vinegar:\", round(original, 2), \"mol/L\")\nprint(\"Acetic acid:\", round(grams, 1), \"g in 100 mL\")"
    },
    {
     "t": "text",
-    "md": "The label told the truth: 5.0 g in every 100 mL."
+    "md": "**In plain words.** The moles of acid equal the moles of NaOH: 0.100 mol/L × 0.021 L. They were in 25 mL (0.025 L), which gives the diluted concentration. The vinegar was diluted ten times, so multiply by 10. The label told the truth: 5.0 g in every 100 mL."
    },
    {
     "t": "number",
@@ -1312,18 +1278,18 @@ const BOOK = [
     "t": "note",
     "kind": "exam",
     "title": "Exam link",
-    "md": "The flat part of the weak acid curve is a **buffer**, a mixture of a weak acid and its salt. There, pH = p*K*~a~ + log([salt]/[acid]), the Henderson-Hasselbalch equation. When the two are equal the log is zero, which is why the pH at 12.5 mL equals p*K*~a~. Your blood uses the same trick to stay near 7.4."
+    "md": "The buffer formula pH = p*K*~a~ + log([salt]/[acid]) is the Henderson-Hasselbalch equation, a favourite in exams. Your blood uses the same trick to stay near 7.4. Another classic trap: a 10^−8^ M acid does not have pH 8, because water itself supplies 10^−7^ mol/L of H^+^."
    },
    {
     "t": "notebook",
-    "md": "**Design a buffer.** You need 100 mL of a solution at pH 5.0, made from 0.100 M acetic acid and 0.100 M NaOH. Use `ph_weak` to find how much of each to mix. Then add 1 mL of 0.100 M NaOH to your buffer, and also to 100 mL of pure water. Compare the changes in pH.",
-    "answer": "# Search for the volume of base that gives pH 5 in 100 mL total\noptions = np.linspace(0, 50, 5001)\nvalues = np.array([ph_weak(b, v_acid=100 - b) for b in options])\nb = options[np.argmin(np.abs(values - 5.0))]\nprint(f\"Mix {100 - b:.1f} mL of acid with {b:.1f} mL of NaOH\")\n\nbefore = ph_weak(b, v_acid=100 - b)\nafter = ph_weak(b + 1, v_acid=100 - b)\nprint(f\"Buffer: {before:.2f} to {after:.2f}\")\n\noh = 0.100 * 1 / 101\nprint(f\"Water:  7.00 to {14 + np.log10(oh):.2f}\")\n# The buffer moves by about 0.02 of a pH unit. The water jumps by 4 units."
+    "md": "**Design a buffer.** You need 100 mL of a solution at pH 5.0, made from 0.100 M acetic acid and 0.100 M NaOH. Use a loop to print the pH for 30 to 45 mL of NaOH, with acid making up the rest. Which mixture is closest? Then work out the pH if you add 1 mL more NaOH to it, and if you add 1 mL of NaOH to 100 mL of pure water.",
+    "answer": "for base in range(30, 46):\n    salt = 0.1 * base\n    acid = 0.1 * (100 - base) - salt\n    print(base, \"mL  pH\", round(4.74 + math.log10(salt / acid), 2))\n\n# 39 mL of NaOH and 61 mL of acid give pH 4.99. One more mL of NaOH:\nprint(\"Buffer:\", round(4.74 + math.log10(4.0 / 2.1), 2))\nprint(\"Water:\", round(14 + math.log10(0.1 / 101), 1))\n# The buffer moves by 0.03 of a unit. The water jumps from 7 to 11."
    }
   ],
   "title": "pH and the perfect drop",
   "question": "Is the vinegar in your kitchen as strong as its label says?",
   "chem": "pH, strong and weak acids, titration, buffers, indicators",
-  "python": "numpy arrays, solving by bisection, finding a peak",
+  "python": "Logarithms, guess and halve, reading a graph",
   "cbse": "Class XI, Unit 6 (Equilibrium), with the Class XI acid-base titration practical",
   "colour": "#c2187a",
   "substance": "phenolphthalein magenta",
@@ -1346,7 +1312,7 @@ const BOOK = [
    },
    {
     "t": "text",
-    "md": "This chapter builds a gas from nothing but moving dots. You will not type in the gas laws. You will write the rules for one particle, make a few hundred, and watch pressure and temperature appear by themselves.\n\n## A box of gas"
+    "md": "This chapter builds a gas from nothing but moving dots. You will not type in the gas laws. You will write the rules for one molecule, and watch pressure and temperature appear by themselves.\n\n## A box of gas"
    },
    {
     "t": "sim",
@@ -1355,37 +1321,36 @@ const BOOK = [
    },
    {
     "t": "text",
-    "md": "At any moment some particles are slow and some are very fast. Collisions constantly hand energy from one to another, but the *spread* of speeds keeps the same shape. This is the **Maxwell-Boltzmann distribution**. **Temperature** measures the average kinetic energy of the particles. It says nothing about any one of them.\n\n## One particle as an object\n\nA **class** is a blueprint. It describes what every particle *has* (a position and a velocity) and what every particle can *do* (move). Each particle made from the blueprint is an **object**."
-   },
-   {
-    "t": "run",
-    "id": "particle",
-    "code": "class Particle:\n    def __init__(self, x, y, vx, vy):\n        self.x, self.y = x, y\n        self.vx, self.vy = vx, vy\n\n    def move(self, dt):\n        self.x += self.vx * dt\n        self.y += self.vy * dt\n\n    def energy(self):\n        \"\"\"Kinetic energy, taking mass = 1.\"\"\"\n        return 0.5 * (self.vx**2 + self.vy**2)\n\np = Particle(0, 0, 3, 4)\np.move(2)\nprint(\"Position:\", p.x, p.y)\nprint(\"Energy:\", p.energy())"
+    "md": "At any moment some particles are slow and some are very fast. Collisions constantly hand energy from one to another, but the *spread* of speeds keeps the same shape. This is the **Maxwell-Boltzmann distribution**. **Temperature** measures the average kinetic energy of the particles. It says nothing about any one of them.\n\n## One molecule, bouncing\n\nPressure is the push of molecules bouncing off a wall. Follow one of them between two walls that are 1000 nm apart. In each tiny step of time it moves 5 nm, which is right for a nitrogen molecule."
    },
    {
     "t": "figure",
-    "id": "ch08-class",
+    "id": "ch08-bounce",
     "no": "8.2",
-    "alt": "A blueprint titled class Particle, listing what it has and what it can do, and three particles made from it with different velocities.",
-    "caption": "One blueprint, many objects.",
-    "h": 300
-   },
-   {
-    "t": "text",
-    "md": "`self` means \"this particular particle\". When you write `p.move(2)`, Python runs `move` with `self` set to `p`.\n\n`__init__` runs once, when a particle is made, and stores its starting values. After `move(2)` at velocity (3, 4), the particle is at (6, 8). Its energy, ½ × (9 + 16) = 12.5, has not changed, because nothing has pushed it.\n\n## A box that counts its hits\n\nPressure is the push of particles bouncing off a wall. When a particle with velocity *v~x~* bounces straight back, its momentum changes by 2*mv~x~*. Add up all those changes, divide by the time and the wall length, and you have the pressure."
+    "alt": "A molecule at position 400 moves 5 to the right each step between a wall at 0 and a wall at 1000. At a wall its speed changes sign and the number of hits goes up by one.",
+    "caption": "The three numbers the program keeps: position, speed and hits.",
+    "h": 290
    },
    {
     "t": "run",
-    "id": "box",
-    "code": "import random\n\nclass Box:\n    def __init__(self, n, size, temperature):\n        self.size = size\n        self.hits = 0.0               # momentum given to the walls\n        self.time = 0.0\n        spread = temperature ** 0.5   # in units where k = m = 1\n        self.particles = [\n            Particle(random.uniform(0, size), random.uniform(0, size),\n                     random.gauss(0, spread), random.gauss(0, spread))\n            for _ in range(n)]\n\n    def step(self, dt):\n        for p in self.particles:\n            p.move(dt)\n            if (p.x < 0 and p.vx < 0) or (p.x > self.size and p.vx > 0):\n                self.hits += 2 * abs(p.vx)\n                p.vx = -p.vx\n            if (p.y < 0 and p.vy < 0) or (p.y > self.size and p.vy > 0):\n                self.hits += 2 * abs(p.vy)\n                p.vy = -p.vy\n        self.time += dt\n\n    def temperature(self):\n        return sum(p.energy() for p in self.particles) / len(self.particles)\n\n    def pressure(self):\n        return self.hits / self.time / (4 * self.size)\n\nbox = Box(n=300, size=10, temperature=2.0)\nfor _ in range(400):\n    box.step(0.05)\n\nprint(f\"Temperature: {box.temperature():.2f}\")\nprint(f\"Pressure:    {box.pressure():.2f}\")\nprint(f\"nT / area:   {300 * box.temperature() / 10**2:.2f}\")"
+    "id": "bounce",
+    "code": "box = 1000\nposition = 0\nspeed = 5\nhits = 0\n\nfor step in range(10000):\n    position = position + speed\n    if position >= box or position <= 0:\n        speed = -speed\n        hits = hits + 1\n\nprint(\"Hits on the walls:\", hits)"
    },
    {
     "t": "text",
-    "md": "Read `step` as the life of the gas in one short moment. Every particle moves. If it has crossed a wall, its velocity across that wall is reversed and the push is added to `self.hits`.\n\nThe last two lines agree closely, and nobody told the program that *PV* = *nRT*. In two dimensions the \"volume\" is an area and, in our units, R is 1. The gas law comes out of nothing more than bouncing. Run it again: the numbers change slightly each time, because the starting positions are random."
+    "md": "**In plain words.** The first four lines set the scene. The loop then takes 10 000 steps. In each one the molecule moves on by `speed`. If it has reached a wall, two things happen: `speed = -speed` turns it round, and `hits` goes up by one. A negative speed simply means \"moving to the left\".\n\nNow squeeze the gas. Change the first line to `box = 500` and run it again. The number of hits goes from 50 to 100. Nobody typed in **Boyle's law**, but there it is: half the space, twice the hits, twice the pressure."
+   },
+   {
+    "t": "figure",
+    "id": "ch08-hits",
+    "no": "8.3",
+    "alt": "Nine particles in a roomy box and nine in a box with half the space, where the walls are hit twice as often. Moli says: same speeds.",
+    "caption": "Boyle's law from the inside: less space, more hits.",
+    "h": 300
    },
    {
     "t": "quiz",
-    "q": "You squeeze the same particles, at the same temperature, into a box with half the volume. Why does the pressure double?",
+    "q": "You squeeze a gas into half the volume at the same temperature. Why does the pressure double?",
     "options": [
      {
       "ok": false,
@@ -1404,36 +1369,28 @@ const BOOK = [
       "text": "The particles become heavier"
      }
     ],
-    "why": "Temperature fixes the speeds, so each hit is just as hard as before. The walls are closer together, so there are more hits per second on each unit of wall. That is Boyle's law seen from the inside."
-   },
-   {
-    "t": "figure",
-    "id": "ch08-hits",
-    "no": "8.3",
-    "alt": "Nine particles in a roomy box and nine in a box with half the space, where the walls are hit twice as often. Moli says: same speeds.",
-    "caption": "Boyle's law from the inside: less space, more hits.",
-    "h": 300
+    "why": "Temperature fixes the speeds, so each hit is just as hard as before. The walls are closer together, so there are more hits per second."
    },
    {
     "t": "try",
-    "id": "boyle",
-    "md": "Test Boyle's law with your own gas. Write `measure(size)` that makes a `Box` of 300 particles at temperature 2.0 with that size, runs 400 steps of 0.05, and returns its pressure.",
-    "starter": "def measure(size):\n    box = Box(n=300, size=size, temperature=2.0)\n    # run it, then return the pressure\n\nfor size in [10, 14, 20]:\n    P = measure(size)\n    print(size, \"area\", size**2, \"pressure\", P)",
-    "check": "P = measure(10)\nassert P is not None, \"measure returned None. Finish with: return box.pressure()\"\nassert 4.5 < P < 7.5, \"The pressure for size 10 should be near 6. Did you run 400 steps of 0.05?\"\nassert 1.0 < measure(20) < 2.1, \"The pressure for size 20 should be near 1.5. Use the size that was passed in.\"",
-    "solution": "def measure(size):\n    box = Box(n=300, size=size, temperature=2.0)\n    for _ in range(400):\n        box.step(0.05)\n    return box.pressure()\n\nfor size in [10, 14, 20]:\n    P = measure(size)\n    print(size, \"area\", size**2, f\"pressure {P:.2f}\", f\"P x area {P * size**2:.0f}\")"
+    "id": "hot",
+    "md": "What does heating do? Here the push on the walls is the number of hits times how hard each one is, so `push = hits * speed`. With speed 5 the push was 50 × 5 = 250. Change **one number** to make the molecule twice as fast.",
+    "starter": "speed = 5\nhits = 10000 * speed / 1000\npush = hits * speed\n\nprint(\"Hits:\", hits, \" Push:\", push)",
+    "check": "assert speed == 10, \"Twice as fast as 5 is 10. Change the first line.\"\nassert push == 1000, \"Leave the other two calculations as they were.\"",
+    "solution": "speed = 10\nhits = 10000 * speed / 1000\npush = hits * speed\n\nprint(\"Hits:\", hits, \" Push:\", push)"
    },
    {
     "t": "text",
-    "md": "*P* × area stays close to 600 while the box quadruples in area.\n\n## Where the spread of speeds comes from\n\nGive every particle the *same* speed and let them collide. In this simplified model, two random particles meet, keep their total momentum and energy, and leave in a random direction."
+    "md": "The push is four times as large, because the molecule hits twice as often *and* twice as hard. Its kinetic energy, ½*mv*^2^, is also four times as large. So pressure rises in step with energy, and energy is what temperature measures.\n\n## The spread of speeds\n\nIn a real gas the speeds are not equal, because collisions keep changing them. Python can imitate chance with **random numbers**. Here are 5000 nitrogen molecules at 298 K."
    },
    {
     "t": "run",
     "id": "spread",
-    "code": "import math\nimport matplotlib.pyplot as plt\n\ndef collide(p, q):\n    \"\"\"Elastic collision of equal masses in a random direction.\"\"\"\n    cx, cy = (p.vx + q.vx) / 2, (p.vy + q.vy) / 2\n    half = math.hypot(p.vx - q.vx, p.vy - q.vy) / 2\n    angle = random.uniform(0, 2 * math.pi)\n    dx, dy = half * math.cos(angle), half * math.sin(angle)\n    p.vx, p.vy = cx + dx, cy + dy\n    q.vx, q.vy = cx - dx, cy - dy\n\ngas = []\nfor _ in range(2000):\n    a = random.uniform(0, 2 * math.pi)\n    gas.append(Particle(0, 0, 2 * math.cos(a), 2 * math.sin(a)))    # all at speed 2\n\nbefore = sum(p.energy() for p in gas)\nfor _ in range(10000):\n    collide(*random.sample(gas, 2))\nafter = sum(p.energy() for p in gas)\n\nspeeds = [math.hypot(p.vx, p.vy) for p in gas]\nplt.hist(speeds, bins=30, label=\"2000 particles\")\nplt.axvline(2, color=\"red\", linestyle=\"--\", label=\"where they all started\")\nplt.xlabel(\"Speed\")\nplt.ylabel(\"Number of particles\")\nplt.legend()\nplt.show()\nprint(f\"Total energy before {before:.0f}, after {after:.0f}\")"
+    "code": "import random\nimport matplotlib.pyplot as plt\n\nspeeds = []\nfor molecule in range(5000):\n    x = random.gauss(0, 300)\n    y = random.gauss(0, 300)\n    z = random.gauss(0, 300)\n    speeds.append((x*x + y*y + z*z) ** 0.5)\n\nplt.hist(speeds, bins=30)\nplt.xlabel(\"Speed (m/s)\")\nplt.ylabel(\"Number of molecules\")\nplt.show()"
    },
    {
     "t": "text",
-    "md": "Each particle had only about ten collisions. That is enough to turn one single speed into the full Maxwell-Boltzmann spread, while the total energy does not change. The long tail on the right matters: those few fast particles are the ones with enough energy to react. This is the reason behind the Arrhenius equation in Chapter 6."
+    "md": "**In plain words.** A molecule can move in three directions: left-right, forward-back and up-down. `random.gauss(0, 300)` picks a random velocity for one direction, usually within 300 m/s of zero. Pythagoras then gives the overall speed, and `** 0.5` is a square root. `plt.hist` sorts the 5000 speeds into 30 groups and draws a bar for each. Run it again and the bars change slightly, because the numbers are random.\n\nThe long tail on the right matters. Those few fast molecules are the ones with enough energy to react. This is the reason behind the Arrhenius equation in Chapter 6."
    },
    {
     "t": "figure",
@@ -1444,13 +1401,21 @@ const BOOK = [
     "h": 320
    },
    {
+    "t": "try",
+    "id": "fast",
+    "md": "At 600 K the typical velocity in each direction is 422 m/s instead of 300. How many of 5000 molecules go faster than 1000 m/s? The program counts them for 298 K. Change it to 600 K.",
+    "starter": "spread = 300\n\nfast = 0\nfor molecule in range(5000):\n    x = random.gauss(0, spread)\n    y = random.gauss(0, spread)\n    z = random.gauss(0, spread)\n    if (x*x + y*y + z*z) ** 0.5 > 1000:\n        fast = fast + 1\n\nprint(fast, \"of 5000 are faster than 1000 m/s\")",
+    "check": "assert spread == 422, \"Change the first line to spread = 422.\"\nassert 450 < fast < 900, \"Leave the loop as it was. There should be several hundred fast molecules.\"",
+    "solution": "spread = 422\n\nfast = 0\nfor molecule in range(5000):\n    x = random.gauss(0, spread)\n    y = random.gauss(0, spread)\n    z = random.gauss(0, spread)\n    if (x*x + y*y + z*z) ** 0.5 > 1000:\n        fast = fast + 1\n\nprint(fast, \"of 5000 are faster than 1000 m/s\")"
+   },
+   {
     "t": "text",
-    "md": "## Real speeds\n\nFor a real gas in three dimensions, the root mean square speed is √(3*RT*/*M*), with *M* in kilograms per mole.\n\nThe formula follows from one idea: at the same temperature, all gases have the same average kinetic energy, ½*mv*^2^. If *m* is small, *v* must be large to make up for it."
+    "md": "At 298 K only about 50 molecules pass 1000 m/s. At 600 K it is more than 600. The temperature doubled, and the number of fast molecules rose more than tenfold.\n\n## Real speeds\n\nFor a real gas, the root mean square speed is √(3*RT*/*M*), with *M* in kilograms per mole. The formula follows from one idea: at the same temperature, all gases have the same average kinetic energy, ½*mv*^2^. If *m* is small, *v* must be large to make up for it."
    },
    {
     "t": "run",
     "id": "speeds",
-    "code": "def rms_speed(molar_mass_g, T=298):\n    return math.sqrt(3 * 8.314 * T / (molar_mass_g / 1000))\n\nfor gas_name, M in [(\"H2\", 2.016), (\"He\", 4.003), (\"N2\", 28.01), (\"O2\", 32.00), (\"CO2\", 44.01)]:\n    print(f\"{gas_name:4} {rms_speed(M):6.0f} m/s\")"
+    "code": "def average_speed(M):\n    return (3 * 8.314 * 298 / M) ** 0.5\n\nprint(\"Hydrogen:\", round(average_speed(0.002016)), \"m/s\")\nprint(\"Nitrogen:\", round(average_speed(0.02801)), \"m/s\")\nprint(\"Oxygen:\", round(average_speed(0.03200)), \"m/s\")\nprint(\"Carbon dioxide:\", round(average_speed(0.04401)), \"m/s\")"
    },
    {
     "t": "figure",
@@ -1475,34 +1440,34 @@ const BOOK = [
    {
     "t": "run",
     "id": "walk",
-    "code": "def walk(steps):\n    \"\"\"Distance from the start after a number of unit steps in random directions.\"\"\"\n    x = y = 0\n    for _ in range(steps):\n        a = random.uniform(0, 2 * math.pi)\n        x += math.cos(a)\n        y += math.sin(a)\n    return math.hypot(x, y)\n\nfor steps in [25, 100, 400, 1600]:\n    rms = math.sqrt(sum(walk(steps)**2 for _ in range(100)) / 100)\n    print(f\"{steps:5} steps: about {rms:5.1f} step lengths from the start\")"
+    "code": "place = 0\nfor step in range(100):\n    place = place + random.choice([-1, 1])\n\nprint(\"After 100 steps:\", place, \"steps from the start\")"
    },
    {
     "t": "text",
-    "md": "Four times as many steps only take you twice as far. The distance grows with the *square root* of time. On collisions alone, a scent would need days to cross a room. It reaches you in a minute or so because moving air carries it, which is why opening a door or switching on a fan makes such a difference."
+    "md": "`random.choice` picks one item from the list, like tossing a coin: one step left or one step right. Run it several times. After 100 steps the molecule is usually only about 10 steps from where it began. After 400 steps it is about 20 away. Four times as many steps take it only twice as far, because the distance grows with the *square root* of the time."
    },
    {
     "t": "try",
     "id": "days",
-    "md": "Diffusion time is roughly *x*^2^ ÷ 2*D*. Scent molecules in air have *D* near 1 × 10^−5^ m^2^/s. Write `diffusion_time(x)` that returns the time in **hours** to diffuse *x* metres.",
-    "starter": "def diffusion_time(x):\n    D = 1e-5     # m^2 per second\n    return 0\n\nfor x in [0.01, 0.1, 1, 5]:\n    print(x, \"m:\", round(diffusion_time(x), 3), \"hours\")",
-    "check": "assert abs(diffusion_time(1) - 13.889) < 0.01, \"For 1 m: 1 / (2e-5) = 50000 seconds, which is 13.9 hours.\"\nassert abs(diffusion_time(5) - 347.2) < 0.5, \"For 5 m you should get about 347 hours. Is x squared?\"",
-    "solution": "def diffusion_time(x):\n    D = 1e-5     # m^2 per second\n    seconds = x**2 / (2 * D)\n    return seconds / 3600\n\nfor x in [0.01, 0.1, 1, 5]:\n    print(x, \"m:\", round(diffusion_time(x), 3), \"hours\")"
+    "md": "The time to diffuse *x* metres is roughly *x*^2^ ÷ 2*D*. For a scent in air, *D* is about 0.00001 m^2^/s. Finish the last calculation to get **hours**.",
+    "starter": "x = 5\nD = 0.00001\nseconds = x**2 / (2 * D)\nhours = 0\n\nprint(\"To cross\", x, \"m takes\", round(hours), \"hours\")",
+    "check": "assert hours != 0, \"There are 3600 seconds in an hour, so divide seconds by 3600.\"\nassert abs(hours - 347.2) < 0.5, \"For 5 m you should get about 347 hours. Leave the first three lines as they were.\"",
+    "solution": "x = 5\nD = 0.00001\nseconds = x**2 / (2 * D)\nhours = seconds / 3600\n\nprint(\"To cross\", x, \"m takes\", round(hours), \"hours\")"
    },
    {
     "t": "text",
-    "md": "A centimetre takes about 5 seconds. Five metres of perfectly still air would take two weeks."
+    "md": "Five metres of perfectly still air would take two weeks. The smell reaches you in a minute or so because moving air carries it, which is why opening a door or switching on a fan makes such a difference."
    },
    {
     "t": "notebook",
-    "md": "**Two gases.** Mix 1000 particles of mass 1, all moving at speed 3 in random directions, with 1000 particles of mass 4 that are standing still. You will need a `collide` that allows for different masses. After 20 000 collisions, compare the average speed and the average kinetic energy of each kind. Which one becomes equal? What does that tell you about the meaning of temperature?",
-    "answer": "def collide_masses(p, q):\n    M = p.m + q.m\n    cx, cy = (p.m*p.vx + q.m*q.vx) / M, (p.m*p.vy + q.m*q.vy) / M\n    rel = math.hypot(p.vx - q.vx, p.vy - q.vy)\n    a = random.uniform(0, 2 * math.pi)\n    ux, uy = rel * math.cos(a), rel * math.sin(a)\n    p.vx, p.vy = cx + q.m / M * ux, cy + q.m / M * uy\n    q.vx, q.vy = cx - p.m / M * ux, cy - p.m / M * uy\n\nlight = []\nfor _ in range(1000):\n    a = random.uniform(0, 2 * math.pi)\n    light.append(Particle(0, 0, 3 * math.cos(a), 3 * math.sin(a)))\nheavy = [Particle(0, 0, 0, 0) for _ in range(1000)]\nfor p in light: p.m = 1\nfor p in heavy: p.m = 4\n\neveryone = light + heavy\nfor _ in range(20000):\n    collide_masses(*random.sample(everyone, 2))\n\nfor name, group in [(\"light\", light), (\"heavy\", heavy)]:\n    speed = sum(math.hypot(p.vx, p.vy) for p in group) / len(group)\n    energy = sum(p.m * p.energy() for p in group) / len(group)\n    print(f\"{name}: average speed {speed:.2f}, average energy {energy:.2f}\")\n# The energies become equal and the speeds do not. Temperature measures\n# average kinetic energy, whatever the mass of the particle."
+    "md": "**Heat and the fast few.** Copy the program that counts fast molecules. Run it for `spread` values of 300, 350, 400, 450 and 500 m/s, which correspond to about 300, 410, 540, 680 and 840 K, and write the results in a table. Does the number of fast molecules rise in step with the temperature, or faster? Use your table to explain why food cooks so much faster in a pressure cooker.",
+    "answer": "for spread in [300, 350, 400, 450, 500]:\n    fast = 0\n    for molecule in range(5000):\n        x = random.gauss(0, spread)\n        y = random.gauss(0, spread)\n        z = random.gauss(0, spread)\n        if (x*x + y*y + z*z) ** 0.5 > 1000:\n            fast = fast + 1\n    print(spread, \"m/s:\", fast, \"fast molecules\")\n# The number rises much faster than the temperature. A pressure cooker is\n# only about 20 degrees hotter than an open pan, but many more molecules\n# have enough energy to react."
    }
   ],
   "title": "Particles in a box",
   "question": "If gas molecules fly at 500 m/s, why does the smell of tadka take a minute to reach you?",
   "chem": "Kinetic theory, temperature, pressure, Maxwell-Boltzmann distribution, diffusion",
-  "python": "Classes, objects, random numbers, histograms",
+  "python": "Counting inside a loop, random numbers, bar charts",
   "cbse": "Class XI, The Gaseous State (formative); also Class XI Physics, kinetic theory",
   "colour": "#5b4bc4",
   "substance": "iodine vapour violet",
@@ -1534,7 +1499,7 @@ const BOOK = [
    },
    {
     "t": "text",
-    "md": "The letters stand for valence shell electron pair repulsion, and the name is the whole theory. Pairs in the outer shell repel, so they get as far apart as they can. Two pairs sit on opposite sides, three form a flat triangle, and four point to the corners of a tetrahedron. Balloons tied together at their necks do the same.\n\n## A molecule is a list of points\n\nEvery 3D molecule on a screen is stored as coordinates. Here is water, in ångströms (1 Å = 10^−10^ m), with oxygen at the origin."
+    "md": "The letters stand for valence shell electron pair repulsion, and the name is the whole theory. Pairs in the outer shell repel, so they get as far apart as they can. Two pairs sit on opposite sides, three form a flat triangle, and four point to the corners of a tetrahedron. Balloons tied together at their necks do the same.\n\n## A molecule is a list of points\n\nEvery molecule on a screen is stored as positions, like points on a graph. Here is water, in ångströms (1 Å = 10^−10^ m), with oxygen at the origin."
    },
    {
     "t": "figure",
@@ -1547,59 +1512,48 @@ const BOOK = [
    {
     "t": "run",
     "id": "water",
-    "code": "from molview import show_molecule\n\nwater = [\n    (\"O\", [0.000, 0.000, 0.000]),\n    (\"H\", [0.757, 0.586, 0.000]),\n    (\"H\", [-0.757, 0.586, 0.000]),\n]\n\nshow_molecule(water)"
-   },
-   {
-    "t": "note",
-    "kind": "python",
-    "title": "Libraries",
-    "md": "`import` brings in code that someone else has written. `molview` is a small helper that comes with this book. In the chapter notebooks it uses **py3Dmol**, a professional viewer that runs on the same kind of coordinates."
+    "code": "from molview import show_molecule\n\nwater = [\n    [\"O\", 0, 0, 0],\n    [\"H\", 0.757, 0.586, 0],\n    [\"H\", -0.757, 0.586, 0],\n]\nshow_molecule(water)"
    },
    {
     "t": "text",
-    "md": "## Measuring a bond\n\nA bond length is the distance between two points: Pythagoras in three dimensions. `numpy` subtracts the points in one step and `np.linalg.norm` finds the length of the arrow between them."
+    "md": "**In plain words.** Each line is one atom: its symbol, then how far right, how far up and how far forward it sits. Water is flat, so the last number is always 0. The first line fetches `show_molecule`, a ready-made viewer that comes with this book. Drag the molecule to turn it.\n\n## Measuring a bond and an angle\n\nThe hydrogen is 0.757 to the side of the oxygen and 0.586 above it. The bond is the long side of a right-angled triangle, so Pythagoras gives its length."
    },
    {
     "t": "run",
     "id": "length",
-    "code": "import numpy as np\n\ndef distance(p, q):\n    \"\"\"Distance in angstroms between two points.\"\"\"\n    return np.linalg.norm(np.array(p) - np.array(q))\n\nO, H1, H2 = [xyz for symbol, xyz in water]\nprint(f\"O-H bond: {distance(O, H1):.3f} angstrom = {distance(O, H1) * 100:.0f} pm\")\nprint(f\"H to H:   {distance(H1, H2):.3f} angstrom\")"
+    "code": "import math\n\nside = 0.757\nup = 0.586\n\nbond = (side**2 + up**2) ** 0.5\nhalf_angle = math.degrees(math.atan(side / up))\n\nprint(\"O-H bond:\", round(bond, 3), \"angstrom\")\nprint(\"H-O-H angle:\", round(2 * half_angle, 1), \"degrees\")"
    },
    {
     "t": "text",
-    "md": "## Measuring an angle\n\nThe angle between two arrows comes from the dot product, which you meet in Class XII maths: *a* · *b* = |*a*||*b*| cos θ. To get *a* · *b*, multiply the *x* parts, the *y* parts and the *z* parts, and add. Divide by the two lengths and you have cos θ. For water that is (−0.573 + 0.343) ÷ 0.916 = −0.25, and the angle whose cosine is −0.25 is 104.5°."
-   },
-   {
-    "t": "run",
-    "id": "angle",
-    "code": "def angle(p, centre, q):\n    \"\"\"Angle p-centre-q in degrees.\"\"\"\n    a = np.array(p) - np.array(centre)\n    b = np.array(q) - np.array(centre)\n    cosine = np.dot(a, b) / (np.linalg.norm(a) * np.linalg.norm(b))\n    return np.degrees(np.arccos(cosine))\n\nprint(f\"H-O-H angle: {angle(H1, O, H2):.1f} degrees\")"
+    "md": "**In plain words.** `** 2` squares a number and `** 0.5` takes the square root. For the angle, split the molecule down the middle. In each half, tan θ = side ÷ up, so θ is the inverse tangent, which Python calls `math.atan`. Python measures angles in radians, and `math.degrees` converts them. The two halves together make the full angle, 104.5°."
    },
    {
     "t": "try",
     "id": "methane",
-    "md": "In a perfect tetrahedron the four hydrogens sit at alternate corners of a cube. Measure the H-C-H angle in this methane and store it in `tetrahedral`. Then find the C-H bond length and store it in `ch`.",
-    "starter": "C = [0, 0, 0]\nhydrogens = [[0.629, 0.629, 0.629], [-0.629, -0.629, 0.629],\n             [-0.629, 0.629, -0.629], [0.629, -0.629, -0.629]]\n\nshow_molecule([(\"C\", C)] + [(\"H\", h) for h in hydrogens])\n\ntetrahedral = 0\nch = 0\nprint(tetrahedral, ch)",
-    "check": "assert abs(tetrahedral - 109.47) < 0.05, \"The angle should be 109.5 degrees: angle(hydrogens[0], C, hydrogens[1]).\"\nassert abs(ch - 1.0895) < 0.002, \"The angle is right. The bond length should be about 1.09: distance(C, hydrogens[0]).\"",
-    "solution": "C = [0, 0, 0]\nhydrogens = [[0.629, 0.629, 0.629], [-0.629, -0.629, 0.629],\n             [-0.629, 0.629, -0.629], [0.629, -0.629, -0.629]]\n\nshow_molecule([(\"C\", C)] + [(\"H\", h) for h in hydrogens])\n\ntetrahedral = angle(hydrogens[0], C, hydrogens[1])\nch = distance(C, hydrogens[0])\nprint(round(tetrahedral, 1), round(ch, 2))"
+    "md": "In a perfect tetrahedron the four hydrogens sit at alternate corners of a cube, 0.629 Å from the carbon in each direction. The bond length uses Pythagoras in three directions. Change **one number** so that the bond comes out right.",
+    "starter": "d = 0.629\nbond = (2 * d**2) ** 0.5\ngap = (8 * d**2) ** 0.5\n\nhalf_angle = math.degrees(math.asin(gap / 2 / bond))\nprint(\"C-H bond:\", round(bond, 2), \"angstrom\")\nprint(\"H-C-H angle:\", round(2 * half_angle, 1), \"degrees\")",
+    "check": "assert abs(bond - 1.0895) < 0.002, \"Two directions gave 2 * d**2. Methane needs three: side, up and forward.\"\nassert abs(2 * half_angle - 109.47) < 0.05, \"The bond is right. Leave the other lines as they were.\"",
+    "solution": "d = 0.629\nbond = (3 * d**2) ** 0.5\ngap = (8 * d**2) ** 0.5\n\nhalf_angle = math.degrees(math.asin(gap / 2 / bond))\nprint(\"C-H bond:\", round(bond, 2), \"angstrom\")\nprint(\"H-C-H angle:\", round(2 * half_angle, 1), \"degrees\")"
    },
    {
     "t": "text",
-    "md": "The famous 109.5° did not come from a table. It came from the geometry of a cube.\n\n## Predicting shapes\n\nVSEPR is a set of rules, so it can be a program. Count the bonded atoms and lone pairs around the central atom, and look the shape up. The key of this dictionary is a pair of numbers."
+    "md": "Here `gap` is the distance between two hydrogens. The famous 109.5° did not come from a table. It came from the geometry of a cube.\n\n## Predicting shapes\n\nVSEPR is a set of rules, so it can be a program. Count the electrons that the central atom keeps for itself, turn them into lone pairs, and choose the shape."
    },
    {
     "t": "run",
     "id": "vsepr",
-    "code": "SHAPES = {\n    (2, 0): (\"linear\", 180),\n    (3, 0): (\"trigonal planar\", 120),\n    (2, 1): (\"bent\", 119),\n    (4, 0): (\"tetrahedral\", 109.5),\n    (3, 1): (\"trigonal pyramidal\", 107),\n    (2, 2): (\"bent\", 104.5),\n    (5, 0): (\"trigonal bipyramidal\", \"90 and 120\"),\n    (6, 0): (\"octahedral\", 90),\n}\n\ndef shape(valence, bonds_used, atoms, charge=0):\n    \"\"\"\n    valence:    outer electrons of the central atom\n    bonds_used: electrons it shares (1 for each H or F, 2 for each =O)\n    atoms:      number of atoms attached\n    \"\"\"\n    lone_pairs = (valence - charge - bonds_used) // 2\n    return (lone_pairs,) + SHAPES[(atoms, lone_pairs)]\n\nexamples = [(\"CO2\", 4, 4, 2), (\"BF3\", 3, 3, 3), (\"SO2\", 6, 4, 2), (\"CH4\", 4, 4, 4),\n            (\"NH3\", 5, 3, 3), (\"H2O\", 6, 2, 2), (\"PCl5\", 5, 5, 5), (\"SF6\", 6, 6, 6)]\nfor name, valence, used, atoms in examples:\n    lone, form, degrees = shape(valence, used, atoms)\n    print(f\"{name:5} lone pairs {lone}   {form}, {degrees}\")"
+    "code": "outer = 6      # outer electrons of the central atom\nshared = 2     # electrons it shares with its neighbours\natoms = 2      # atoms attached to it\n\nlone_pairs = (outer - shared) / 2\nprint(\"Lone pairs:\", lone_pairs)\n\nif atoms == 4:\n    print(\"tetrahedral, 109.5 degrees\")\nelif atoms == 3 and lone_pairs == 0:\n    print(\"trigonal planar, 120 degrees\")\nelif atoms == 3:\n    print(\"trigonal pyramidal, about 107 degrees\")\nelif lone_pairs == 0:\n    print(\"linear, 180 degrees\")\nelse:\n    print(\"bent\")"
    },
    {
     "t": "text",
-    "md": "Follow CO~2~ and SO~2~ through the function. Both have two oxygens on double bonds. Carbon has 4 outer electrons and uses them all. Sulphur has 6 and keeps 2, so it has a lone pair, and that lone pair bends the molecule."
+    "md": "**In plain words.** The first three lines describe water. Oxygen has 6 outer electrons, shares 2 of them (1 with each hydrogen) and has 2 atoms attached. It keeps 4 electrons, which make 2 lone pairs. The rest is one question after another. Now try these:\n\n| Molecule | outer | shared | atoms |\n|---|---|---|---|\n| CO~2~ | 4 | 4 | 2 |\n| SO~2~ | 6 | 4 | 2 |\n| BF~3~ | 3 | 3 | 3 |\n| NH~3~ | 5 | 3 | 3 |\n| CH~4~ | 4 | 4 | 4 |\n\nCompare CO~2~ and SO~2~. Both have two oxygens on double bonds. Carbon uses all 4 of its outer electrons. Sulphur has 6 and keeps 2, so it has a lone pair, and that lone pair bends the molecule. The same thinking gives the shapes with five and six bonds."
    },
    {
     "t": "figure",
     "id": "ch09-shapes",
     "no": "9.3",
     "alt": "Five shapes: carbon dioxide linear, boron trifluoride trigonal planar, sulphur dioxide bent with a lone pair, phosphorus pentachloride trigonal bipyramidal and sulphur hexafluoride octahedral.",
-    "caption": "Five more shapes from the program.",
+    "caption": "Five more shapes. The last two have five and six bonds.",
     "h": 374
    },
    {
@@ -1623,16 +1577,11 @@ const BOOK = [
       "text": "Trigonal bipyramidal"
      }
     ],
-    "why": "Nitrogen starts with 5 outer electrons and loses 1 for the positive charge. The other 4 all form bonds, so there are four bonds and no lone pairs. Check with `shape(5, 4, 4, charge=1)`."
+    "why": "Nitrogen starts with 5 outer electrons and loses 1 for the positive charge. The other 4 all form bonds, so there are four bonds and no lone pairs. Check with outer = 4, shared = 4, atoms = 4."
    },
    {
     "t": "text",
     "md": "## Why water is wet\n\nOxygen pulls shared electrons towards itself more strongly than hydrogen does. Chemists say that it is more **electronegative**. In each O−H bond the oxygen end becomes slightly negative and the hydrogen end slightly positive. Each bond is an arrow, called a **dipole**, and the arrows of a molecule add up."
-   },
-   {
-    "t": "run",
-    "id": "dipole",
-    "code": "def total_arrow(centre, others):\n    \"\"\"Add unit arrows pointing from the centre to each attached atom.\"\"\"\n    total = np.array([0.0, 0.0, 0.0])\n    for p in others:\n        v = np.array(p) - np.array(centre)\n        total = total + v / np.linalg.norm(v)\n    return np.linalg.norm(total)\n\nprint(f\"CO2 (straight): {abs(total_arrow([0, 0, 0], [[1.16, 0, 0], [-1.16, 0, 0]])):.2f}\")\nprint(f\"H2O (bent):     {total_arrow(O, [H1, H2]):.2f}\")"
    },
    {
     "t": "figure",
@@ -1641,6 +1590,15 @@ const BOOK = [
     "alt": "In straight carbon dioxide two equal arrows point opposite ways and cancel. In bent water both arrows point towards oxygen and add up.",
     "caption": "Two polar bonds can cancel or add. The shape decides.",
     "h": 350
+   },
+   {
+    "t": "text",
+    "md": "Take two arrows of length 1 with an angle between them. The sideways parts cancel. Each arrow leaves cos(half the angle) along the middle."
+   },
+   {
+    "t": "run",
+    "id": "dipole",
+    "code": "def total_arrow(angle):\n    return 2 * math.cos(math.radians(angle / 2))\n\nprint(\"CO2, 180 degrees:\", round(total_arrow(180), 2))\nprint(\"H2O, 104.5 degrees:\", round(total_arrow(104.5), 2))"
    },
    {
     "t": "text",
@@ -1661,10 +1619,10 @@ const BOOK = [
    {
     "t": "try",
     "id": "symmetric",
-    "md": "Use `total_arrow` to decide whether BF~3~ is polar. Its three fluorines are 120° apart in a plane. Build their positions with `np.cos` and `np.sin`, then store the total in `bf3`.",
-    "starter": "fluorines = []\nfor degrees in [0, 120, 240]:\n    a = np.radians(degrees)\n    # add the point [cos a, sin a, 0] to the list\n\nbf3 = total_arrow([0, 0, 0], fluorines)\nprint(round(bf3, 3))",
-    "check": "assert len(fluorines) == 3, \"fluorines should hold three points. Use fluorines.append([np.cos(a), np.sin(a), 0]).\"\nassert abs(bf3) < 1e-6, \"The three arrows should cancel to zero. Check that you used cos for x and sin for y.\"",
-    "solution": "fluorines = []\nfor degrees in [0, 120, 240]:\n    a = np.radians(degrees)\n    fluorines.append([np.cos(a), np.sin(a), 0])\n\nbf3 = total_arrow([0, 0, 0], fluorines)\nprint(round(abs(bf3), 3))"
+    "md": "Is BF~3~ polar? Its three bond arrows point at 0°, 120° and 240°. The program adds up their sideways parts and their upward parts. The last angle is wrong. Change **one number**.",
+    "starter": "side = 0\nup = 0\nfor degrees in [0, 120, 180]:\n    side = side + math.cos(math.radians(degrees))\n    up = up + math.sin(math.radians(degrees))\n\ntotal = (side**2 + up**2) ** 0.5\nprint(\"Total arrow:\", round(total, 2))",
+    "check": "assert total < 0.001, \"The arrows should cancel to zero. Three equal angles in a circle are 0, 120 and 240 degrees.\"",
+    "solution": "side = 0\nup = 0\nfor degrees in [0, 120, 240]:\n    side = side + math.cos(math.radians(degrees))\n    up = up + math.sin(math.radians(degrees))\n\ntotal = (side**2 + up**2) ** 0.5\nprint(\"Total arrow:\", round(total, 2))"
    },
    {
     "t": "text",
@@ -1686,12 +1644,12 @@ const BOOK = [
    },
    {
     "t": "text",
-    "md": "## Into the professional tools\n\nIn Jupyter Notebook or Google Colab you can use the library that drug companies use every day. **RDKit** reads a molecule from a short text code called SMILES and works out its 3D shape. This block runs in the chapter notebook, but not in the interactive edition."
+    "md": "## Into the professional tools\n\nIn Jupyter Notebook or Google Colab you can use the library that drug companies use every day. **RDKit** reads a molecule from a short text code called SMILES. You do not need to understand every line here. Copy the program and change the SMILES. It runs in the chapter notebook, but not in the interactive edition."
    },
    {
     "t": "colab",
     "id": "",
-    "code": "!pip install -q rdkit py3Dmol\nfrom rdkit import Chem\nfrom rdkit.Chem import AllChem, Descriptors\nimport py3Dmol\n\nmol = Chem.AddHs(Chem.MolFromSmiles(\"CC(=O)Nc1ccc(O)cc1\"))   # paracetamol\nAllChem.EmbedMolecule(mol, randomSeed=1)\nAllChem.MMFFOptimizeMolecule(mol)\nprint(\"Molar mass:\", round(Descriptors.MolWt(mol), 2))\n\nview = py3Dmol.view(width=420, height=320)\nview.addModel(Chem.MolToMolBlock(mol), \"mol\")\nview.setStyle({\"stick\": {}, \"sphere\": {\"scale\": 0.3}})\nview.zoomTo()\nview.show()"
+    "code": "!pip install -q rdkit\nfrom rdkit import Chem\nfrom rdkit.Chem import Descriptors, Draw\n\nmolecule = Chem.MolFromSmiles(\"CC(=O)Nc1ccc(O)cc1\")\nprint(\"Molar mass:\", round(Descriptors.MolWt(molecule), 2))\nDraw.MolToImage(molecule)"
    },
    {
     "t": "figure",
@@ -1703,18 +1661,18 @@ const BOOK = [
    },
    {
     "t": "text",
-    "md": "SMILES has few rules. Letters are atoms, `=` is a double bond, and brackets hold a branch. The two `1`s mark the atoms that join to close a ring, and small letters mean a benzene-type ring. Hydrogens are left out, because RDKit can work out where they belong.\n\nCompare the molar mass with the one from your own Chapter 2 program. They match."
+    "md": "SMILES has few rules. Letters are atoms, `=` is a double bond, and brackets hold a branch. The two `1`s mark the atoms that join to close a ring, and small letters mean a benzene-type ring. Hydrogens are left out, because RDKit can work out where they belong. This is paracetamol, and its molar mass matches the one you calculated in Chapter 2. Try `CCO` (ethanol) or `CC(=O)O` (acetic acid)."
    },
    {
     "t": "notebook",
-    "md": "**Build a molecule from geometry.** Calculate coordinates for ammonia, NH~3~, with N−H bonds of 1.01 Å and H−N−H angles of 107°, and view it. Hint: put N at the origin and give the three hydrogens the same height *z*, spaced 120° apart around a circle. For what radius is the angle 107°?",
-    "answer": "L, theta = 1.01, np.radians(107)\n# The H...H distance is 2 L sin(theta/2). Three points 120 degrees apart\n# on a circle of radius r are r * sqrt(3) from each other.\nr = 2 * L * np.sin(theta / 2) / np.sqrt(3)\nz = -np.sqrt(L**2 - r**2)\n\nammonia = [(\"N\", [0, 0, 0])]\nfor degrees in [0, 120, 240]:\n    a = np.radians(degrees)\n    ammonia.append((\"H\", [float(r * np.cos(a)), float(r * np.sin(a)), float(z)]))\n\nshow_molecule(ammonia)\nprint(\"Check:\", round(float(angle(ammonia[1][1], [0, 0, 0], ammonia[2][1])), 1))"
+    "md": "**What if water had no hydrogen bonds?** The boiling points of its heavier relatives are H~2~S −60 °C, H~2~Se −41 °C and H~2~Te −2 °C, with molar masses 34, 81 and 130 g/mol. Plot boiling point against molar mass and extend the line back to water at 18 g/mol. What boiling point would you expect? How far is the real one from it?",
+    "answer": "import matplotlib.pyplot as plt\n\nmolar_mass = [34, 81, 130]\nboiling = [-60, -41, -2]\nplt.plot(molar_mass, boiling, \"o-\", label=\"H2S, H2Se, H2Te\")\nplt.plot([18], [100], \"s\", label=\"water\")\nplt.xlabel(\"Molar mass (g/mol)\")\nplt.ylabel(\"Boiling point (C)\")\nplt.legend()\nplt.show()\n# The line points to about -70 C for water. The real value is 170 degrees\n# higher, and hydrogen bonds are the reason."
    }
   ],
   "title": "Seeing molecules",
   "question": "Water and carbon dioxide both have three atoms. Why is one a liquid and the other a gas?",
   "chem": "VSEPR shapes, bond lengths and angles, polarity, hydrogen bonding",
-  "python": "Vectors with numpy, importing libraries, 3D views",
+  "python": "Simple geometry, choosing with if and elif, 3D views",
   "cbse": "Class XI, Unit 4 (Chemical Bonding and Molecular Structure)",
   "colour": "#1d8a4e",
   "substance": "nickel sulphate green",
@@ -1725,41 +1683,41 @@ const BOOK = [
   "blocks": [
    {
     "t": "text",
-    "md": "You have written a formula parser, an equation balancer, a yield calculator, gas laws, reaction rates, titration curves, a working gas, and a molecule viewer. Each solves one kind of problem. A laboratory is what you get when they work together.\n\nIn this chapter you will turn your functions into an app that someone else can use without seeing any code. Then you will plan your own investigation.\n\n## A function becomes an app\n\nThe book's `labapp` module puts sliders on any function. You give it a title, a dictionary of sliders (lowest, highest and starting value) and the function to run whenever a slider moves."
+    "md": "You have calculated molar masses, balanced equations and found limiting reagents. You have used the gas laws, followed reactions, read titration curves, bounced a molecule and measured a bond. Each program solves one kind of problem. A laboratory is what you get when they work together.\n\nIn this chapter you will turn your programs into apps that someone else can use without seeing any code. Then you will plan your own investigation.\n\n## A function becomes an app\n\nThe book's `labapp` module puts sliders on any function. You write the function, and `app` does the rest."
    },
    {
     "t": "run",
     "id": "gasapp",
-    "code": "import math\nimport matplotlib.pyplot as plt\nfrom labapp import app\n\ndef gas_lab(moles, celsius):\n    T = celsius + 273.15\n    V = [v / 2 for v in range(4, 101)]\n    plt.plot(V, [moles * 8.314 * T / v for v in V])\n    plt.ylim(0, 1500)\n    plt.xlabel(\"Volume (L)\")\n    plt.ylabel(\"Pressure (kPa)\")\n    plt.title(f\"{moles} mol at {celsius} C\")\n    plt.show()\n    print(f\"In a 10 L bottle: {moles * 8.314 * T / 10:.0f} kPa\")\n\napp(\"Gas lab\", {\"moles\": (0.5, 3.0, 1.0), \"celsius\": (-100, 300, 25)}, gas_lab)"
+    "code": "from labapp import app\n\ndef gas_lab(moles, celsius):\n    kelvin = celsius + 273.15\n    pressure = moles * 8.314 * kelvin / 10\n    print(\"Pressure in a 10 L bottle:\", round(pressure), \"kPa\")\n\napp(\"Gas lab\", {\"moles\": (1, 5, 1), \"celsius\": (-100, 300, 25)}, gas_lab)"
    },
    {
     "t": "figure",
     "id": "ch10-app",
     "no": "10.1",
-    "alt": "Sliders for moles and celsius feed the function gas_lab, which draws a graph and prints an answer.",
+    "alt": "Sliders for moles and celsius feed the function gas_lab, which works out the pressure in a 10 litre bottle.",
     "caption": "What happens each time a slider moves.",
     "h": 280
    },
    {
     "t": "text",
-    "md": "Move the sliders. Every movement runs your Python function again. The names in the dictionary must match the inputs of the function, because that is how `app` knows which value goes where.\n\n## An app that answers a question\n\nA good app answers something people really want to know. This one asks: a patient takes a tablet every few hours. Does the medicine stay at a useful level without becoming harmful? The body removes most medicines by first-order kinetics, as in Chapter 6."
+    "md": "**In plain words.** `gas_lab` is an ordinary function: two values go in, and it prints a pressure. The last line makes the app. It gives a title, then the sliders, then the name of the function. `\"moles\": (1, 5, 1)` means \"the slider for moles runs from 1 to 5 and starts at 1\". The slider names must be the same as the names in the `def` line. Move the sliders, and Python runs your function again each time.\n\n## An app that answers a question\n\nA good app answers something people really want to know. This one asks: a patient takes a tablet every few hours. Does the medicine stay at a useful level without becoming harmful? The body removes most medicines by first-order kinetics, as in Chapter 6."
    },
    {
     "t": "figure",
     "id": "ch10-dose",
     "no": "10.2",
     "alt": "The amount of medicine in the body rises with each tablet at 0, 6, 12 and 18 hours and falls in between, against lines marked too much and too little. Tara asks whether every 6 hours is enough.",
-    "caption": "500 mg every six hours, with a half-life of 2.5 hours.",
+    "caption": "500 mg every six hours, with a half-life of 3 hours.",
     "h": 330
    },
    {
     "t": "run",
     "id": "dose",
-    "code": "def dose_lab(dose_mg, hours_between, half_life_h):\n    k = 0.693 / half_life_h\n    dt, amount = 0.1, 0.0\n    times, amounts = [], []\n    steps = int(48 / dt)\n    gap = round(hours_between / dt)\n    for i in range(steps):\n        if i % gap == 0:\n            amount += dose_mg                 # swallow a tablet\n        amount -= k * amount * dt             # first-order removal\n        times.append(i * dt)\n        amounts.append(amount)\n    plt.plot(times, amounts)\n    plt.axhline(1000, color=\"red\", linestyle=\"--\", label=\"too much\")\n    plt.axhline(300, color=\"green\", linestyle=\":\", label=\"enough to work\")\n    plt.xlabel(\"Time (h)\")\n    plt.ylabel(\"In the body (mg)\")\n    plt.legend()\n    plt.show()\n    print(f\"Highest level: {max(amounts):.0f} mg\")\n    print(f\"Lowest on day 2: {min(amounts[240:]):.0f} mg\")\n\napp(\"Tablet lab\", {\"dose_mg\": (100, 1000, 500), \"hours_between\": (2, 12, 6),\n                   \"half_life_h\": (1.0, 8.0, 2.5)}, dose_lab)"
+    "code": "import matplotlib.pyplot as plt\n\ndef dose_lab(dose, gap, half_life):\n    in_body = 0\n    hours = []\n    amounts = []\n    for hour in range(48):\n        if hour % gap == 0:\n            in_body = in_body + dose\n        hours.append(hour)\n        amounts.append(in_body)\n        in_body = in_body * 0.5 ** (1 / half_life)\n    plt.plot(hours, amounts, \"o-\")\n    plt.axhline(1000, linestyle=\"--\", label=\"too much\")\n    plt.axhline(300, linestyle=\":\", label=\"enough to work\")\n    plt.xlabel(\"Time (h)\")\n    plt.ylabel(\"In the body (mg)\")\n    plt.legend()\n    plt.show()\n\napp(\"Tablet lab\", {\"dose\": (100, 1000, 500), \"gap\": (2, 12, 6),\n                   \"half_life\": (1, 8, 3)}, dose_lab)"
    },
    {
     "t": "text",
-    "md": "The program is the small-steps method from Chapter 6 with one addition: `i % gap == 0` is true once in every `gap` steps, and that is when a tablet is swallowed. (`%` gives the remainder after division.) At first each dose adds more than the body removes. As the level rises, removal speeds up, until the two match and the pattern repeats."
+    "md": "**In plain words.** The loop counts 48 hours. `hour % gap` is the remainder after dividing, so `hour % 6 == 0` is true at 0, 6, 12, 18 and so on. That is when a tablet is swallowed. At the end of each hour some medicine is removed. After one full half-life, `0.5` is left, and the power `1 / half_life` gives the share left after a single hour. Everything after that is the graph you already know.\n\nAt first each dose adds more than the body removes. As the level rises, removal speeds up, until the two match and the pattern repeats."
    },
    {
     "t": "note",
@@ -1792,16 +1750,7 @@ const BOOK = [
    },
    {
     "t": "text",
-    "md": "## Test it before you trust it\n\nAn app that gives wrong answers confidently is worse than no app. Before you share one, check it against cases where you already know the answer. In Python `assert` does this: it stays silent when something is true and stops the program when it is not."
-   },
-   {
-    "t": "run",
-    "id": "tests",
-    "code": "def dilution(c1, v1, c2):\n    \"\"\"Volume to make up to, so that c1 v1 = c2 v2.\"\"\"\n    return c1 * v1 / c2\n\nassert dilution(1.0, 10, 0.1) == 100          # ten times weaker, ten times the volume\nassert dilution(2.0, 50, 2.0) == 50           # no change, no change\nassert dilution(12, 0, 1) == 0                # nothing in, nothing out\nprint(\"All tests passed\")"
-   },
-   {
-    "t": "text",
-    "md": "Good tests include an ordinary case, a case where nothing should change, and an extreme one. The **Check** buttons in this book work the same way.\n\nDilution adds water but no solute, so the moles before and after are equal. Moles are concentration times volume, which gives *c*~1~*V*~1~ = *c*~2~*V*~2~."
+    "md": "## Test it before you trust it\n\nAn app that gives wrong answers confidently is worse than no app. Before you share one, check it against cases where you already know the answer.\n\nDilution adds water but no solute, so the moles before and after are equal. Moles are concentration times volume, which gives *c*~1~*V*~1~ = *c*~2~*V*~2~."
    },
    {
     "t": "figure",
@@ -1812,25 +1761,34 @@ const BOOK = [
     "h": 300
    },
    {
-    "t": "try",
-    "id": "dilute",
-    "md": "Turn `dilution` into an app. Write `dilution_lab(stock, target, ml)` that prints how much stock solution and how much water to mix for `ml` millilitres at the target concentration, and that prints a warning if the target is stronger than the stock. It must also **return** the volume of stock in mL, or `None` when it is impossible.",
-    "starter": "def dilution_lab(stock, target, ml):\n    if target > stock:\n        print(\"Impossible: you cannot dilute to a stronger solution\")\n        return None\n    # c1 v1 = c2 v2\n    return 0\n\napp(\"Dilution lab\", {\"stock\": (0.5, 12.0, 2.0), \"target\": (0.05, 2.0, 0.1),\n                     \"ml\": (50, 1000, 250)}, dilution_lab)",
-    "check": "assert dilution_lab(2.0, 0.1, 250) is not None, \"This should be possible, so return a number.\"\nassert abs(dilution_lab(2.0, 0.1, 250) - 12.5) < 1e-9, \"250 mL of 0.1 M from 2 M stock needs 12.5 mL: target * ml / stock.\"\nassert abs(dilution_lab(12.0, 1.0, 600) - 50) < 1e-9, \"600 mL of 1 M from 12 M stock needs 50 mL.\"\nassert dilution_lab(0.5, 1.0, 100) is None, \"When the target is stronger than the stock, return None.\"",
-    "solution": "def dilution_lab(stock, target, ml):\n    if target > stock:\n        print(\"Impossible: you cannot dilute to a stronger solution\")\n        return None\n    v = target * ml / stock\n    print(f\"Measure {v:.1f} mL of stock solution\")\n    print(f\"Add water to make {ml} mL in total\")\n    print(\"If the stock is an acid, add the acid to water, never water to acid\")\n    return v\n\napp(\"Dilution lab\", {\"stock\": (0.5, 12.0, 2.0), \"target\": (0.05, 2.0, 0.1),\n                     \"ml\": (50, 1000, 250)}, dilution_lab)"
+    "t": "run",
+    "id": "tests",
+    "code": "def stock_needed(stock, target, ml):\n    return target * ml / stock\n\nprint(\"Ten times weaker:\", stock_needed(1.0, 0.1, 100) == 10)\nprint(\"No change:\", stock_needed(2.0, 2.0, 50) == 50)\nprint(\"None at all:\", stock_needed(12, 1, 0) == 0)"
    },
    {
     "t": "text",
-    "md": "## Combine your tools\n\nHere the balancer from Chapter 3 and the yield solver from Chapter 4 work as one. It is short, because the hard parts are already inside functions. Change the reaction on the last line to one from your textbook."
+    "md": "Each line compares the function with an answer you can work out in your head, and should print `True`. Good tests include an ordinary case, a case where nothing should change, and an extreme one. The **Check** buttons in this book work the same way."
+   },
+   {
+    "t": "try",
+    "id": "dilute",
+    "md": "Turn `stock_needed` into an app. Finish the line for `water`: the rest of the mixture is water.",
+    "starter": "def dilution_lab(stock, target, ml):\n    v = stock_needed(stock, target, ml)\n    water = 0\n    print(\"Measure\", round(v, 1), \"mL of stock solution\")\n    print(\"Mix it with\", round(water, 1), \"mL of water\")\n    return water\n\napp(\"Dilution lab\", {\"stock\": (1, 12, 2), \"target\": (0.05, 1.0, 0.1),\n                     \"ml\": (50, 1000, 250)}, dilution_lab)",
+    "check": "assert dilution_lab(2.0, 0.1, 250) != 0, \"The water is the total volume minus the stock.\"\nassert abs(dilution_lab(2.0, 0.1, 250) - 237.5) < 1e-6, \"For 250 mL with 12.5 mL of stock you need 237.5 mL of water: water = ml - v.\"\nassert abs(dilution_lab(12.0, 1.0, 600) - 550) < 1e-6, \"Use ml and v, not fixed numbers.\"",
+    "solution": "def dilution_lab(stock, target, ml):\n    v = stock_needed(stock, target, ml)\n    water = ml - v\n    print(\"Measure\", round(v, 1), \"mL of stock solution\")\n    print(\"Mix it with\", round(water, 1), \"mL of water\")\n    return water\n\napp(\"Dilution lab\", {\"stock\": (1, 12, 2), \"target\": (0.05, 1.0, 0.1),\n                     \"ml\": (50, 1000, 250)}, dilution_lab)"
+   },
+   {
+    "t": "text",
+    "md": "If the stock is an acid, always add the acid to the water, never water to acid.\n\n## Combine your tools\n\nHere the molar masses of Chapter 2 and the limiting reagent of Chapter 4 work as one app. It answers the railway worker's question for any mixture."
    },
    {
     "t": "run",
     "id": "combine",
-    "code": "import re\nfrom fractions import Fraction\nfrom itertools import product as every_combination\n\nMASS = {\"H\": 1.008, \"C\": 12.011, \"N\": 14.007, \"O\": 15.999, \"Na\": 22.990, \"Mg\": 24.305,\n        \"Al\": 26.982, \"S\": 32.06, \"Cl\": 35.45, \"K\": 39.098, \"Ca\": 40.078, \"Fe\": 55.845}\n\ndef count_atoms(formula):\n    counts = {}\n    for symbol, digits in re.findall(r\"([A-Z][a-z]*)(\\d*)\", formula):\n        counts[symbol] = counts.get(symbol, 0) + int(digits or 1)\n    return counts\n\ndef molar_mass(formula):\n    return sum(MASS[s] * n for s, n in count_atoms(formula).items())\n\ndef balance(left, right, limit=8):\n    \"\"\"Small whole-number search. Swap in your Chapter 3 solver for harder equations.\"\"\"\n    names = left + right\n    signs = [1] * len(left) + [-1] * len(right)\n    atoms = [count_atoms(f) for f in names]\n    symbols = set(s for a in atoms for s in a)\n    for ks in every_combination(range(1, limit + 1), repeat=len(names)):\n        if all(sum(k * sg * a.get(s, 0) for k, sg, a in zip(ks, signs, atoms)) == 0 for s in symbols):\n            return ks\n\ndef plan(left, right, grams):\n    \"\"\"From grams of each reactant to grams of each product.\"\"\"\n    ks = balance(left, right)\n    need = dict(zip(left, ks))\n    make = dict(zip(right, ks[len(left):]))\n    rounds = {f: grams[f] / molar_mass(f) / need[f] for f in left}\n    limiting = min(rounds, key=rounds.get)\n    print(\"Balanced:\", \" + \".join(f\"{need[f]} {f}\" for f in left), \"->\",\n          \" + \".join(f\"{make[f]} {f}\" for f in right))\n    print(\"Limiting reagent:\", limiting)\n    for f in right:\n        print(f\"  {f}: {rounds[limiting] * make[f] * molar_mass(f):.1f} g\")\n\nplan([\"Fe2O3\", \"Al\"], [\"Fe\", \"Al2O3\"], {\"Fe2O3\": 1000, \"Al\": 300})"
+    "code": "def iron_lab(oxide_grams, aluminium_grams):\n    oxide_rounds = oxide_grams / 159.69\n    aluminium_rounds = aluminium_grams / 26.98 / 2\n\n    if oxide_rounds < aluminium_rounds:\n        print(\"Iron oxide is limiting\")\n    else:\n        print(\"Aluminium is limiting\")\n\n    rounds = min(oxide_rounds, aluminium_rounds)\n    print(\"Iron made:\", round(2 * rounds * 55.85), \"g\")\n\napp(\"Thermite lab\", {\"oxide_grams\": (100, 2000, 1000),\n                     \"aluminium_grams\": (0, 800, 300)}, iron_lab)"
    },
    {
     "t": "text",
-    "md": "## Your investigation\n\nCBSE sets aside about 10 periods for an investigatory project. Choose a question that has a measurable answer, and that a model and an experiment can both approach. These are starting points:\n\n| Question | Model it with | Measure it with |\n|---|---|---|\n| Which antacid tablet neutralises the most acid for one rupee? | Chapters 4 and 7 | A back titration |\n| How does temperature change the rate of a reaction? | Chapter 6 | Sodium thiosulphate and dilute HCl, timing the cloudy cross |\n| Do different brands of vinegar match their labels? | Chapter 7 | A titration with standard NaOH |\n| How fast does a drop of ink spread in hot and cold water? | Chapter 8 | A ruler, a phone camera and a stopwatch |\n| How much vitamin C do fruit juices lose after a day in the open? | Chapter 6 | An iodine titration |"
+    "md": "To build your own, choose a reaction from your textbook, balance it, and change the molar masses and coefficients.\n\n## Your investigation\n\nCBSE sets aside about 10 periods for an investigatory project. Choose a question that has a measurable answer, and that a model and an experiment can both approach. These are starting points:\n\n| Question | Model it with | Measure it with |\n|---|---|---|\n| Which antacid tablet neutralises the most acid for one rupee? | Chapters 4 and 7 | A back titration |\n| How does temperature change the rate of a reaction? | Chapter 6 | Sodium thiosulphate and dilute HCl, timing the cloudy cross |\n| Do different brands of vinegar match their labels? | Chapter 7 | A titration with standard NaOH |\n| How fast does a drop of ink spread in hot and cold water? | Chapter 8 | A ruler, a phone camera and a stopwatch |\n| How much vitamin C do fruit juices lose after a day in the open? | Chapter 6 | An iodine titration |"
    },
    {
     "t": "note",
@@ -1860,19 +1818,19 @@ const BOOK = [
    },
    {
     "t": "notebook",
-    "md": "**Your project plan.** Write down: 1. your question in one sentence, 2. what you will change and what you will measure, 3. which functions from this book you will use, 4. what you predict and why, 5. one thing that your model ignores."
+    "md": "**Your project plan.** Write down: 1. your question in one sentence, 2. what you will change and what you will measure, 3. which programs from this book you will use, 4. what you predict and why, 5. one thing that your model ignores."
    },
    {
     "t": "note",
     "kind": "note",
     "title": "You finished",
-    "md": "Ten chapters ago an atom was four variables. You now have a set of tools that you wrote, tested and understand. Save your notebooks, put them on GitHub or in your project file, and show somebody. The best way to find out what you know is to explain it."
+    "md": "Ten chapters ago your first program added 11 and 12. You now have a set of tools that you ran, changed and understand. Save your notebooks, put them on GitHub or in your project file, and show somebody. The best way to find out what you know is to explain it."
    }
   ],
   "title": "Build your virtual lab",
   "question": "What will you make with everything you know?",
   "chem": "Bringing the toolkit together in one investigation",
-  "python": "Combining functions, building an app, testing, planning a project",
+  "python": "Turning functions into apps, testing, planning a project",
   "cbse": "Class XI and XII project work (10 periods, 4 marks in the practical exam)",
   "colour": "#30343f",
   "substance": "graphite",

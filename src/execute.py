@@ -24,7 +24,7 @@ def run(f):
         if first.startswith('%%writefile'):
             c.outputs = []
         problems += [f'{first[:60]}: {o.ename}: {o.evalue}' for o in c.outputs if o.output_type == 'error']
-        c.outputs = [o for o in c.outputs if not (o.output_type == 'stream' and (o.name == 'stderr' or 'pip install' in o.text))]
+        c.outputs = [o for o in c.outputs if not (o.output_type == 'stream' and (o.name == 'stderr' or 'pip install' in o.text or '\x1b[' in o.text or '/pip' in o.text))]
     nbformat.write(nb, f)
     return os.path.basename(f), problems
 

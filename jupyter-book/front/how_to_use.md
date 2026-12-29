@@ -50,4 +50,4 @@ A common mistake, in code or in chemistry.
 
 ## Exercises
 
-Each chapter ends with exercises graded ★ (warm-up), ★★ (practice) and ★★★ (challenge). Click **Solution** only after you have tried. The exercises use the functions from their chapter, so run the chapter's cells first.
+Each chapter ends with exercises graded ★ (warm-up), ★★ (practice) and ★★★ (challenge). Click **Solution** only after you have tried. The exercises use the names and functions from their chapter, so run the chapter's cells first.

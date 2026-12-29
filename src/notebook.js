@@ -70,7 +70,7 @@ function makeNotebook(ch, codeOf, myst = false, figure = FIGURE_URL) {
     md(box(cls, badge, x.assumes) + `\n\n**${ch.question}**\n\n| In this chapter | |\n|---|---|\n| Chemistry | ${ch.chem} |\n| Python | ${ch.python} |\n| CBSE | ${ch.cbse} |\n| Time | ${ch.time} |\n\n<div class="run-row"><span>Run this chapter:</span><a class="run-btn" href="../notebooks/chapter-${String(ch.n).padStart(2, '0')}.ipynb" download>⬇️ Jupyter Notebook</a><a class="run-btn" href="https://colab.research.google.com/github/bahadursk/molecule-lab/blob/main/notebooks/chapter-${String(ch.n).padStart(2, '0')}.ipynb">🚀 Google Colab</a><a class="run-help" href="../front/jupyter_notebook.html">New to Jupyter? Start here</a></div>`);
   }
   const all = ch.blocks.map(b => b.code || b.starter || '').join('\n');
-  for (const h of Object.keys(HELPERS)) if (all.includes('from ' + h)) { md('**Set-up.** Run this cell once. It adds a small helper that the chapter uses.'); py(HELPERS[h]); if (myst) cells.at(-1).metadata = { tags: ['hide-input'] }; }
+  for (const h of Object.keys(HELPERS)) if (all.includes('from ' + h)) { md('**Set-up.** Run this cell once. It adds a small helper that the chapter uses. You do not need to read it.'); py(HELPERS[h]); if (myst) cells.at(-1).metadata = { tags: ['hide-input'] }; }
   let section = 0;
   const number = s => x ? s.replace(/^## /gm, () => `## ${ch.n}.${++section} `) : s;
   for (const b of ch.blocks) {
@@ -84,7 +84,7 @@ function makeNotebook(ch, codeOf, myst = false, figure = FIGURE_URL) {
     else if (b.t === 'run' || b.t === 'colab') py(codeOf(b));
     else if (b.t === 'try') {
       md(`### Your turn\n\n${m(b.md)}`); py(codeOf(b));
-      py(`# Check your answer\n${b.check}\nprint("Correct!")`); cells.at(-1).metadata = { tags: ['check', 'raises-exception', ...(myst ? ['hide-input'] : [])] };
+      py(`# Check your answer: just run this cell, you do not need to read it\n${b.check}\nprint("Correct!")`); cells.at(-1).metadata = { tags: ['check', 'raises-exception', ...(myst ? ['hide-input'] : [])] };
       md(fold('Show one solution', `\`\`\`python\n${b.solution}\n\`\`\``));
     } else if (b.t === 'quiz') md(`### Quick check\n\n${m(b.q)}\n\n` + b.options.map((o, i) => `${'ABCD'[i]}. ${m(o.text)}`).join('\n\n') + '\n\n' + fold('Answer', `**${'ABCD'[b.options.findIndex(o => o.ok)]}.** ${m(b.why)}`));
     else if (b.t === 'number') md(`### Quick check\n\n${m(b.q)}\n\n` + fold('Answer', `**${b.answer} ${m(b.unit)}.** ${m(b.why)}`));

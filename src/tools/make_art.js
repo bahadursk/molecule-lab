@@ -17,9 +17,9 @@ const title = `<div style="width:640px;height:512px;text-align:center;font-style
 // symbol, name, chapter, colour, column, row
 const T = [], add = (row, cols, list) => list.split(';').forEach((s, i) => T.push([...s.split(','), cols[i], row]));
 add(1, [1, 12], 'Va,Variables,1,dark;Li,Lists,1,dark');
-add(2, [1, 2, 7, 8, 9, 10, 11, 12], 'Di,Dictionaries,1,dark;Lo,Loops,1,dark;Pt,Periodic trends,1,violet;Mm,Molar mass,2,violet;Eq,Balanced equations,3,violet;Lr,Limiting reagent,4,violet;Yd,Percentage yield,4,violet;Gl,Gas laws,5,violet');
-add(3, [1, 2, 7, 8, 9, 10, 11, 12], 'Fn,Functions,1,dark;St,Strings,2,dark;Vw,van der Waals,5,violet;Kn,Reaction rates,6,violet;Ar,Arrhenius,6,violet;pH,Acids and bases,7,violet;Ti,Titration,7,violet;Mb,Molecular speeds,8,violet');
-add(4, [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], 'If,Decisions,4,dark;Cl,Classes,8,dark;Mp,Matplotlib,1,teal;Np,NumPy,6,teal;3D,py3Dmol,9,teal;Rd,RDKit,9,teal;Pa,Parser,2,amber;Mx,Matrix,3,amber;Eu,Small steps,6,amber;Bi,Bisection,7,amber;Rw,Random walk,8,amber;Vs,VSEPR shapes,9,violet');
+add(2, [1, 2, 7, 8, 9, 10, 11, 12], 'Di,Dictionaries,2,dark;Lo,Loops,1,dark;Pt,Periodic trends,1,violet;Mm,Molar mass,2,violet;Eq,Balanced equations,3,violet;Lr,Limiting reagent,4,violet;Yd,Percentage yield,4,violet;Gl,Gas laws,5,violet');
+add(3, [1, 2, 7, 8, 9, 10, 11, 12], 'Fn,Functions,5,dark;St,Strings,2,dark;Vw,van der Waals,5,violet;Kn,Reaction rates,6,violet;Ar,Arrhenius,6,violet;pH,Acids and bases,7,violet;Ti,Titration,7,violet;Mb,Molecular speeds,8,violet');
+add(4, [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], 'If,Decisions,3,dark;Wh,While loops,6,dark;Mp,Matplotlib,1,teal;Rn,Random numbers,8,teal;3D,py3Dmol,9,teal;Rd,RDKit,9,teal;Bf,Brute force,3,amber;Hl,Half-life,6,amber;Eu,Small steps,6,amber;Bi,Bisection,7,amber;Rw,Random walk,8,amber;Vs,VSEPR shapes,9,violet');
 add(5, [5, 6, 7, 8], 'Dp,Dipoles,9,violet;Ap,Apps,10,rose;Te,Testing,10,rose;Pj,Your project,10,rose');
 const table = `<div style="width:1440px;box-sizing:border-box;padding:36px 40px 30px;background:#fff;color:${C.dark};text-align:center;${FONT}">
 <div style="font-size:40px;font-weight:700">Periodic Table of the Molecule Lab</div>
