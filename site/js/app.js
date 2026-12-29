@@ -150,6 +150,7 @@ function chapter(c) {
   const p = $('.page', main), before = [];
   c.blocks.forEach((b, i) => {
     if (b.t === 'text') p.insertAdjacentHTML('beforeend', render(b.md));
+    else if (b.t === 'figure') p.append(h(`<figure><img src="${typeof FIGURES === 'undefined' ? `figures/${b.id}.svg` : FIGURES[b.id]}" alt="${esc(b.alt)}" width="1000" height="${b.h}" loading="lazy"><figcaption><b>Figure ${b.no}.</b> ${inline(b.caption)}</figcaption></figure>`));
     else if (b.t === 'note') p.append(h(`<aside class="note ${b.kind}"><h3>${inline(b.title)}</h3>${render(b.md)}</aside>`));
     else if (b.t === 'sim') { const e = h(`<div class="block sim"><div class="pad"><p>${inline(b.md)}</p></div><div class="pad stage"></div></div>`); p.append(e); SIMS[b.id]($('.stage', e)); }
     else if (b.t === 'run') { const [e, cell] = codeCell(c, b, before); p.append(e); before.push(cell); }

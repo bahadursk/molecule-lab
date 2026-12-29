@@ -53,7 +53,8 @@ const DOCS = [
   ['from labapp', 'Jupyter widgets (ipywidgets)', 'https://ipywidgets.readthedocs.io/'],
   ['from rdkit', 'Getting started with the RDKit in Python', 'https://www.rdkit.org/docs/GettingStartedInPython.html'],
   ['py3Dmol', 'py3Dmol on PyPI', 'https://pypi.org/project/py3Dmol/']];
-function makeNotebook(ch, codeOf, myst = false) {
+const FIGURE_URL = id => `https://bahadursk.github.io/molecule-lab/interactive/figures/${id}.svg`;
+function makeNotebook(ch, codeOf, myst = false, figure = FIGURE_URL) {
   const cells = [], lines = s => s.replace(/\n$/, '').split(/(?<=\n)/);
   const md = s => cells.push({ cell_type: 'markdown', metadata: {}, source: lines(s) });
   const py = s => cells.push({ cell_type: 'code', metadata: {}, execution_count: null, outputs: [], source: lines(s) });
@@ -74,6 +75,7 @@ function makeNotebook(ch, codeOf, myst = false) {
   const number = s => x ? s.replace(/^## /gm, () => `## ${ch.n}.${++section} `) : s;
   for (const b of ch.blocks) {
     if (b.t === 'text') md(m(number(b.md)));
+    else if (b.t === 'figure') md(myst ? `:::{figure} ../_static/figures/${b.id}.svg\n:alt: ${b.alt}\n:figclass: lab-figure\n\n**Figure ${b.no}.** ${m(b.caption)}\n:::` : `![${b.alt.replace(/[\[\]]/g, '')}](${figure(b.id)})\n\n**Figure ${b.no}.** ${m(b.caption)}`);
     else if (b.t === 'note') {
       const [cls, icon] = { warning: ['warning', ''], exam: ['important', ''], python: ['tip', ''] }[b.kind] || ['chem-note', '⚗️ '];
       md(box(cls, (myst ? icon : '') + m(b.title), m(b.md)));

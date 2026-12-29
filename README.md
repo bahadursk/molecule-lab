@@ -52,6 +52,8 @@ python tests/test_code.py   # checks solutions, unfinished answers and exercise 
 
 `node src/build.js` clears the stored results in `jupyter-book/chapters/`, so always run `execute.py` after it. The front pages and appendices are ordinary Markdown files in `jupyter-book/`. `node src/tools/make_art.js` redraws the logo and the title picture.
 
+The figures are drawn by code. `python src/tools/make_figures.py` writes `src/figures/*.svg` and `node src/tools/make_pngs.js` makes the copies for the student notebooks. A chapter shows a figure with a `::: figure name` block that holds an `alt:` line and a caption. All drawings, including the characters Tara and Moli, were made for this book, and every figure must also be readable in black and white.
+
 ## Software inside
 
 The interactive book runs Python with [Brython](https://brython.info) 3.15.1 (BSD licence, in `vendor/`), with three small number-formatting fixes described in `src/patch_brython.py`. It includes book-sized versions of numpy and matplotlib that cover the commands used in the chapters.
