@@ -1157,7 +1157,7 @@ const BOOK = [
     "t": "note",
     "kind": "python",
     "title": "Libraries",
-    "md": "`import` brings in code that someone else has written. `molview` is a small helper that comes with this book. In the Colab notebooks it uses **py3Dmol**, a professional viewer that runs on the same kind of coordinates."
+    "md": "`import` brings in code that someone else has written. `molview` is a small helper that comes with this book. In the chapter notebooks it uses **py3Dmol**, a professional viewer that runs on the same kind of coordinates."
    },
    {
     "t": "text",
@@ -1262,7 +1262,7 @@ const BOOK = [
    },
    {
     "t": "text",
-    "md": "## Into the professional tools\n\nIn Google Colab you can use the library that drug companies use every day. **RDKit** reads a molecule from a short text code called SMILES and works out its 3D shape. This block runs in Colab and not in this page."
+    "md": "## Into the professional tools\n\nIn Jupyter Notebook or Google Colab you can use the library that drug companies use every day. **RDKit** reads a molecule from a short text code called SMILES and works out its 3D shape. This block runs in the chapter notebook, but not in the interactive edition."
    },
    {
     "t": "colab",

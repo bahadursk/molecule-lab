@@ -1281,7 +1281,7 @@ const BOOK = [
     "t": "note",
     "kind": "python",
     "title": "Libraries",
-    "md": "`import` brings in code that someone else has written. `molview` is a small helper that comes with this book. In the Colab notebooks it uses **py3Dmol**, a professional viewer that runs on the same kind of coordinates."
+    "md": "`import` brings in code that someone else has written. `molview` is a small helper that comes with this book. In the chapter notebooks it uses **py3Dmol**, a professional viewer that runs on the same kind of coordinates."
    },
    {
     "t": "text",
@@ -1386,7 +1386,7 @@ const BOOK = [
    },
    {
     "t": "text",
-    "md": "## Into the professional tools\n\nIn Google Colab you can use the library that drug companies use every day. **RDKit** reads a molecule from a short text code called SMILES and works out its 3D shape. This block runs in Colab and not in this page."
+    "md": "## Into the professional tools\n\nIn Jupyter Notebook or Google Colab you can use the library that drug companies use every day. **RDKit** reads a molecule from a short text code called SMILES and works out its 3D shape. This block runs in the chapter notebook, but not in the interactive edition."
    },
    {
     "t": "colab",
@@ -1634,10 +1634,10 @@ function makeNotebook(ch, codeOf, myst = false) {
   const fold = (title, body) => myst ? box('dropdown', title, body) : `<details><summary>${title}</summary>\n\n${body}\n\n</details>`;
   const m2 = s => s.split(/(```[\s\S]*?```)/).map((p, i) => i % 2 ? p : m(p)).join('');
   const x = ch.extra;      // summary, AI corner and graded exercises (src/extra), used by the Jupyter Book and the Colab notebooks
-  md(`# Chapter ${ch.n}: ${ch.title}` + (myst ? '' : `\n\n*${ch.question}*\n\nFrom **The Molecule Lab: Learning Chemistry by Coding in Python**. Run the cells from top to bottom with Shift + Enter.`));
+  md(`# Chapter ${ch.n}: ${ch.title}` + (myst ? '' : `\n\n*${ch.question}*\n\nFrom **The Molecule Lab: Learning Chemistry by Coding in Python**. This notebook works in Jupyter Notebook and in Google Colab. Run the cells from top to bottom with Shift + Enter.`));
   if (myst) {
     const [cls, badge] = LEVELS[x.level];
-    md(box(cls, badge, x.assumes) + `\n\n**${ch.question}**\n\n| In this chapter | |\n|---|---|\n| Chemistry | ${ch.chem} |\n| Python | ${ch.python} |\n| CBSE | ${ch.cbse} |\n| Time | ${ch.time} |`);
+    md(box(cls, badge, x.assumes) + `\n\n**${ch.question}**\n\n| In this chapter | |\n|---|---|\n| Chemistry | ${ch.chem} |\n| Python | ${ch.python} |\n| CBSE | ${ch.cbse} |\n| Time | ${ch.time} |\n\n<div class="run-row"><span>Run this chapter:</span><a class="run-btn" href="../notebooks/chapter-${String(ch.n).padStart(2, '0')}.ipynb" download>⬇️ Jupyter Notebook</a><a class="run-btn" href="https://colab.research.google.com/github/bahadursk/molecule-lab/blob/main/notebooks/chapter-${String(ch.n).padStart(2, '0')}.ipynb">🚀 Google Colab</a><a class="run-help" href="../front/jupyter_notebook.html">New to Jupyter? Start here</a></div>`);
   }
   const all = ch.blocks.map(b => b.code || b.starter || '').join('\n');
   for (const h of Object.keys(HELPERS)) if (all.includes('from ' + h)) { md('**Set-up.** Run this cell once. It adds a small helper that the chapter uses.'); py(HELPERS[h]); if (myst) cells.at(-1).metadata = { tags: ['hide-input'] }; }
@@ -2194,7 +2194,7 @@ function teachers() {
   <h2>Running a lesson</h2><ul><li>Open with the chapter question and collect predictions on the board before anyone touches a computer.</li><li>Use the simulation next. It works on a projector, so one computer is enough for a whole class.</li><li>Put students in pairs for the code. One types, the other reads the program aloud and says what each line does, and they swap at every “Your turn”.</li><li>Leave the last ten minutes for the Lab Notebook question. It makes a good homework task.</li></ul>
   <h2>If computers or internet are scarce</h2><p>The offline book is one HTML file. Copy it to a pen drive and open it in a browser such as Chrome, Edge or Firefox: the lessons, simulations and Python all work without a connection. On a phone, some file apps show only a preview, so open it from the browser. The notebooks run in Google Colab, or offline in Jupyter with numpy and matplotlib installed.</p>
   <h2>Marking</h2><p>The Check buttons test what a student's code does, not how it is written, so different solutions can pass. Progress and notes are stored only in the student's own browser. Ask students to save the chapter notebook and hand that in.</p>
-  <h2>What runs in the page</h2><p>Python here is Brython 3.15.1, with small book-sized versions of numpy and matplotlib that cover the commands these chapters use. The same code runs unchanged with the full libraries in Colab. For larger projects, move to the notebooks.</p></div>`;
+  <h2>What runs in the page</h2><p>Python here is Brython 3.15.1, with small book-sized versions of numpy and matplotlib that cover the commands these chapters use. The same code runs unchanged with the full libraries in Jupyter Notebook and Google Colab. For larger projects, move to the notebooks.</p></div>`;
 }
 
 // ---------- moving about

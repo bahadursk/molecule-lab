@@ -9,7 +9,12 @@
 
 *The Molecule Lab* teaches school chemistry and Python together. Each chapter opens with a mystery from everyday life, such as why a packet of chips swells on the road to Leh. You then write the program that solves it. No coding experience is needed: your first program describes a sodium atom, and your last is a virtual laboratory that you designed.
 
-Every chapter is a Jupyter notebook. You can read it here, or press the 🚀 **launch** button at the top of a chapter to open it in **Google Colab** and run, edit and break the code yourself, with nothing to install. The ⬇️ **download** button gives you a copy to run on your own computer.
+Every chapter is a Jupyter notebook. You can read it here, or run, edit and break the code yourself in either of two free tools:
+
+- **Jupyter Notebook**, on your own computer. Your work stays with you, and after the set-up most chapters need no internet. This is the tool that working scientists use. [Start with Jupyter Notebook](front/jupyter_notebook.md), or <a href="notebooks/molecule-lab-notebooks.zip" download>download all ten chapters</a>.
+- **Google Colab**, in your browser. There is nothing to install, but you need a Google account and an internet connection.
+
+Both open the same notebooks. The two buttons are at the top of every chapter.
 
 There is also an <a href="interactive/index.html">**interactive edition**</a> with ten simulations. It runs Python inside your browser, even without internet.
 

@@ -6,6 +6,7 @@ parts:
       - file: front/preface
       - file: front/how_to_use
       - file: front/installation
+      - file: front/jupyter_notebook
   - caption: Part I · Atoms, Formulas and Equations
     chapters:
       - file: chapters/chapter-01

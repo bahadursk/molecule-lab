@@ -26,6 +26,12 @@ Each chapter pairs one piece of the CBSE Chemistry (043) syllabus for 2026-27 wi
 
 The interactive edition is one HTML file. Copy it to a pen drive and open it in Chrome, Edge or Firefox. The lessons, simulations and Python all work without a connection.
 
+## Jupyter Notebook in a school computer lab
+
+- Install Jupyter Notebook and the libraries once on each computer. The steps are in [Your First Jupyter Notebook](../front/jupyter_notebook.md).
+- Copy the <a href="../notebooks/molecule-lab-notebooks.zip" download>ten chapter notebooks</a> to each computer from a pen drive. Students need no accounts, and only the 3D views in Chapter 9 need internet.
+- Ask students to save their notebook under their own name. The file holds their code, results and notes together, so it can be handed in like a lab record.
+
 ## Marking
 
 The check cells test what a student's code does, not how it is written, so different solutions can pass.

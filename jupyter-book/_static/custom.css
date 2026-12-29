@@ -59,3 +59,9 @@ html[data-theme="dark"] .map-amber { --c: #f2b95c; --bg: #33280f; }
 html[data-theme="dark"] .map-rose { --c: #f58fb0; --bg: #3a1c27; }
 html[data-theme="dark"] .map-grey { --c: #c3cad1; --bg: #262b30; }
 html[data-theme="dark"] :is(.map-num, .map-tag) { color: #14181c; }
+
+/* Jupyter Notebook and Colab buttons at the top of each chapter */
+.run-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 0.8rem; margin: 1.25rem 0 1.75rem; }
+.run-row > span { font-weight: 600; }
+.bd-article .run-row a.run-btn { background: var(--mdp-violet); color: #fff; font-weight: 600; text-decoration: none; padding: 0.45rem 1rem; border-radius: 8px; }
+.bd-article .run-row a.run-btn:hover { background: #5637b8; color: #fff; text-decoration: underline; }

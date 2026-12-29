@@ -15,7 +15,7 @@ The ten chapters are grouped into four parts.
 
 ## What you need
 
-A computer or tablet with a web browser is enough. [Getting Python Running](installation.md) describes three ways to begin, and one of them works without internet.
+A computer or tablet with a web browser is enough. [Getting Python Running](installation.md) describes the ways to begin: Jupyter Notebook on your own computer, Google Colab in a browser, or the interactive edition, which needs no set-up at all.
 
 ## How this edition was made
 

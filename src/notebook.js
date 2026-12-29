@@ -63,10 +63,10 @@ function makeNotebook(ch, codeOf, myst = false) {
   const fold = (title, body) => myst ? box('dropdown', title, body) : `<details><summary>${title}</summary>\n\n${body}\n\n</details>`;
   const m2 = s => s.split(/(```[\s\S]*?```)/).map((p, i) => i % 2 ? p : m(p)).join('');
   const x = ch.extra;      // summary, AI corner and graded exercises (src/extra), used by the Jupyter Book and the Colab notebooks
-  md(`# Chapter ${ch.n}: ${ch.title}` + (myst ? '' : `\n\n*${ch.question}*\n\nFrom **The Molecule Lab: Learning Chemistry by Coding in Python**. Run the cells from top to bottom with Shift + Enter.`));
+  md(`# Chapter ${ch.n}: ${ch.title}` + (myst ? '' : `\n\n*${ch.question}*\n\nFrom **The Molecule Lab: Learning Chemistry by Coding in Python**. This notebook works in Jupyter Notebook and in Google Colab. Run the cells from top to bottom with Shift + Enter.`));
   if (myst) {
     const [cls, badge] = LEVELS[x.level];
-    md(box(cls, badge, x.assumes) + `\n\n**${ch.question}**\n\n| In this chapter | |\n|---|---|\n| Chemistry | ${ch.chem} |\n| Python | ${ch.python} |\n| CBSE | ${ch.cbse} |\n| Time | ${ch.time} |`);
+    md(box(cls, badge, x.assumes) + `\n\n**${ch.question}**\n\n| In this chapter | |\n|---|---|\n| Chemistry | ${ch.chem} |\n| Python | ${ch.python} |\n| CBSE | ${ch.cbse} |\n| Time | ${ch.time} |\n\n<div class="run-row"><span>Run this chapter:</span><a class="run-btn" href="../notebooks/chapter-${String(ch.n).padStart(2, '0')}.ipynb" download>⬇️ Jupyter Notebook</a><a class="run-btn" href="https://colab.research.google.com/github/bahadursk/molecule-lab/blob/main/notebooks/chapter-${String(ch.n).padStart(2, '0')}.ipynb">🚀 Google Colab</a><a class="run-help" href="../front/jupyter_notebook.html">New to Jupyter? Start here</a></div>`);
   }
   const all = ch.blocks.map(b => b.code || b.starter || '').join('\n');
   for (const h of Object.keys(HELPERS)) if (all.includes('from ' + h)) { md('**Set-up.** Run this cell once. It adds a small helper that the chapter uses.'); py(HELPERS[h]); if (myst) cells.at(-1).metadata = { tags: ['hide-input'] }; }

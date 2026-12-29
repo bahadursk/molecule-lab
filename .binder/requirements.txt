@@ -1,0 +1,6 @@
+notebook>=7
+numpy
+matplotlib
+ipywidgets
+py3Dmol
+rdkit

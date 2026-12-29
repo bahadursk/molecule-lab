@@ -10,7 +10,7 @@ By Dr. Bahadur Sk. Learning chemistry by coding in Python: ten chapters for Clas
 |---|---|
 | `offline/molecule-lab-offline.html` | The interactive book in one file. Download it and open it in a browser. It needs no internet and no installation. |
 | `jupyter-book/` | The Jupyter Book edition, set up like [Coding Molecules](https://bahadursk.github.io/molecules-data-python/intro.html). Every program's results are stored in it. |
-| `notebooks/` | One notebook per chapter for students, for Google Colab or Jupyter. |
+| `notebooks/` | One notebook per chapter for students, for Jupyter Notebook or Google Colab. |
 | `site/` | The interactive book as a website folder. |
 | `src/` | The source. The chapters are the text files in `src/ch/`. The summaries, AI corners and graded exercises are in `src/extra/`. |
 | `tests/` | Runs every program, exercise and solution in the book. |
@@ -28,9 +28,17 @@ Open `jupyter-book/_build/html/intro.html` in a browser. The interactive book is
 
 GitHub also builds the website after every push to `main` and puts it online.
 
-## Open a chapter in Colab
+## Run a chapter
 
-Press the rocket button at the top of any chapter online and choose **Colab**. The student notebooks are also in `notebooks/`.
+**Jupyter Notebook:** the first time, install it with the libraries. Then start it inside the `notebooks/` folder:
+
+```bash
+pip install notebook numpy matplotlib ipywidgets py3Dmol rdkit
+cd notebooks
+jupyter notebook
+```
+
+**Google Colab:** press the Google Colab button at the top of any chapter [online](https://bahadursk.github.io/molecule-lab/intro.html).
 
 ## Change the book
 
