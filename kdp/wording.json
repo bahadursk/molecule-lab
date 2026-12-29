@@ -1,13 +1,18 @@
 {
  "comment": "Sentences that only make sense on a screen, and what the printed and Kindle editions say instead. The build warns when a sentence is no longer in the chapter.",
- "1": [["Press **Run** to see what this program prints, then change it to describe a different element.", "The result is printed under the program. Run it yourself, then change it to describe a different element."],
-       ["Step through the elements and watch the outer shell fill up and start again.", "In the simulation you step through the elements and watch the outer shell fill up and start again."],
-       ["Move from element 1 to element 20. What do", "This is sodium. Shaded elements are in the same group. What do"]],
- "2": [["Type a formula and step through it one move at a time.", "The simulation takes any formula and steps through it one move at a time."]],
- "4": [["Give it 6 H~2~ and 5 O~2~.", "The picture shows 6 H~2~ and 5 O~2~."]],
- "6": [["Start the reaction and watch what the crowd does.", "In the simulation you start the reaction and watch what the crowd does."],
-       ["If that happens here, press **Stop**.", "If that happens, press **Stop** in your notebook."]],
- "9": [["Drag a molecule to rotate it.", "On screen, you can drag a molecule to rotate it."]],
- "10": [["Move the sliders. Every movement", "In a notebook you can move the sliders. Every movement"],
-        ["The **Check** buttons in this book work the same way.", "The check cells in the notebooks work the same way."]]
+ "1": [
+  ["Press **Run** to try one.", "The result is printed under each program. Run it yourself to try one."],
+  ["Step through the elements and watch the outer shell fill up and start again.", "In the simulation you step through the elements and watch the outer shell fill up and start again."],
+  ["Move from element 1 to element 20. What do", "This is sodium. Shaded elements are in the same group. What do"]],
+ "4": [
+  ["Give it 6 H~2~ and 5 O~2~.", "The picture shows 6 H~2~ and 5 O~2~."]],
+ "6": [
+  ["Start the reaction and watch what the crowd does.", "In the simulation you start the reaction and watch what the crowd does."],
+  ["Press **Stop**, then look", "If that happens, press **Stop** in your notebook, then look"]],
+ "9": [
+  ["Drag a molecule to rotate it.", "On screen, you can drag a molecule to rotate it."],
+  ["Drag the molecule to turn it.", "On screen, drag the molecule to turn it."]],
+ "10": [
+  ["Move the sliders, and Python", "In a notebook you can move the sliders, and Python"],
+  ["The **Check** buttons in this book work the same way.", "The check cells in the notebooks work the same way."]]
 }

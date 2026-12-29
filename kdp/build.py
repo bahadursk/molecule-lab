@@ -246,6 +246,7 @@ def web_page(f, drop=()):
     """An appendix or front page of the website, without the parts that only work on a screen."""
     md = (ROOT / "jupyter-book" / f).read_text()
     md = md.replace("Solutions are in the drop-downs, so students can see them.", "Solutions are at the back of the book, so students can see them.")
+    md = re.sub(r"The steps are in \[Your First Jupyter Notebook\]\([^)]*\)", "The steps are on the book's website", md)
     md = md.replace("[Getting Python Running](installation.md)", "The next section")
     return markdown(md)
 
