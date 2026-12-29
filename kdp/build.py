@@ -118,7 +118,7 @@ def markdown(md, number=None, shift=0):
             term, meaning = b.split("\n: ", 1)
             out.append(f"<p class='entry'><strong>{inline(term)}</strong> {inline(meaning)}</p>")
         elif m := re.match(r"!\[([^\]]*)\]\(([^)]+)\)", b):
-            out.append(picture(ROOT / m[2], m[1]))
+            out.append(picture(ROOT / m[2], m[1], "drawn", inline(b.split("\n", 1)[1]) if "\n" in b else ""))
         else:
             out.append(f"<p>{inline(b.replace(chr(10), ' '))}</p>")
     return "\n".join(out)
@@ -170,7 +170,7 @@ def box(cls, title, body):
 def result(run):
     text, files = run
     shown = codebox(text, "out") if text else ""
-    return shown + "".join(picture(f, "Result of the program above", "mol" if Image.open(f).width < 1500 else "plot") for f in files)
+    return shown + "".join(picture(f, "Result of the program above", {880: "mol", 1360: "bigmol"}.get(Image.open(f).width, "plot")) for f in files)
 
 
 def reword(n, md):
@@ -227,7 +227,7 @@ def chapter(c):
             body.append(box("lab", "Lab notebook", md(b["md"]) + tail))
         elif t == "figure":
             figures += 1
-            body.append(picture(ROOT / "src/figures" / f"{b['id']}.svg", b["alt"], "drawn", f"<strong>Figure {n}.{figures}</strong> {line(b['caption'])}"))
+            body.append(picture(ROOT / "src/figures" / f"{b['id']}.svg", b["alt"], "drawn", f"<strong>Figure {b['no']}</strong> {line(b['caption'])}"))
         else:
             raise SystemExit(f"Chapter {n} has a block that the KDP edition does not know: {t}")
     x = c["extra"]
@@ -237,7 +237,7 @@ def chapter(c):
     body.append(f"<h2>Exercises</h2>{items}")
     head = (f'<p class="part">{PARTS[n]}</p>' if n in PARTS else "") + f'<h1 id="top-{n}"><span class="num">Chapter {n}</span> {inline(c["title"])}</h1>' \
         f'<p class="question">{inline(c["question"])}</p><table class="card"><tbody>' + "".join(
-            f"<tr><th>{k}</th><td>{inline(v)}</td></tr>" for k, v in [("Level", LEVEL[x["level"]]), ("Chemistry", c["chem"]), ("Python", c["python"]), ("CBSE", c["cbse"]), ("Time", c["time"])]) + "</tbody></table>"
+            f"<tr><th>{k}</th><td>{inline(v)}</td></tr>" for k, v in [("Level", f"{LEVEL[x['level']]} · {c['time']}"), ("Chemistry", c["chem"]), ("Python", c["python"]), ("CBSE", c["cbse"])]) + "</tbody></table>"
     return {"file": f"chapter-{n:02d}.xhtml", "title": f"{n}. {c['title']}", "cls": "chapter", "html": head + "\n".join(body)}, \
         f"<h2>Chapter {n}: {inline(c['title'])}</h2>" + "".join(answers)
 

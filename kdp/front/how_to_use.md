@@ -2,6 +2,11 @@
 
 You read this book with a computer, tablet or phone beside you. The book explains, asks and shows results. The screen is where you run the programs and change them.
 
+New to coding? Read Chapters 1 to 4 in order. In Class 12, follow them with Chapters 6 and 10. If you already know some Python, start at Chapter 5.
+
+![Tara, a student with round glasses and a long plait, says: I ask the questions you'd ask. Moli, a six-sided molecule with atoms for hands, says: I show how it works.](src/figures/meet-tara-and-moli.svg)
+Two friends travel through the book with you. **Tara** asks questions and **Moli** the molecule answers them.
+
 ## Where to run the programs
 
 | | Jupyter Notebook | Google Colab | Interactive edition |
@@ -28,9 +33,3 @@ A program is printed in a grey box, and its result is printed below it. When a l
 **Try the simulation** shows a still picture from the interactive edition. Scan the square code beside it to play with the real thing.
 
 Exercises are graded ★ (warm-up), ★★ (practice) and ★★★ (challenge). They use the functions from their chapter, so run the chapter's programs first.
-
-## Reading paths
-
-- **New to coding:** Chapters 1 to 4 in order.
-- **Class 12:** Chapters 1 to 4 for the Python, then Chapter 6 and Chapter 10.
-- **Already know some Python:** skim Chapters 1 to 4, then start at Chapter 5.

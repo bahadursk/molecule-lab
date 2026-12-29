@@ -1,4 +1,5 @@
-"""Runs every program in the book and keeps its printed text and pictures for the KDP editions."""
+"""Runs every program in the book and keeps its printed text and pictures for the KDP editions.
+Pictures are made at their printed size, because KDP wants no lettering under 7 points."""
 import contextlib, copy, io, random, re, sys, types
 import matplotlib
 matplotlib.use("Agg")
@@ -6,9 +7,9 @@ import matplotlib.pyplot as plt
 import numpy as np
 from cycler import cycler
 
-STYLE = {"figure.figsize": (4.7, 2.75), "savefig.dpi": 400, "font.family": "Inter", "font.size": 8,
-         "axes.titlesize": 8.5, "axes.titleweight": "bold", "axes.spines.top": False, "axes.spines.right": False,
-         "axes.linewidth": .7, "lines.linewidth": 1.5, "lines.markersize": 4, "legend.frameon": False,
+STYLE = {"figure.figsize": (3.7, 2), "figure.constrained_layout.use": True, "savefig.dpi": 400, "font.family": "Inter", "font.size": 7.5,
+         "axes.titlesize": 8, "axes.titleweight": "bold", "axes.spines.top": False, "axes.spines.right": False,
+         "axes.linewidth": .7, "lines.linewidth": 1.5, "lines.markersize": 3, "legend.frameon": False,
          "legend.fontsize": 7.5, "xtick.labelsize": 7.5, "ytick.labelsize": 7.5, "mathtext.fontset": "dejavusans",
          "axes.prop_cycle": cycler(color=["#3b2a9e", "#0b7a6a", "#c8325f", "#c47d0e", "#30343f"]) + cycler(linestyle=["-", "--", "-.", ":", (0, (5, 1, 1, 1, 1, 1))])}
 ELEMENT = {"H": ("#f4f4f4", .62), "C": ("#4a4f5c", 1), "N": ("#8fa3f0", 1), "O": ("#ef8a8a", 1), "F": ("#a7e0a7", .95),
@@ -29,23 +30,24 @@ def draw_molecule(rows, label=True):
             a, b = np.radians(24), np.radians(16)
             mid = mid @ np.array([[np.cos(a), 0, np.sin(a)], [0, 1, 0], [-np.sin(a), 0, np.cos(a)]]).T
             mid = mid @ np.array([[1, 0, 0], [0, np.cos(b), -np.sin(b)], [0, np.sin(b), np.cos(b)]]).T
-    fig, ax = plt.subplots(figsize=(3.2, 2.1))
+    big = len(rows) > 8
+    fig = plt.figure(figsize=(3.4, 1.75) if big else (2.2, 1.25), layout="none")
+    ax = fig.add_axes((0, 0, 1, 1))
     parts = []
     for i in range(len(rows)):
         for j in range(i):
             if np.linalg.norm(xyz[i] - xyz[j]) < 1.25 * (RADIUS.get(names[i], .8) + RADIUS.get(names[j], .8)):
                 parts.append(((mid[i, 2] + mid[j, 2]) / 2 - .3, "bond", i, j))
         parts.append((mid[i, 2], "atom", i, None))
-    big = len(rows) > 8
     for order, (_, kind, i, j) in enumerate(sorted(parts, key=lambda p: p[0])):
         if kind == "bond":
             for width, c in ((6, "#30343f"), (4, "#c9ccd6")):
-                ax.plot(mid[[i, j], 0], mid[[i, j], 1], "-", color=c, lw=width * (.6 if big else 1), zorder=order, solid_capstyle="round")
+                ax.plot(mid[[i, j], 0], mid[[i, j], 1], "-", color=c, lw=width * .6, zorder=order, solid_capstyle="round")
         else:
             c, size = ELEMENT.get(names[i], ("#d8b4f0", 1))
             ax.add_patch(plt.Circle(mid[i, :2], .34 * size, fc=c, ec="#30343f", lw=1, zorder=order))
             if label:
-                ax.text(*mid[i, :2], names[i], ha="center", va="center", fontsize=7 if big else 9, weight="bold", zorder=order + .5,
+                ax.text(*mid[i, :2], names[i], ha="center", va="center", fontsize=7 if big else 8, weight="bold", zorder=order + .5,
                         color="white" if names[i] == "C" else "#14152a")
     ax.set_aspect("equal"); ax.axis("off")
     ax.set_xlim(mid[:, 0].min() - .5, mid[:, 0].max() + .5); ax.set_ylim(mid[:, 1].min() - .5, mid[:, 1].max() + .5)
@@ -96,7 +98,7 @@ class Chapter:
                 self.count += 1
                 f = self.folder / f"ch{self.n:02d}-{self.count:02d}.png"
                 fig = plt.figure(number)
-                fig.savefig(f, bbox_inches="tight", pad_inches=.04)
+                fig.savefig(f)
                 files.append(f)
             plt.close("all")
         with plt.rc_context(STYLE):

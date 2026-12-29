@@ -5,5 +5,5 @@ pre { font-family: monospace; font-size: .8em; white-space: pre-wrap; margin: .6
 code { font-family: monospace; font-size: .9em; } sub, sup { font-size: .75em; line-height: 0; }
 table { border-collapse: collapse; margin: .8em 0; width: 100%; } td, th { border-bottom: 1px solid #888; padding: .3em .4em .3em 0; text-align: left; vertical-align: top; }
 .box { margin: 1em 0; padding: .4em 2%; border-top: 1px solid #777; border-bottom: 1px solid #777; } .boxtitle { font-weight: bold; } ol.abc { list-style-type: upper-alpha; }
-figure { margin: .8em 0; text-align: center; page-break-inside: avoid; } figure img { max-width: 100%; } .plot img, .sim img, .drawn img { width: 100%; } .mol img { width: 60%; } .logo img { width: 45%; } figcaption { font-size: .9em; text-align: left; }
+figure { margin: .8em 0; text-align: center; page-break-inside: avoid; } figure img { max-width: 100%; } .bigmol img, .plot img, .sim img, .drawn img { width: 100%; } .mol img { width: 60%; } .logo img { width: 45%; } figcaption { font-size: .9em; text-align: left; }
 .qr { display: none; } .answer { margin-bottom: 1.4em; } .titlepage { text-align: center; } .t1 { font-size: 2em; font-weight: bold; margin-top: 1em; } .t2 { font-size: 1.3em; } .t4 { margin-top: 2em; font-weight: bold; }
