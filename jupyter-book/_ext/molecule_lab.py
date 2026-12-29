@@ -44,7 +44,12 @@ def copy_extras(app, exception):
             z.write(nb, f"molecule-lab-notebooks/{nb.name}")
 
 
+def no_second_number(app, config):
+    config.numfig = False       # captions already carry their number (Figure 3.1)
+
+
 def setup(app):
+    app.connect("config-inited", no_second_number, priority=900)
     app.connect("html-page-context", student_notebook, priority=900)
     app.connect("build-finished", copy_extras)
     return {"parallel_read_safe": True}

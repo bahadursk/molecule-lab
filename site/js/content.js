@@ -5,7 +5,19 @@ const BOOK = [
   "blocks": [
    {
     "t": "text",
-    "md": "In 1871 Dmitri Mendeleev published a table of the elements with holes in it. Below silicon he left an empty square, named the missing element eka-silicon, and wrote down what it would be like: atomic mass about 72, density about 5.5 g/cm^3^, a grey metal. Fifteen years later Clemens Winkler found germanium in a silver ore. Its atomic mass is 72.6 and its density is 5.3 g/cm^3^.\n\nMendeleev did not guess. He wrote the properties of each element on a card, sorted the cards, and read the pattern. In this chapter you will do the same thing with Python instead of cards, and make his prediction yourself.\n\n## An atom in four lines\n\nA **variable** is a name for a value. The value goes on the right of the `=` sign and the name goes on the left. Press **Run** to see what this program prints, then change it to describe a different element."
+    "md": "In 1871 Dmitri Mendeleev published a table of the elements with holes in it. Below silicon he left an empty square, named the missing element eka-silicon, and wrote down what it would be like: atomic mass about 72, density about 5.5 g/cm^3^, a grey metal. Fifteen years later Clemens Winkler found germanium in a silver ore. Its atomic mass is 72.6 and its density is 5.3 g/cm^3^.\n\nMendeleev did not guess. He wrote the properties of each element on a card, sorted the cards, and read the pattern. In this chapter you will do the same thing with Python instead of cards, and make his prediction yourself."
+   },
+   {
+    "t": "figure",
+    "id": "ch01-cards",
+    "no": "1.1",
+    "alt": "Element cards for silicon, gallium, arsenic and tin around an empty square, with Tara asking who lives there and Moli answering that the neighbours give it away.",
+    "caption": "Mendeleev's empty square. Its four neighbours tell you what to expect inside.",
+    "h": 360
+   },
+   {
+    "t": "text",
+    "md": "## An atom in four lines\n\nA **variable** is a name for a value. The value goes on the right of the `=` sign and the name goes on the left. Press **Run** to see what this program prints, then change it to describe a different element."
    },
    {
     "t": "run",
@@ -13,8 +25,16 @@ const BOOK = [
     "code": "name = \"Sodium\"\nprotons = 11\nneutrons = 12\nelectrons = 11\n\nmass_number = protons + neutrons\ncharge = protons - electrons\n\nprint(name, \"has mass number\", mass_number)\nprint(\"Its charge is\", charge)"
    },
    {
+    "t": "figure",
+    "id": "ch01-variables",
+    "no": "1.2",
+    "alt": "Four labelled jars called name, protons, neutrons and electrons, holding Sodium, 11, 12 and 11.",
+    "caption": "The first four lines of the program fill four jars. Later lines use the labels.",
+    "h": 236
+   },
+   {
     "t": "text",
-    "md": "Sodium loses one electron easily. Set `electrons = 10` and run it again. The charge becomes 1, which is the Na^+^ ion in table salt. You changed one fact and Python worked out the consequence."
+    "md": "Python reads a program from top to bottom, one line at a time. Lines 1 to 4 store facts. The next two lines calculate new values from them. The **mass number** counts protons and neutrons only, because an electron is nearly two thousand times lighter than either. The **charge** is protons minus electrons, because each proton carries +1 and each electron −1. In a neutral atom they cancel. `print` then shows the results, and without it Python would do the work and say nothing.\n\nSodium loses one electron easily. Set `electrons = 10` and run it again. The charge becomes 1, which is the Na^+^ ion in table salt. You changed one fact and Python worked out the consequence."
    },
    {
     "t": "note",
@@ -24,7 +44,7 @@ const BOOK = [
    },
    {
     "t": "text",
-    "md": "## Build an atom\n\nThe number of protons decides which element you have. The electrons sit in shells, and the outermost shell decides how the atom behaves. Step through the elements and watch the outer shell fill up and start again."
+    "md": "## Build an atom\n\nThe number of protons decides which element you have. The electrons sit in shells around the nucleus, and the inner shells fill first. When two atoms meet, their outer shells touch, so the number of outer electrons decides how an atom behaves. Step through the elements and watch the outer shell fill up and start again."
    },
    {
     "t": "sim",
@@ -33,7 +53,19 @@ const BOOK = [
    },
    {
     "t": "text",
-    "md": "Lithium (3), sodium (11) and potassium (19) each have one electron in the outer shell. That is why they sit in the same column and why all three react with water. **Periodic** means \"repeating\", and the outer shell is what repeats.\n\n## Filling shells with a loop\n\nFor the first 20 elements the shells fill in the order 2, 8, 8, 2. A **list** holds those numbers in order, and a **for loop** visits them one at a time."
+    "md": "Lithium (3), sodium (11) and potassium (19) each have one electron in the outer shell. That is why they sit in the same column and why all three react with water. **Periodic** means \"repeating\", and the outer shell is what repeats. An atom with one outer electron tends to give it away, and an atom one short of eight tends to take one. A full outer shell, as in neon and argon, leaves an atom with almost no reason to react."
+   },
+   {
+    "t": "figure",
+    "id": "ch01-shells",
+    "no": "1.3",
+    "alt": "Shell diagrams of lithium 2, 1 and sodium 2, 8, 1, then a sodium ion 2, 8 with one electron leaving.",
+    "caption": "Lithium and sodium each have one outer electron. When sodium loses it, eight electrons remain in the outer shell.",
+    "h": 330
+   },
+   {
+    "t": "text",
+    "md": "## Filling shells with a loop\n\nFor the first 20 elements the shells fill in the order 2, 8, 8, 2. A **list** holds those numbers in order, and a **for loop** visits them one at a time."
    },
    {
     "t": "run",
@@ -42,7 +74,7 @@ const BOOK = [
    },
    {
     "t": "text",
-    "md": "Read the loop aloud: \"for each shell, place as many electrons as will fit, then carry on with whatever is left\". `min(electrons, capacity)` picks the smaller number, so a shell is never overfilled."
+    "md": "A **function** is a named recipe. `def` writes it down, the value in brackets goes in, and `return` hands the answer back. Follow it for sodium, with 11 electrons. The first shell takes 2 and leaves 9. The second takes 8 and leaves 1. The third has room for 8, but only 1 electron is left, so it takes 1. `min(electrons, capacity)` makes that choice by picking the smaller number. The answer is `[2, 8, 1]`."
    },
    {
     "t": "quiz",
@@ -68,6 +100,14 @@ const BOOK = [
     "why": "Two electrons fill the first shell and eight fill the second. That leaves 17 − 10 = 7 for the third. Chlorine is one electron short of a full set of eight, which is why it forms Cl^−^."
    },
    {
+    "t": "figure",
+    "id": "ch01-salt",
+    "no": "1.4",
+    "alt": "Sodium passes its single outer electron to chlorine, which has seven, giving a small sodium ion with a plus charge next to a larger chloride ion with a minus charge.",
+    "caption": "How table salt forms. Sodium gives one electron, chlorine takes it, and the two ions attract.",
+    "h": 290
+   },
+   {
     "t": "note",
     "kind": "note",
     "title": "Where this model stops",
@@ -75,7 +115,7 @@ const BOOK = [
    },
    {
     "t": "text",
-    "md": "## One dictionary per element\n\nAn element has many properties, and separate variables soon get messy. A **dictionary** keeps them together. You look things up by a **key** in square brackets, as you would look up a word."
+    "md": "## One dictionary per element\n\nAn element has many properties, and separate variables soon get messy. A **dictionary** keeps them together. You look things up by a **key** in square brackets, as you would look up a word. A list answers \"what is in position 2?\", while a dictionary answers \"what is the mass?\""
    },
    {
     "t": "run",
@@ -102,7 +142,15 @@ const BOOK = [
    },
    {
     "t": "text",
-    "md": "Across a period each new electron joins the *same* shell while the nucleus gains a proton, so the pull gets stronger and the atom shrinks. At sodium a new shell opens and the atom is suddenly much larger. That saw-tooth is the periodic law in one picture."
+    "md": "Across a period each new electron joins the *same* shell while the nucleus gains a proton, so the pull gets stronger and the atom shrinks. At sodium a new shell opens, further out and shielded from the nucleus by the full shells inside it, so the atom is suddenly much larger. For the same reason atoms grow as you go down a group. That saw-tooth is the periodic law in one picture."
+   },
+   {
+    "t": "figure",
+    "id": "ch01-radius",
+    "no": "1.5",
+    "alt": "Seven atoms from sodium to chlorine drawn to scale, shrinking from 186 to 99 picometres.",
+    "caption": "Period 3 drawn to scale. Chlorine has six more protons than sodium but is little more than half as wide.",
+    "h": 290
    },
    {
     "t": "note",
@@ -112,7 +160,7 @@ const BOOK = [
    },
    {
     "t": "text",
-    "md": "## Predict germanium\n\nMendeleev's method was to average the neighbours. Germanium's neighbours above and below are silicon (28.085) and tin (118.71). On its left and right are gallium (69.723) and arsenic (74.922)."
+    "md": "## Predict germanium\n\nProperties change smoothly along a row and down a column, so an unknown element should lie between its neighbours. Mendeleev's method was to average them. Germanium's neighbours above and below are silicon (28.085) and tin (118.71). On its left and right are gallium (69.723) and arsenic (74.922)."
    },
    {
     "t": "try",
@@ -162,12 +210,32 @@ const BOOK = [
   "blocks": [
    {
     "t": "text",
-    "md": "A common paracetamol tablet contains 500 mg of the drug, C~8~H~9~NO~2~. You cannot count the molecules, but you can weigh them. A mole is the bridge between the two: weigh out one molar mass of any substance and you have 6.022 × 10^23^ of its particles.\n\nSo the question becomes: what is the molar mass of C~8~H~9~NO~2~? By hand you read the formula, look up each atom, multiply and add. By the end of this chapter a program you wrote will do it for any formula, brackets included.\n\n## A formula is a string\n\nTo Python, `\"H2SO4\"` is five characters in a row. Each has a position, counted from 0."
+    "md": "A common paracetamol tablet contains 500 mg of the drug, C~8~H~9~NO~2~. You cannot count the molecules, but you can weigh them. A mole is the bridge between the two: weigh out one molar mass of any substance and you have 6.022 × 10^23^ of its particles.\n\nSo the question becomes: what is the molar mass of C~8~H~9~NO~2~? By hand you read the formula, look up each atom, multiply and add. By the end of this chapter a program you wrote will do it for any formula, brackets included."
+   },
+   {
+    "t": "figure",
+    "id": "ch02-paracetamol",
+    "no": "2.1",
+    "alt": "A 500 mg tablet and, magnified, one paracetamol molecule with 8 carbon, 9 hydrogen, 1 nitrogen and 2 oxygen atoms, all labelled.",
+    "caption": "What is inside the tablet. Count the atoms and check them against the formula.",
+    "h": 400
+   },
+   {
+    "t": "text",
+    "md": "## A formula is a string\n\nTo Python, `\"H2SO4\"` is five characters in a row. Each has a position, counted from 0, so `formula[0]` is the first character and `formula[4]` is the fifth."
    },
    {
     "t": "run",
     "id": "chars",
     "code": "formula = \"H2SO4\"\n\nprint(\"Length:\", len(formula))\nprint(\"First character:\", formula[0])\n\nfor ch in formula:\n    if ch.isdigit():\n        print(ch, \"is a digit\")\n    elif ch.isupper():\n        print(ch, \"starts a new element\")"
+   },
+   {
+    "t": "figure",
+    "id": "ch02-string",
+    "no": "2.2",
+    "alt": "The characters H, 2, S, O and 4 in boxes numbered 0 to 4, beside a cobalt atom labelled Co and a carbon monoxide molecule labelled CO.",
+    "caption": "Left: H~2~SO~4~ as Python sees it. Right: why one lowercase letter matters.",
+    "h": 300
    },
    {
     "t": "text",
@@ -189,7 +257,7 @@ const BOOK = [
    },
    {
     "t": "text",
-    "md": "Look at ethanoic acid, CH~3~COOH. Carbon and oxygen each appear twice and hydrogen appears in two places. `counts.get(symbol, 0)` means \"the total so far, or 0 if this is the first one\", so repeated elements add up."
+    "md": "Follow it for `H2SO4`. At position 0 it reads `H`. No lowercase letter follows, but the digit `2` does, so it records 2 hydrogens. It then reads `S`, finds no digit, and records 1. Last it reads `O`, then `4`. The variable `i` is a finger moving along the text, and the outer loop stops when the finger runs off the end.\n\nLook at ethanoic acid, CH~3~COOH. Carbon and oxygen each appear twice and hydrogen appears in two places. `counts.get(symbol, 0)` means \"the total so far, or 0 if this is the first one\", so repeated elements add up."
    },
    {
     "t": "quiz",
@@ -216,7 +284,7 @@ const BOOK = [
    },
    {
     "t": "text",
-    "md": "## From atoms to grams\n\nNow multiply each count by its atomic mass and add. The masses are in grams per mole."
+    "md": "## From atoms to grams\n\nA **mole** is a counting word, like a dozen, but for things as small as atoms. A dozen is 12 and a mole is 6.022 × 10^23^. That odd number was chosen so that one atom's mass in atomic mass units equals one mole's mass in grams. A water molecule has a mass of 18.02 u, so a mole of water weighs 18.02 g, less than four teaspoons.\n\nNow multiply each count by its atomic mass and add. The masses are in grams per mole."
    },
    {
     "t": "run",
@@ -232,6 +300,14 @@ const BOOK = [
    {
     "t": "text",
     "md": "## Counting the uncountable\n\nYou now have everything you need for the tablet."
+   },
+   {
+    "t": "figure",
+    "id": "ch02-bridge",
+    "no": "2.3",
+    "alt": "Three boxes, grams, moles and particles, joined by arrows. Divide by molar mass to go from grams to moles, multiply by 6.022 times 10 to the 23 to go from moles to particles, and reverse each step to come back.",
+    "caption": "Moles stand in the middle, so every conversion passes through them.",
+    "h": 280
    },
    {
     "t": "run",
@@ -252,7 +328,7 @@ const BOOK = [
    },
    {
     "t": "text",
-    "md": "## Percentage composition\n\nFarmers buy nitrogen, not urea. Which fertiliser gives more nitrogen per kilogram: urea, CO(NH~2~)~2~, or ammonium nitrate, NH~4~NO~3~? Written without brackets, urea is CON2H4."
+    "md": "## Percentage composition\n\nFarmers buy nitrogen, not urea. Which fertiliser gives more nitrogen per kilogram: urea, CO(NH~2~)~2~, or ammonium nitrate, NH~4~NO~3~? Written without brackets, urea is CON2H4.\n\nPercentage composition asks what share of the mass belongs to one element. One mole of urea weighs 60.06 g, and its two nitrogen atoms account for 2 × 14.007 = 28.01 g of that. The share is 28.01 ÷ 60.06 × 100 = 46.6 %."
    },
    {
     "t": "try",
@@ -267,6 +343,14 @@ const BOOK = [
     "md": "Urea wins with 46.6 % against 35.0 %. Look at a bag of urea in India and you will see \"46% N\" printed on it."
    },
    {
+    "t": "figure",
+    "id": "ch02-fertiliser",
+    "no": "2.4",
+    "alt": "Structures of urea and of the ammonium and nitrate ions, with bars showing 47 percent and 35 percent nitrogen by mass.",
+    "caption": "Each contains two nitrogen atoms, but urea carries less extra mass with them.",
+    "h": 330
+   },
+   {
     "t": "note",
     "kind": "exam",
     "title": "Exam link",
@@ -275,6 +359,14 @@ const BOOK = [
    {
     "t": "text",
     "md": "## Brackets need a stack\n\n`Ca(OH)2` breaks our parser, because the 2 belongs to everything inside the bracket. The fix is to start a fresh count at `(` and, at `)`, multiply it and pour it into the count underneath. A pile where you only touch the top item is called a **stack**."
+   },
+   {
+    "t": "figure",
+    "id": "ch02-stack",
+    "no": "2.5",
+    "alt": "Four steps for Ca(OH)2: read Ca into the bottom tray, add an empty tray at the open bracket, put O 1 and H 1 in it, then double it and pour it into the bottom tray.",
+    "caption": "Reading Ca(OH)~2~ with trays. The closing bracket empties the top tray into the one below.",
+    "h": 290
    },
    {
     "t": "run",
@@ -313,7 +405,27 @@ const BOOK = [
   "blocks": [
    {
     "t": "text",
-    "md": "Cooking gas in India is mostly butane and propane. With plenty of air it burns with a blue flame and makes carbon dioxide and water. If the burner holes are blocked, the flame turns yellow, pots go black, and the stove gives off carbon monoxide, which is poisonous.\n\nHow much air is \"plenty\"? The balanced equation tells you. Atoms are never created or destroyed in a reaction, so the count of each element must match on both sides. That is a rule a computer can check, and anything it can check, it can search for.\n\n## Feel the problem first\n\nChange the coefficients until every bar matches. You may only change the numbers in front, never the small numbers inside a formula, because that would change the substance."
+    "md": "Cooking gas in India is mostly butane and propane. With plenty of air it burns with a blue flame and makes carbon dioxide and water. If the burner holes are blocked, the flame turns yellow, pots go black, and the stove gives off carbon monoxide, which is poisonous."
+   },
+   {
+    "t": "figure",
+    "id": "ch03-flames",
+    "no": "3.1",
+    "alt": "A burner with small blue flames and plenty of air beside a burner with tall yellow flames, soot and too little air. Tara says: open the window.",
+    "caption": "The same gas with enough air and with too little.",
+    "h": 330
+   },
+   {
+    "t": "text",
+    "md": "The yellow comes from tiny specks of carbon that did not find enough oxygen to burn. They glow in the heat, then settle on the pot as soot.\n\nHow much air is \"plenty\"? The balanced equation tells you. Atoms are never created or destroyed in a reaction, only rearranged, so the count of each element must match on both sides. That is a rule a computer can check, and anything it can check, it can search for.\n\n## Feel the problem first\n\nChange the coefficients until every bar matches. You may only change the numbers in front, never the small numbers inside a formula, because that would change the substance.\n\nWriting 2 H~2~O means two water molecules. Writing H~2~O~2~ means hydrogen peroxide, which is a bleach."
+   },
+   {
+    "t": "figure",
+    "id": "ch03-balance",
+    "no": "3.2",
+    "alt": "A balance with one methane and two oxygen molecules on the left and one carbon dioxide and two water molecules on the right. Both sides have 1 carbon, 4 hydrogen and 4 oxygen atoms.",
+    "caption": "A balanced equation. The molecules change, the atoms do not.",
+    "h": 360
    },
    {
     "t": "sim",
@@ -331,12 +443,24 @@ const BOOK = [
    },
    {
     "t": "text",
-    "md": "`==` asks a question, and `=` gives an order. Two dictionaries are equal when they hold the same keys with the same values, whatever the order.\n\n## Brute force\n\nNow let the computer try everything from 1 to 6 for each coefficient. Four substances need four loops, one inside another."
+    "md": "`count_atoms` counts one molecule. `side_total` multiplies that count by the coefficient `k` and adds up everything on one side. `zip` pairs each formula with its own coefficient, as a zip fastener joins two rows of teeth.\n\n`==` asks a question, and `=` gives an order. Two dictionaries are equal when they hold the same keys with the same values, whatever the order.\n\n## Brute force\n\nNow let the computer try everything from 1 to 6 for each coefficient. Four substances need four loops, one inside another."
    },
    {
     "t": "run",
     "id": "brute",
     "code": "def balance_four(a, b, c, d, limit=6):\n    \"\"\"Balance  a + b -> c + d  by trying every combination.\"\"\"\n    tries = 0\n    for i in range(1, limit + 1):\n        for j in range(1, limit + 1):\n            for k in range(1, limit + 1):\n                for m in range(1, limit + 1):\n                    tries += 1\n                    if side_total([a, b], [i, j]) == side_total([c, d], [k, m]):\n                        return (i, j, k, m), tries\n    return None, tries\n\nanswer, tries = balance_four(\"C3H8\", \"O2\", \"CO2\", \"H2O\")\nprint(\"Propane:\", answer, \"after\", tries, \"tries\")"
+   },
+   {
+    "t": "text",
+    "md": "The loops work like the wheels of a number lock. The innermost, `m`, turns fastest. When it has gone from 1 to 6, `k` moves on by one and `m` starts again. The moment the two sides match, `return` leaves all four loops at once."
+   },
+   {
+    "t": "figure",
+    "id": "ch03-lpg",
+    "no": "3.3",
+    "alt": "Structures of propane, with three carbons in a chain, and butane, with four, beside a gas cylinder marked LPG.",
+    "caption": "The two fuels in a cooking gas cylinder. Every carbon makes four bonds.",
+    "h": 250
    },
    {
     "t": "text",
@@ -383,6 +507,14 @@ const BOOK = [
     "code": "def make_matrix(reactants, products):\n    substances = reactants + products\n    symbols = []\n    for s in substances:\n        for symbol in count_atoms(s):\n            if symbol not in symbols:\n                symbols.append(symbol)\n    rows = []\n    for symbol in symbols:\n        row = []\n        for s in substances:\n            sign = 1 if s in reactants else -1\n            row.append(sign * count_atoms(s).get(symbol, 0))\n        rows.append(row)\n    return symbols, rows\n\nsymbols, rows = make_matrix([\"C3H8\", \"O2\"], [\"CO2\", \"H2O\"])\nfor symbol, row in zip(symbols, rows):\n    print(symbol, row)"
    },
    {
+    "t": "figure",
+    "id": "ch03-matrix",
+    "no": "3.4",
+    "alt": "A grid with rows for carbon, hydrogen and oxygen and columns for propane, oxygen, carbon dioxide and water. The rows are 3, 0, minus 1, 0; 8, 0, 0, minus 2; and 0, 2, minus 2, minus 1. Each row equals zero.",
+    "caption": "Three equations as one grid: one row for each element, one column for each substance.",
+    "h": 400
+   },
+   {
     "t": "text",
     "md": "Compare each row with the equations above. The carbon row, `[3, 0, -1, 0]`, says 3*a* − *c* = 0.\n\n## Solving the grid\n\nThis is the elimination method you use for simultaneous equations in maths. Use one row to remove an unknown from all the others, then move on to the next row. `Fraction` keeps exact values such as 1/3, so there are no rounding errors."
    },
@@ -393,7 +525,7 @@ const BOOK = [
    },
    {
     "t": "text",
-    "md": "The last one is the laboratory preparation of chlorine: 2 KMnO~4~ + 16 HCl → 2 KCl + 2 MnCl~2~ + 8 H~2~O + 5 Cl~2~. It takes several minutes by hand and brute force would crawl through millions of combinations. Algebra finds it almost instantly."
+    "md": "The program is longer than usual, but it has only three stages. First it picks one unknown at a time and clears it from every other row. Then it sets the one unknown that is left to 1 and reads off the rest. Last, it multiplies away any fractions, because you cannot have a third of a molecule.\n\nThe last one is the laboratory preparation of chlorine: 2 KMnO~4~ + 16 HCl → 2 KCl + 2 MnCl~2~ + 8 H~2~O + 5 Cl~2~. It takes several minutes by hand and brute force would crawl through millions of combinations. Algebra finds it almost instantly."
    },
    {
     "t": "note",
@@ -424,6 +556,14 @@ const BOOK = [
     "md": "Your program balances atoms. For ionic equations, such as MnO~4~^−^ with Fe^2+^ in acid, charge must balance as well. In the ion-electron method you balance each half-reaction, then make the electrons equal. The Lab Notebook shows that charge is one more row in the matrix."
    },
    {
+    "t": "figure",
+    "id": "ch03-charge",
+    "no": "3.5",
+    "alt": "Before: 1 permanganate ion, 5 iron(II) ions and 8 hydrogen ions, total charge plus 17. After: 1 manganese(II) ion, 5 iron(III) ions and 4 water molecules, total charge plus 17.",
+    "caption": "In an ionic equation the total charge must match as well as the atoms.",
+    "h": 300
+   },
+   {
     "t": "notebook",
     "md": "**Balance the charge too.** Write a version for ions. Describe each species as a dictionary and add a `\"charge\"` entry, for example `{\"Mn\": 1, \"O\": 4, \"charge\": -1}` for MnO~4~^−^. Balance MnO~4~^−^ + Fe^2+^ + H^+^ → Mn^2+^ + Fe^3+^ + H~2~O. Which parts of the solver need to change? (Very few.)",
     "answer": "species = {\n    \"MnO4-\": {\"Mn\": 1, \"O\": 4, \"charge\": -1},\n    \"Fe2+\": {\"Fe\": 1, \"charge\": 2},\n    \"H+\": {\"H\": 1, \"charge\": 1},\n    \"Mn2+\": {\"Mn\": 1, \"charge\": 2},\n    \"Fe3+\": {\"Fe\": 1, \"charge\": 3},\n    \"H2O\": {\"H\": 2, \"O\": 1},\n}\n\n# Only the counting step changes: look ions up instead of reading the text.\nold_count = count_atoms\ndef count_atoms(name):\n    return species[name] if name in species else old_count(name)\n\nprint(balance([\"MnO4-\", \"Fe2+\", \"H+\"], [\"Mn2+\", \"Fe3+\", \"H2O\"]))\n# [1, 5, 8, 1, 5, 4]: the charge row is balanced exactly like an element."
@@ -443,7 +583,19 @@ const BOOK = [
   "blocks": [
    {
     "t": "text",
-    "md": "Railway workers join rails in the open, far from any power supply. They fill a crucible with a powder of iron oxide and aluminium, light it, and within seconds white-hot liquid iron runs into the gap between the rails. This is the thermite reaction:\n\nFe~2~O~3~ + 2 Al → 2 Fe + Al~2~O~3~\n\nThe powder has to be mixed in the right proportion. With too little aluminium, unreacted iron oxide weakens the joint. With too much, aluminium is wasted and contaminates the steel. Someone has to do the sums before the match is lit."
+    "md": "Railway workers join rails in the open, far from any power supply. They fill a crucible with a powder of iron oxide and aluminium, light it, and within seconds white-hot liquid iron runs into the gap between the rails. This is the thermite reaction:\n\nFe~2~O~3~ + 2 Al → 2 Fe + Al~2~O~3~\n\nAluminium holds oxygen far more tightly than iron does, so it pulls the oxygen away. The new bonds release so much heat, about 850 kJ for each mole of Fe~2~O~3~, that the iron comes out as a liquid."
+   },
+   {
+    "t": "figure",
+    "id": "ch04-rail",
+    "no": "4.1",
+    "alt": "A crucible of white-hot metal above a gap between two rails. Liquid iron runs down to fill the gap. Moli says: never try this yourself.",
+    "caption": "Welding a rail with thermite.",
+    "h": 360
+   },
+   {
+    "t": "text",
+    "md": "The powder has to be mixed in the right proportion. With too little aluminium, unreacted iron oxide weakens the joint. With too much, aluminium is wasted and contaminates the steel. Someone has to do the sums before the match is lit."
    },
    {
     "t": "note",
@@ -453,7 +605,15 @@ const BOOK = [
    },
    {
     "t": "text",
-    "md": "## The reagent that runs out\n\nMaking sandwiches needs two slices of bread and one of cheese. With ten slices of bread and three of cheese you make three sandwiches, and four slices of bread are left over. Cheese ran out first, so cheese is **limiting**. Molecules behave the same way."
+    "md": "## The reagent that runs out\n\nMaking sandwiches needs two slices of bread and one of cheese. With ten slices of bread and three of cheese, the cheese runs out first, so cheese is **limiting** and the bread is in **excess**. Molecules behave the same way."
+   },
+   {
+    "t": "figure",
+    "id": "ch04-sandwich",
+    "no": "4.2",
+    "alt": "Ten slices of bread and three of cheese make three sandwiches, with four slices of bread left over.",
+    "caption": "The limiting ingredient decides how many sandwiches you can make.",
+    "h": 290
    },
    {
     "t": "sim",
@@ -462,7 +622,19 @@ const BOOK = [
    },
    {
     "t": "text",
-    "md": "A common mistake is to say that the limiting reagent is the one with fewer moles. Try 4 H~2~ and 3 O~2~: there is more hydrogen, yet hydrogen runs out first, because the reaction uses it twice as fast. Compare **moles ÷ coefficient**, not moles alone.\n\n## Asking questions with if"
+    "md": "A common mistake is to say that the limiting reagent is the one with fewer moles. Try 4 H~2~ and 3 O~2~: there is more hydrogen, yet hydrogen runs out first, because the reaction uses it twice as fast. Compare **moles ÷ coefficient**, not moles alone.\n\nThe coefficient says how many you need each time the reaction happens once. Dividing by it tells you how many times the reaction could happen before that reactant is gone. The smallest answer wins, because the reaction stops there."
+   },
+   {
+    "t": "figure",
+    "id": "ch04-molecules",
+    "no": "4.3",
+    "alt": "Four hydrogen molecules and three oxygen molecules give four water molecules with one oxygen molecule left. Hydrogen allows 2 rounds and oxygen allows 3.",
+    "caption": "Four H~2~ are enough for two rounds and three O~2~ for three, so hydrogen is limiting.",
+    "h": 280
+   },
+   {
+    "t": "text",
+    "md": "## Asking questions with if"
    },
    {
     "t": "run",
@@ -471,7 +643,7 @@ const BOOK = [
    },
    {
     "t": "text",
-    "md": "One \"round\" means the equation happening once: 1 mol of Fe~2~O~3~ with 2 mol of Al. Python tests each condition from the top and stops at the first true one. Change the aluminium to 400 g and run it again.\n\n## A general solver\n\nThe thermite code works for one reaction. Put the reaction into dictionaries, and the same few lines work for all of them."
+    "md": "One \"round\" means the equation happening once: 1 mol of Fe~2~O~3~ with 2 mol of Al. Python tests each condition from the top and stops at the first true one. The indented line under it runs and the others are skipped. `elif` is short for \"else if\", and `else` catches whatever is left. Change the aluminium to 400 g and run it again.\n\n## A general solver\n\nThe thermite code works for one reaction. Put the reaction into dictionaries, and the same few lines work for all of them."
    },
    {
     "t": "run",
@@ -510,6 +682,14 @@ const BOOK = [
     "md": "## From powder to iron\n\nWeighing scales read grams, not moles, so the full calculation has three steps: grams to moles, the mole ratio, then moles back to grams."
    },
    {
+    "t": "figure",
+    "id": "ch04-route",
+    "no": "4.4",
+    "alt": "300 g of aluminium is divided by 26.98 to give 11.1 mol, matched to 11.1 mol of iron, then multiplied by 55.85 to give 621 g of iron.",
+    "caption": "The route for 300 g of aluminium. An equation cannot compare grams, so change to moles first.",
+    "h": 240
+   },
+   {
     "t": "run",
     "id": "grams",
     "code": "def iron_from(iron_oxide_g, aluminium_g):\n    \"\"\"Grams of iron from a thermite mixture, and what limits it.\"\"\"\n    have = {\"Fe2O3\": iron_oxide_g / M_FE2O3, \"Al\": aluminium_g / M_AL}\n    limiting, left, made = react(have, {\"Fe2O3\": 1, \"Al\": 2}, {\"Fe\": 2, \"Al2O3\": 1})\n    return made[\"Fe\"] * M_FE, limiting\n\nfor al in [100, 200, 300, 400, 500]:\n    iron, limiting = iron_from(1000, al)\n    print(f\"{al:4} g Al -> {iron:6.1f} g Fe   limited by {limiting}\")"
@@ -525,7 +705,7 @@ const BOOK = [
    },
    {
     "t": "text",
-    "md": "The corner is at 338 g. On the left aluminium is limiting and on the right iron oxide is. Every limiting reagent problem you will ever solve is a point on a graph of this shape."
+    "md": "The line climbs steadily at first, because every extra gram of aluminium gives another 2.07 g of iron. Then it turns flat: there is no iron oxide left to react.\n\nThe corner is at 338 g. On the left aluminium is limiting and on the right iron oxide is. Every limiting reagent problem you will ever solve is a point on a graph of this shape."
    },
    {
     "t": "try",
@@ -537,7 +717,15 @@ const BOOK = [
    },
    {
     "t": "text",
-    "md": "## Real life gives less\n\nThe calculated amount is the **theoretical yield**. Real reactions give less: some product sticks to the crucible, some reactant never meets its partner, and side reactions take their share.\n\npercentage yield = actual yield ÷ theoretical yield × 100"
+    "md": "## Real life gives less\n\nThe calculated amount is the **theoretical yield**. It assumes that every particle finds a partner and that you collect every grain. Real reactions give less, so chemists report what share they obtained.\n\npercentage yield = actual yield ÷ theoretical yield × 100"
+   },
+   {
+    "t": "figure",
+    "id": "ch04-yield",
+    "no": "4.5",
+    "alt": "A beaker holding the theoretical 621 g and a beaker holding the actual 545 g. In between, iron is lost by sticking to the crucible, poor mixing and side reactions. 545 divided by 621 times 100 is 88 percent.",
+    "caption": "Where the missing iron goes.",
+    "h": 290
    },
    {
     "t": "try",
@@ -585,7 +773,19 @@ const BOOK = [
   "blocks": [
    {
     "t": "text",
-    "md": "Buy a sealed packet of chips in Delhi and carry it up to Leh, 3500 m above sea level. By the time you arrive the packet is as tight as a drum. Nobody opened it and nothing was added. The same number of gas molecules is inside, but the air outside now pushes back with only about two-thirds of the pressure.\n\nGases are the friendliest state of matter for a programmer, because one short equation describes nearly all of them:\n\n*PV* = *nRT*\n\n## Push the piston\n\nEach control changes one quantity and the volume responds. The curve on the right shows every volume the gas could have at this temperature."
+    "md": "Buy a sealed packet of chips in Delhi and carry it up to Leh, 3500 m above sea level. By the time you arrive the packet is as tight as a drum. Nobody opened it and nothing was added. The same number of gas molecules is inside, but the air outside now pushes back with only about two-thirds of the pressure."
+   },
+   {
+    "t": "figure",
+    "id": "ch05-leh",
+    "no": "5.1",
+    "alt": "A flat packet of chips in Delhi, with large arrows for 99 kPa of air pressure outside, and a swollen packet in Leh, with small arrows for 67 kPa.",
+    "caption": "The air inside pushes out as before. The air outside pushes back less.",
+    "h": 400
+   },
+   {
+    "t": "text",
+    "md": "Gases are the friendliest state of matter for a programmer, because one short equation describes nearly all of them:\n\n*PV* = *nRT*\n\n*P* is the pressure, *V* the volume, *n* the number of moles and *T* the temperature in kelvin. *R* is a constant, the same for every gas. The equation says that a gas takes more room if you add molecules or heat it, and less if you press on it.\n\n## Push the piston\n\nEach control changes one quantity and the volume responds. The curve on the right shows every volume the gas could have at this temperature."
    },
    {
     "t": "sim",
@@ -593,10 +793,30 @@ const BOOK = [
     "md": "Halve the volume by raising the pressure. Now restore the volume by raising the temperature. Which temperature scale makes the numbers simple?"
    },
    {
+    "t": "text",
+    "md": "Think about what the molecules do. Gas pressure is the sum of countless tiny hits on the walls. Halve the space and the walls are hit twice as often, so the pressure doubles. That is **Boyle's law**. Heat the gas and the molecules hit harder, so at constant pressure the piston must move out until the hits are spread over more space. That is **Charles's law**."
+   },
+   {
+    "t": "figure",
+    "id": "ch05-laws",
+    "no": "5.2",
+    "alt": "Left: doubling the pressure on a piston halves the volume at the same temperature. Right: heating from 150 K to 300 K doubles the volume at the same pressure.",
+    "caption": "The same nine molecules in every cylinder.",
+    "h": 330
+   },
+   {
     "t": "note",
     "kind": "note",
     "title": "Always use kelvin",
     "md": "Doubling 20 °C to 40 °C does not double anything about the gas, because 0 °C is not \"no temperature\". On the kelvin scale zero really is zero. Add 273.15 to a Celsius temperature before it goes near a gas law."
+   },
+   {
+    "t": "figure",
+    "id": "ch05-kelvin",
+    "no": "5.3",
+    "alt": "Two thermometers side by side. Water boils at 100 °C or 373 K, a warm room is 25 °C or 298 K, ice melts at 0 °C or 273 K, and absolute zero is minus 273 °C or 0 K.",
+    "caption": "The same temperatures on two scales. The steps are equal, only the starting point differs.",
+    "h": 330
    },
    {
     "t": "text",
@@ -651,7 +871,15 @@ const BOOK = [
    },
    {
     "t": "text",
-    "md": "## When the ideal gas law fails\n\nThe ideal model pretends that molecules have no size and do not attract each other. Van der Waals corrected both in 1873. The constant *a* allows for attraction and *b* for the space the molecules take up:\n\n(*P* + *an*^2^/*V*^2^)(*V* − *nb*) = *nRT*"
+    "md": "## When the ideal gas law fails\n\nThe ideal model pretends that molecules have no size and do not attract each other. Van der Waals corrected both in 1873. The constant *a* allows for attraction and *b* for the space the molecules take up:\n\n(*P* + *an*^2^/*V*^2^)(*V* − *nb*) = *nRT*\n\nRead it as two repairs. A molecule about to hit the wall is held back by its neighbours, so the measured pressure is a little low, and the *a* term adds the missing part. The molecules also fill some of the container themselves, so the free space is only *V* − *nb*."
+   },
+   {
+    "t": "figure",
+    "id": "ch05-real-gas",
+    "no": "5.4",
+    "alt": "Three boxes: dots with no size or attraction, carbon dioxide molecules that take up space, and carbon dioxide molecules pulling on each other.",
+    "caption": "What the ideal model leaves out.",
+    "h": 300
    },
    {
     "t": "run",
@@ -660,7 +888,7 @@ const BOOK = [
    },
    {
     "t": "text",
-    "md": "At 25 L per mole, close to ordinary conditions, the ideal law is wrong by less than 1 %. Squeeze the gas into 0.2 L and it predicts nearly twice the true pressure. A good scientist knows the equation. A better one knows when to stop trusting it."
+    "md": "At 25 L per mole, close to ordinary conditions, the ideal law is wrong by less than 1 %. Squeeze the gas into 0.2 L and it predicts nearly twice the true pressure. At that density the molecules themselves fill about a fifth of the space, and they are close enough to pull on each other. A good scientist knows the equation. A better one knows when to stop trusting it."
    },
    {
     "t": "note",
@@ -723,7 +951,19 @@ const BOOK = [
   "blocks": [
    {
     "t": "text",
-    "md": "Leave milk on the kitchen counter on a May afternoon in Nagpur and it is sour by night. Put the same milk in a fridge at 4 °C and it keeps for days. The souring reactions are the same in both places. The only difference is how fast they go.\n\nThermodynamics tells you whether a reaction *can* happen. Kinetics tells you *when*. In this chapter you will simulate a reaction one small step at a time, and then find out why a few degrees matter so much.\n\n## Watch molecules decide\n\nEach molecule of A may turn into B at any moment. No molecule knows how long it has been waiting, and none can see the others. Start the reaction and watch what the crowd does."
+    "md": "Leave milk on the kitchen counter on a May afternoon in Nagpur and it is sour by night. Put the same milk in a fridge at 4 °C and it keeps for days. The souring reactions are the same in both places. The only difference is how fast they go."
+   },
+   {
+    "t": "figure",
+    "id": "ch06-milk",
+    "no": "6.1",
+    "alt": "A carton of milk on a hot counter at 40 °C, sour in hours, and the same carton in a fridge at 4 °C, fine for days. Tara asks: same milk? Moli answers: only slower.",
+    "caption": "Same milk, same reactions, different speed.",
+    "h": 330
+   },
+   {
+    "t": "text",
+    "md": "Thermodynamics tells you whether a reaction *can* happen. Kinetics tells you *when*. In this chapter you will simulate a reaction one small step at a time, and then find out why a few degrees matter so much.\n\n## Watch molecules decide\n\nEach molecule of A may turn into B at any moment. No molecule knows how long it has been waiting, and none can see the others. Start the reaction and watch what the crowd does."
    },
    {
     "t": "sim",
@@ -732,7 +972,19 @@ const BOOK = [
    },
    {
     "t": "text",
-    "md": "Each half-life lasts about the same time, even though fewer molecules remain. That is the signature of a **first-order** reaction: the rate is proportional to how much is left.\n\nrate = *k*[A]\n\n## Simulating with small steps\n\nYou do not need calculus to follow a reaction. In a very short time d*t*, the concentration drops by rate × d*t*. Take that step, recalculate the rate, and repeat. This is called **Euler's method**."
+    "md": "Each half-life lasts about the same time, even though fewer molecules remain. That is the signature of a **first-order** reaction: the rate is proportional to how much is left.\n\nrate = *k*[A]\n\nSquare brackets mean \"concentration of\". The **rate constant** *k* says how quickly this reaction goes at this temperature: with *k* = 0.10 per minute, about a tenth of what is left reacts each minute.\n\nThis follows from the chance rule. If each molecule has the same chance of reacting in the next minute, then twice as many molecules give twice as many reactions. As A is used up the reaction slows down in step, so each halving takes the same time."
+   },
+   {
+    "t": "figure",
+    "id": "ch06-half-life",
+    "no": "6.2",
+    "alt": "Sixteen A molecules at the start, 8 after one half-life, 4 after two and 2 after three. The rest have become B.",
+    "caption": "Each half-life removes half of what is left, not half of the original.",
+    "h": 290
+   },
+   {
+    "t": "text",
+    "md": "## Simulating with small steps\n\nYou do not need calculus to follow a reaction. In a very short time d*t*, the concentration drops by rate × d*t*. Take that step, recalculate the rate, and repeat. This is called **Euler's method**. By hand it goes like this. Start at 1.000 mol/L with *k* = 0.10 and steps of 0.1 min. The rate is 0.100, so the drop is 0.010 and 0.990 remains. The new rate is 0.099, so the next drop is 0.0099 and 0.980 remains. The computer does this 300 times without complaint."
    },
    {
     "t": "run",
@@ -751,6 +1003,14 @@ const BOOK = [
    {
     "t": "text",
     "md": "With steps of 0.1 minutes the simulation sits on the exact curve. With steps of 5 minutes it drops too quickly, because it uses the starting rate for the whole step while the real rate is already falling."
+   },
+   {
+    "t": "figure",
+    "id": "ch06-euler",
+    "no": "6.3",
+    "alt": "A smooth true curve of concentration against time, with a dashed line of big steps falling below it. Moli says: take a small step, look at the new rate, then step again.",
+    "caption": "Big steps use an old rate for too long, so they fall below the true curve.",
+    "h": 340
    },
    {
     "t": "note",
@@ -780,7 +1040,15 @@ const BOOK = [
    },
    {
     "t": "text",
-    "md": "## Which order is it?\n\nReal data arrives as a table of times and concentrations, and your job is to find the order. Plot the data in ways that would give a straight line, and see which one does.\n\n- Zero order: [A] against *t* is straight\n- First order: ln[A] against *t* is straight\n- Second order: 1/[A] against *t* is straight"
+    "md": "## Which order is it?\n\nReal data arrives as a table of times and concentrations, and your job is to find the order. Plot the data in ways that would give a straight line, and see which one does.\n\n- Zero order: [A] against *t* is straight\n- First order: ln[A] against *t* is straight\n- Second order: 1/[A] against *t* is straight\n\nThe order is the power of the concentration in the rate law. It tells you what doubling [A] does to the rate: nothing for zero order, twice for first order, four times for second. Our eyes judge a straight line far better than a curve, which is why we change the axis and not the data."
+   },
+   {
+    "t": "figure",
+    "id": "ch06-orders",
+    "no": "6.4",
+    "alt": "Three straight-line graphs against time: [A] falling for zero order, ln [A] falling for first order, and 1/[A] rising for second order.",
+    "caption": "Which axis gives a straight line? The slope then gives *k*.",
+    "h": 290
    },
    {
     "t": "run",
@@ -816,7 +1084,15 @@ const BOOK = [
    },
    {
     "t": "text",
-    "md": "## Back to the milk\n\nRaising the temperature speeds up nearly every reaction. Arrhenius found the relationship:\n\n*k* = *A* e^−Ea/RT^\n\n*E*~a~ is the **activation energy**, the energy that colliding molecules need in order to react. The exponential part is the fraction of molecules that have it. A small rise in temperature barely changes the average energy, but it greatly increases the number of molecules above the barrier."
+    "md": "## Back to the milk\n\nRaising the temperature speeds up nearly every reaction. Arrhenius found the relationship:\n\n*k* = *A* e^−Ea/RT^\n\n*E*~a~ is the **activation energy**, the energy that colliding molecules need in order to react. The exponential part is the fraction of molecules that have it. From 25 °C to 35 °C the average energy rises by only 3 %. But for a barrier of 50 kJ/mol, the share of molecules above it goes from about 1.7 to 3.3 in every thousand million. It nearly doubles, and so does the rate."
+   },
+   {
+    "t": "figure",
+    "id": "ch06-barrier",
+    "no": "6.5",
+    "alt": "Molecules climbing a hill of height Ea between reactants and products. Bars show that 1.9 times as many molecules have enough energy at 35 °C as at 25 °C.",
+    "caption": "Molecules must get over the barrier before they can react. The bars are for *E*~a~ = 50 kJ/mol.",
+    "h": 350
    },
    {
     "t": "run",
@@ -850,7 +1126,7 @@ const BOOK = [
    {
     "t": "notebook",
     "md": "**A reaction in two stages.** In A → B → C, B is made and then used up. Take *k*~1~ = 0.10 and *k*~2~ = 0.05 per minute and start with 1 mol/L of A. Extend the small-steps method to follow all three, and plot them for 60 minutes. When does B peak? Many medicines behave like B in the bloodstream. What does the peak mean for a patient?",
-    "answer": "dt, t = 0.1, 0\nA, B, C = 1.0, 0.0, 0.0\nts, As, Bs, Cs = [0], [A], [B], [C]\nwhile t < 60:\n    r1, r2 = 0.10 * A, 0.05 * B\n    A, B, C = A - r1 * dt, B + (r1 - r2) * dt, C + r2 * dt\n    t += dt\n    ts.append(t); As.append(A); Bs.append(B); Cs.append(C)\n\nplt.plot(ts, As, label=\"A\")\nplt.plot(ts, Bs, label=\"B\")\nplt.plot(ts, Cs, label=\"C\")\nplt.xlabel(\"Time (min)\")\nplt.ylabel(\"Concentration (mol/L)\")\nplt.legend()\nplt.show()\nprint(f\"B peaks at {ts[Bs.index(max(Bs))]:.1f} min with {max(Bs):.2f} mol/L\")\n# For a medicine, the peak is when the effect, and any side effect, is strongest."
+    "answer": "dt, t = 0.1, 0\nA, B, C = 1.0, 0.0, 0.0\nts, As, Bs, Cs = [0], [A], [B], [C]\nwhile t < 60:\n    r1, r2 = 0.10 * A, 0.05 * B\n    A, B, C = A - r1 * dt, B + (r1 - r2) * dt, C + r2 * dt\n    t += dt\n    ts.append(t); As.append(A); Bs.append(B); Cs.append(C)\n\nplt.plot(ts, As, label=\"A\")\nplt.plot(ts, Bs, \"--\", label=\"B\")\nplt.plot(ts, Cs, \":\", label=\"C\")\nplt.xlabel(\"Time (min)\")\nplt.ylabel(\"Concentration (mol/L)\")\nplt.legend()\nplt.show()\nprint(f\"B peaks at {ts[Bs.index(max(Bs))]:.1f} min with {max(Bs):.2f} mol/L\")\n# For a medicine, the peak is when the effect, and any side effect, is strongest."
    }
   ],
   "title": "Racing reactions",
@@ -867,7 +1143,19 @@ const BOOK = [
   "blocks": [
    {
     "t": "text",
-    "md": "The label on a bottle of white vinegar says \"acetic acid 5 %\". How would you check? You cannot see the acid, and pH paper will not tell you how much there is. Chemists add an alkali of known strength, drop by drop, until the acid is exactly used up. One drop too many turns the whole flask pink.\n\nThis is a titration. In this chapter you will do one on screen, calculate its curve from first principles, and then write the program that finds the exact end point.\n\n## Do the titration"
+    "md": "The label on a bottle of white vinegar says \"acetic acid 5 %\". How would you check? You cannot see the acid, and pH paper will not tell you how much there is. Chemists add an alkali of known strength, drop by drop, until the acid is exactly used up. One drop too many turns the whole flask pink.\n\nThis is a titration. In this chapter you will do one on screen, calculate its curve from first principles, and then write the program that finds the exact end point."
+   },
+   {
+    "t": "figure",
+    "id": "ch07-setup",
+    "no": "7.1",
+    "alt": "A burette of sodium hydroxide of known strength clamped above a flask of measured acid with phenolphthalein, with a tap that lets out one drop at a time. Tara says: stop at pale pink.",
+    "caption": "The equipment for a titration.",
+    "h": 430
+   },
+   {
+    "t": "text",
+    "md": "The idea is a comparison. You know the volume and the strength of the alkali, so you know its moles. At the end point the acid has the same number of moles, because each H^+^ takes one OH^−^ to make water.\n\n## Do the titration"
    },
    {
     "t": "sim",
@@ -876,7 +1164,15 @@ const BOOK = [
    },
    {
     "t": "text",
-    "md": "The pH hardly moves for the first 20 mL. Then a drop or two sends it from about 5 to about 9. That steep section is what makes titration accurate, and you are about to find out where it comes from.\n\n## pH is a counting trick\n\nThe concentration of H^+^ in everyday liquids runs from about 1 to 0.000 000 000 000 01 mol/L. Logarithms turn that awkward range into numbers from 0 to 14.\n\npH = −log~10~[H^+^]"
+    "md": "The pH hardly moves for the first 20 mL. Then a drop or two sends it from about 5 to about 9. That steep section is what makes titration accurate, and you are about to find out where it comes from.\n\n## pH is a counting trick\n\nThe concentration of H^+^ in everyday liquids runs from about 1 to 0.000 000 000 000 01 mol/L. Logarithms turn that awkward range into numbers from 0 to 14.\n\npH = −log~10~[H^+^]\n\nA logarithm asks \"10 to what power?\" Pure water has 10^−7^ mol/L of H^+^, so its pH is 7. The minus sign makes the numbers positive, and it also turns the scale round: more H^+^ means a *lower* pH."
+   },
+   {
+    "t": "figure",
+    "id": "ch07-scale",
+    "no": "7.2",
+    "alt": "The pH scale from 0 to 14 with stomach acid at 1.5, lemon at 2.2, black coffee at 5, pure water at 7, baking soda at 8.3 and lime water at 12.4. Each step left means 10 times more H plus.",
+    "caption": "The pH of some everyday liquids.",
+    "h": 310
    },
    {
     "t": "run",
@@ -912,7 +1208,7 @@ const BOOK = [
    },
    {
     "t": "text",
-    "md": "## Strong acid, strong base\n\nHydrochloric acid ionises completely, so before the end point the leftover acid sets the pH, and after it the leftover base does. Subtract moles, divide by the total volume, and take the log."
+    "md": "## Strong acid, strong base\n\nHydrochloric acid ionises completely, so before the end point the leftover acid sets the pH, and after it the leftover base does. Subtract moles, divide by the total volume, and take the log. For example, after 20 mL of base, 2.5 − 2.0 = 0.5 mmol of acid is left in 45 mL. That is 0.011 mol/L, so the pH is 1.95."
    },
    {
     "t": "run",
@@ -921,7 +1217,7 @@ const BOOK = [
    },
    {
     "t": "text",
-    "md": "Look at the middle of the table. Between 24.9 and 25.1 mL, about four drops, the pH jumps from 3.7 to 10.3."
+    "md": "Look at the middle of the table. Between 24.9 and 25.1 mL, about four drops, the pH jumps from 3.7 to 10.3.\n\nWhy so sudden? Early on there is plenty of acid, and a drop of base removes only a small share of it. Near the end hardly any is left, so one drop can remove most of what remains, and each tenfold fall in H^+^ moves the pH by a whole unit."
    },
    {
     "t": "note",
@@ -931,7 +1227,27 @@ const BOOK = [
    },
    {
     "t": "text",
-    "md": "## Weak acid: let the computer solve it\n\nAcetic acid only partly ionises. Its constant *K*~a~ is 1.8 × 10^−5^. Now several things are true at once, and the algebra becomes a cubic equation. There is a simpler way in: in any solution the positive and negative charges must balance.\n\n[H^+^] + [Na^+^] = [OH^−^] + [CH~3~COO^−^]\n\nGuess a pH. If there is too much positive charge, the guess is too acidic. If there is too little, it is not acidic enough. Halve the range and try again. This is **bisection**, and forty halvings give more accuracy than any pH meter."
+    "md": "## Weak acid: let the computer solve it"
+   },
+   {
+    "t": "figure",
+    "id": "ch07-strong-weak",
+    "no": "7.3",
+    "alt": "A beaker of hydrochloric acid with every molecule split into H plus and Cl minus, a beaker of acetic acid with only a few split, and the structure of acetic acid.",
+    "caption": "Weak does not mean dilute. It means that few of the molecules split.",
+    "h": 384
+   },
+   {
+    "t": "text",
+    "md": "Acetic acid only partly ionises. In a 0.1 mol/L solution about one molecule in 75 has let go of its H^+^. The constant *K*~a~, here 1.8 × 10^−5^, measures how willing an acid is to split: the smaller it is, the weaker the acid. Now several things are true at once, and the algebra becomes a cubic equation. There is a simpler way in: in any solution the positive and negative charges must balance.\n\n[H^+^] + [Na^+^] = [OH^−^] + [CH~3~COO^−^]\n\nGuess a pH. If there is too much positive charge, the guess is too acidic. If there is too little, it is not acidic enough. Halve the range and try again. This is **bisection**, and forty halvings give more accuracy than any pH meter."
+   },
+   {
+    "t": "figure",
+    "id": "ch07-bisection",
+    "no": "7.4",
+    "alt": "Three rows show the pH range from 0 to 14 being halved: test 7, too basic; test 3.5, too acidic; test 5.25, too basic.",
+    "caption": "Three steps of bisection. The answer is always inside the thick bar.",
+    "h": 290
    },
    {
     "t": "run",
@@ -945,11 +1261,23 @@ const BOOK = [
    {
     "t": "run",
     "id": "curves",
-    "code": "import matplotlib.pyplot as plt\n\nv = np.linspace(0, 50, 201)\nstrong = np.array([ph_strong(x) for x in v])\nweak = np.array([ph_weak(x) for x in v])\n\nplt.plot(v, strong, label=\"hydrochloric acid\")\nplt.plot(v, weak, label=\"acetic acid\")\nplt.axhline(8.2, linestyle=\":\", color=\"magenta\", label=\"phenolphthalein starts to turn\")\nplt.xlabel(\"NaOH added (mL)\")\nplt.ylabel(\"pH\")\nplt.title(\"Titration curves\")\nplt.legend()\nplt.show()"
+    "code": "import matplotlib.pyplot as plt\n\nv = np.linspace(0, 50, 201)\nstrong = np.array([ph_strong(x) for x in v])\nweak = np.array([ph_weak(x) for x in v])\n\nplt.plot(v, strong, label=\"hydrochloric acid\")\nplt.plot(v, weak, \"--\", label=\"acetic acid\")\nplt.axhline(8.2, linestyle=\":\", color=\"magenta\", label=\"phenolphthalein starts to turn\")\nplt.xlabel(\"NaOH added (mL)\")\nplt.ylabel(\"pH\")\nplt.title(\"Titration curves\")\nplt.legend()\nplt.show()"
    },
    {
     "t": "text",
-    "md": "Phenolphthalein changes colour between about pH 8.2 and 10, which lies on the steep part of both curves. Methyl orange changes between 3.1 and 4.4. On the acetic acid curve that is reached after only a few millilitres, so it would be useless for vinegar.\n\n## Find the end point with a slope\n\nThe end point is where the curve is steepest. `np.gradient` gives the slope at every point and `np.argmax` tells you where the largest value is."
+    "md": "Phenolphthalein changes colour between about pH 8.2 and 10, which lies on the steep part of both curves. Methyl orange changes between 3.1 and 4.4. On the acetic acid curve that is reached after only a few millilitres, so it would be useless for vinegar."
+   },
+   {
+    "t": "figure",
+    "id": "ch07-curve",
+    "no": "7.5",
+    "alt": "The curve for acetic acid: flat near pH 4.7, then steep at 25 mL where the indicator turns pink. Three flasks show colourless before the end point, pale at the end point and dark when too much is added.",
+    "caption": "Reading the curve for acetic acid.",
+    "h": 400
+   },
+   {
+    "t": "text",
+    "md": "## Find the end point with a slope\n\nThe end point is where the curve is steepest. `np.gradient` gives the slope at every point and `np.argmax` tells you where the largest value is."
    },
    {
     "t": "run",
@@ -1006,7 +1334,19 @@ const BOOK = [
   "blocks": [
    {
     "t": "text",
-    "md": "Mustard seeds hit hot oil in the kitchen. At room temperature the scent molecules move at hundreds of metres per second, so they could cross your house in a tenth of a second. You smell them a good while later. Something is holding them back.\n\nThis chapter builds a gas from nothing but moving dots. You will not type in the gas laws. You will write the rules for one particle, make a few hundred, and watch pressure and temperature appear by themselves.\n\n## A box of gas"
+    "md": "Mustard seeds hit hot oil in the kitchen. At room temperature the scent molecules move at hundreds of metres per second, so they could cross your house in a tenth of a second. You smell them a good while later. Something is holding them back."
+   },
+   {
+    "t": "figure",
+    "id": "ch08-tadka",
+    "no": "8.1",
+    "alt": "A scent molecule leaves a hot pan along a zigzag path while an arrow shows moving air carrying the smell across the room to Tara, who asks who is cooking.",
+    "caption": "A molecule is fast but keeps turning. Moving air does most of the carrying.",
+    "h": 360
+   },
+   {
+    "t": "text",
+    "md": "This chapter builds a gas from nothing but moving dots. You will not type in the gas laws. You will write the rules for one particle, make a few hundred, and watch pressure and temperature appear by themselves.\n\n## A box of gas"
    },
    {
     "t": "sim",
@@ -1015,7 +1355,7 @@ const BOOK = [
    },
    {
     "t": "text",
-    "md": "At any moment some particles are slow and some are very fast. Collisions constantly hand energy from one to another, but the *spread* of speeds keeps the same shape. This is the **Maxwell-Boltzmann distribution**.\n\n## One particle as an object\n\nA **class** is a blueprint. It describes what every particle *has* (a position and a velocity) and what every particle can *do* (move). Each particle made from the blueprint is an **object**."
+    "md": "At any moment some particles are slow and some are very fast. Collisions constantly hand energy from one to another, but the *spread* of speeds keeps the same shape. This is the **Maxwell-Boltzmann distribution**. **Temperature** measures the average kinetic energy of the particles. It says nothing about any one of them.\n\n## One particle as an object\n\nA **class** is a blueprint. It describes what every particle *has* (a position and a velocity) and what every particle can *do* (move). Each particle made from the blueprint is an **object**."
    },
    {
     "t": "run",
@@ -1023,8 +1363,16 @@ const BOOK = [
     "code": "class Particle:\n    def __init__(self, x, y, vx, vy):\n        self.x, self.y = x, y\n        self.vx, self.vy = vx, vy\n\n    def move(self, dt):\n        self.x += self.vx * dt\n        self.y += self.vy * dt\n\n    def energy(self):\n        \"\"\"Kinetic energy, taking mass = 1.\"\"\"\n        return 0.5 * (self.vx**2 + self.vy**2)\n\np = Particle(0, 0, 3, 4)\np.move(2)\nprint(\"Position:\", p.x, p.y)\nprint(\"Energy:\", p.energy())"
    },
    {
+    "t": "figure",
+    "id": "ch08-class",
+    "no": "8.2",
+    "alt": "A blueprint titled class Particle, listing what it has and what it can do, and three particles made from it with different velocities.",
+    "caption": "One blueprint, many objects.",
+    "h": 300
+   },
+   {
     "t": "text",
-    "md": "`self` means \"this particular particle\". When you write `p.move(2)`, Python runs `move` with `self` set to `p`.\n\n## A box that counts its hits\n\nPressure is the push of particles bouncing off a wall. When a particle with velocity *v~x~* bounces straight back, its momentum changes by 2*mv~x~*. Add up all those changes, divide by the time and the wall length, and you have the pressure."
+    "md": "`self` means \"this particular particle\". When you write `p.move(2)`, Python runs `move` with `self` set to `p`.\n\n`__init__` runs once, when a particle is made, and stores its starting values. After `move(2)` at velocity (3, 4), the particle is at (6, 8). Its energy, ½ × (9 + 16) = 12.5, has not changed, because nothing has pushed it.\n\n## A box that counts its hits\n\nPressure is the push of particles bouncing off a wall. When a particle with velocity *v~x~* bounces straight back, its momentum changes by 2*mv~x~*. Add up all those changes, divide by the time and the wall length, and you have the pressure."
    },
    {
     "t": "run",
@@ -1033,7 +1381,7 @@ const BOOK = [
    },
    {
     "t": "text",
-    "md": "The last two lines agree closely, and nobody told the program that *PV* = *nRT*. In two dimensions the \"volume\" is an area and, in our units, R is 1. The gas law comes out of nothing more than bouncing. Run it again: the numbers change slightly each time, because the starting positions are random."
+    "md": "Read `step` as the life of the gas in one short moment. Every particle moves. If it has crossed a wall, its velocity across that wall is reversed and the push is added to `self.hits`.\n\nThe last two lines agree closely, and nobody told the program that *PV* = *nRT*. In two dimensions the \"volume\" is an area and, in our units, R is 1. The gas law comes out of nothing more than bouncing. Run it again: the numbers change slightly each time, because the starting positions are random."
    },
    {
     "t": "quiz",
@@ -1059,6 +1407,14 @@ const BOOK = [
     "why": "Temperature fixes the speeds, so each hit is just as hard as before. The walls are closer together, so there are more hits per second on each unit of wall. That is Boyle's law seen from the inside."
    },
    {
+    "t": "figure",
+    "id": "ch08-hits",
+    "no": "8.3",
+    "alt": "Nine particles in a roomy box and nine in a box with half the space, where the walls are hit twice as often. Moli says: same speeds.",
+    "caption": "Boyle's law from the inside: less space, more hits.",
+    "h": 300
+   },
+   {
     "t": "try",
     "id": "boyle",
     "md": "Test Boyle's law with your own gas. Write `measure(size)` that makes a `Box` of 300 particles at temperature 2.0 with that size, runs 400 steps of 0.05, and returns its pressure.",
@@ -1077,12 +1433,32 @@ const BOOK = [
    },
    {
     "t": "text",
-    "md": "Each particle had only about ten collisions. That is enough to turn one single speed into the full Maxwell-Boltzmann spread, while the total energy does not change. The long tail on the right matters: those few fast particles are the ones with enough energy to react. This is the reason behind the Arrhenius equation in Chapter 6.\n\n## Real speeds\n\nFor a real gas in three dimensions, the root mean square speed is √(3*RT*/*M*), with *M* in kilograms per mole."
+    "md": "Each particle had only about ten collisions. That is enough to turn one single speed into the full Maxwell-Boltzmann spread, while the total energy does not change. The long tail on the right matters: those few fast particles are the ones with enough energy to react. This is the reason behind the Arrhenius equation in Chapter 6."
+   },
+   {
+    "t": "figure",
+    "id": "ch08-spread",
+    "no": "8.4",
+    "alt": "Speed curves for nitrogen at 298 K and, dashed, at 600 K. The hotter curve is lower, wider and has far more molecules above 1000 metres per second.",
+    "caption": "Heating moves the curve to the right and stretches its tail, where the fast few are.",
+    "h": 320
+   },
+   {
+    "t": "text",
+    "md": "## Real speeds\n\nFor a real gas in three dimensions, the root mean square speed is √(3*RT*/*M*), with *M* in kilograms per mole.\n\nThe formula follows from one idea: at the same temperature, all gases have the same average kinetic energy, ½*mv*^2^. If *m* is small, *v* must be large to make up for it."
    },
    {
     "t": "run",
     "id": "speeds",
     "code": "def rms_speed(molar_mass_g, T=298):\n    return math.sqrt(3 * 8.314 * T / (molar_mass_g / 1000))\n\nfor gas_name, M in [(\"H2\", 2.016), (\"He\", 4.003), (\"N2\", 28.01), (\"O2\", 32.00), (\"CO2\", 44.01)]:\n    print(f\"{gas_name:4} {rms_speed(M):6.0f} m/s\")"
+   },
+   {
+    "t": "figure",
+    "id": "ch08-race",
+    "no": "8.5",
+    "alt": "Five gases at 298 K: hydrogen 1920, helium 1363, nitrogen 515, oxygen 482 and carbon dioxide 411 metres per second.",
+    "caption": "A race at 25 °C. The lightest molecules lead.",
+    "h": 330
    },
    {
     "t": "number",
@@ -1094,7 +1470,7 @@ const BOOK = [
    },
    {
     "t": "text",
-    "md": "## The answer to the tadka mystery\n\nIn air a molecule travels only about 70 nanometres before it hits another one and changes direction. So its path is a **random walk**: it takes many steps and makes little progress."
+    "md": "## The answer to the tadka mystery\n\nIn air a molecule travels only about 70 nanometres before it hits another one and changes direction, which happens several thousand million times a second. So its path is a **random walk**: it takes many steps and makes little progress."
    },
    {
     "t": "run",
@@ -1146,7 +1522,27 @@ const BOOK = [
    },
    {
     "t": "text",
-    "md": "Methane, ammonia and water all have four electron pairs around the central atom. Electron pairs repel, so they spread out towards the corners of a tetrahedron. A lone pair is held by only one nucleus and takes up more room, so it pushes the bonds together: 109.5°, then 107°, then 104.5°. This is **VSEPR** theory.\n\n## A molecule is a list of points\n\nEvery 3D molecule on a screen is stored as coordinates. Here is water, in ångströms (1 Å = 10^−10^ m), with oxygen at the origin."
+    "md": "Methane, ammonia and water all have four electron pairs around the central atom. Electron pairs repel, so they spread out towards the corners of a tetrahedron. A lone pair is held by only one nucleus and takes up more room, so it pushes the bonds together: 109.5°, then 107°, then 104.5°. This is **VSEPR** theory."
+   },
+   {
+    "t": "figure",
+    "id": "ch09-lone-pairs",
+    "no": "9.1",
+    "alt": "Methane with four bonds at 109.5°, ammonia with three bonds and one lone pair at 107°, and water with two bonds and two lone pairs at 104.5°. Moli says: lone pairs need more room.",
+    "caption": "Four electron pairs each time, but the lone pairs squeeze the bonds together.",
+    "h": 350
+   },
+   {
+    "t": "text",
+    "md": "The letters stand for valence shell electron pair repulsion, and the name is the whole theory. Pairs in the outer shell repel, so they get as far apart as they can. Two pairs sit on opposite sides, three form a flat triangle, and four point to the corners of a tetrahedron. Balloons tied together at their necks do the same.\n\n## A molecule is a list of points\n\nEvery 3D molecule on a screen is stored as coordinates. Here is water, in ångströms (1 Å = 10^−10^ m), with oxygen at the origin."
+   },
+   {
+    "t": "figure",
+    "id": "ch09-coordinates",
+    "no": "9.2",
+    "alt": "Water on graph axes: oxygen at (0, 0), hydrogens at (0.757, 0.586) and (−0.757, 0.586), angle 104.5°. The bond length from Pythagoras is 0.957 ångström.",
+    "caption": "A water molecule as three points.",
+    "h": 330
    },
    {
     "t": "run",
@@ -1170,7 +1566,7 @@ const BOOK = [
    },
    {
     "t": "text",
-    "md": "## Measuring an angle\n\nThe angle between two arrows comes from the dot product, which you meet in Class XII maths: *a* · *b* = |*a*||*b*| cos θ."
+    "md": "## Measuring an angle\n\nThe angle between two arrows comes from the dot product, which you meet in Class XII maths: *a* · *b* = |*a*||*b*| cos θ. To get *a* · *b*, multiply the *x* parts, the *y* parts and the *z* parts, and add. Divide by the two lengths and you have cos θ. For water that is (−0.573 + 0.343) ÷ 0.916 = −0.25, and the angle whose cosine is −0.25 is 104.5°."
    },
    {
     "t": "run",
@@ -1199,6 +1595,14 @@ const BOOK = [
     "md": "Follow CO~2~ and SO~2~ through the function. Both have two oxygens on double bonds. Carbon has 4 outer electrons and uses them all. Sulphur has 6 and keeps 2, so it has a lone pair, and that lone pair bends the molecule."
    },
    {
+    "t": "figure",
+    "id": "ch09-shapes",
+    "no": "9.3",
+    "alt": "Five shapes: carbon dioxide linear, boron trifluoride trigonal planar, sulphur dioxide bent with a lone pair, phosphorus pentachloride trigonal bipyramidal and sulphur hexafluoride octahedral.",
+    "caption": "Five more shapes from the program.",
+    "h": 374
+   },
+   {
     "t": "quiz",
     "q": "What is the shape of the ammonium ion, NH~4~^+^?",
     "options": [
@@ -1223,7 +1627,7 @@ const BOOK = [
    },
    {
     "t": "text",
-    "md": "## Why water is wet\n\nOxygen pulls electrons towards itself. In each O−H bond the oxygen end becomes slightly negative and the hydrogen end slightly positive. Each bond is an arrow, called a **dipole**, and the arrows of a molecule add up."
+    "md": "## Why water is wet\n\nOxygen pulls shared electrons towards itself more strongly than hydrogen does. Chemists say that it is more **electronegative**. In each O−H bond the oxygen end becomes slightly negative and the hydrogen end slightly positive. Each bond is an arrow, called a **dipole**, and the arrows of a molecule add up."
    },
    {
     "t": "run",
@@ -1231,8 +1635,28 @@ const BOOK = [
     "code": "def total_arrow(centre, others):\n    \"\"\"Add unit arrows pointing from the centre to each attached atom.\"\"\"\n    total = np.array([0.0, 0.0, 0.0])\n    for p in others:\n        v = np.array(p) - np.array(centre)\n        total = total + v / np.linalg.norm(v)\n    return np.linalg.norm(total)\n\nprint(f\"CO2 (straight): {abs(total_arrow([0, 0, 0], [[1.16, 0, 0], [-1.16, 0, 0]])):.2f}\")\nprint(f\"H2O (bent):     {total_arrow(O, [H1, H2]):.2f}\")"
    },
    {
+    "t": "figure",
+    "id": "ch09-dipoles",
+    "no": "9.4",
+    "alt": "In straight carbon dioxide two equal arrows point opposite ways and cancel. In bent water both arrows point towards oxygen and add up.",
+    "caption": "Two polar bonds can cancel or add. The shape decides.",
+    "h": 350
+   },
+   {
     "t": "text",
     "md": "In CO~2~ the two arrows point in opposite directions and cancel, so the molecule has no overall charge separation. In water they add. One end of the molecule is negative and the other is positive, so water molecules cling to each other through **hydrogen bonds**. Pulling them apart takes energy, which is why water boils at 100 °C. Without hydrogen bonds it would boil well below 0 °C, as H~2~S does at −60 °C."
+   },
+   {
+    "t": "figure",
+    "id": "ch09-hydrogen-bonds",
+    "no": "9.5",
+    "alt": "A water molecule joined by dotted hydrogen bonds to four neighbours, with bars for boiling points: water plus 100 °C, hydrogen sulphide minus 60 °C.",
+    "caption": "Each water molecule can hold on to four others.",
+    "h": 364
+   },
+   {
+    "t": "text",
+    "md": "One hydrogen bond is only about a twentieth as strong as the O−H bond inside the molecule. But each molecule takes part in up to four, and together they keep water liquid."
    },
    {
     "t": "try",
@@ -1270,8 +1694,16 @@ const BOOK = [
     "code": "!pip install -q rdkit py3Dmol\nfrom rdkit import Chem\nfrom rdkit.Chem import AllChem, Descriptors\nimport py3Dmol\n\nmol = Chem.AddHs(Chem.MolFromSmiles(\"CC(=O)Nc1ccc(O)cc1\"))   # paracetamol\nAllChem.EmbedMolecule(mol, randomSeed=1)\nAllChem.MMFFOptimizeMolecule(mol)\nprint(\"Molar mass:\", round(Descriptors.MolWt(mol), 2))\n\nview = py3Dmol.view(width=420, height=320)\nview.addModel(Chem.MolToMolBlock(mol), \"mol\")\nview.setStyle({\"stick\": {}, \"sphere\": {\"scale\": 0.3}})\nview.zoomTo()\nview.show()"
    },
    {
+    "t": "figure",
+    "id": "ch09-smiles",
+    "no": "9.6",
+    "alt": "The SMILES text CC(=O)Nc1ccc(O)cc1 goes into RDKit, which draws the paracetamol molecule.",
+    "caption": "From one line of text to a structure.",
+    "h": 300
+   },
+   {
     "t": "text",
-    "md": "Compare the molar mass with the one from your own Chapter 2 program. They match."
+    "md": "SMILES has few rules. Letters are atoms, `=` is a double bond, and brackets hold a branch. The two `1`s mark the atoms that join to close a ring, and small letters mean a benzene-type ring. Hydrogens are left out, because RDKit can work out where they belong.\n\nCompare the molar mass with the one from your own Chapter 2 program. They match."
    },
    {
     "t": "notebook",
@@ -1301,13 +1733,33 @@ const BOOK = [
     "code": "import math\nimport matplotlib.pyplot as plt\nfrom labapp import app\n\ndef gas_lab(moles, celsius):\n    T = celsius + 273.15\n    V = [v / 2 for v in range(4, 101)]\n    plt.plot(V, [moles * 8.314 * T / v for v in V])\n    plt.ylim(0, 1500)\n    plt.xlabel(\"Volume (L)\")\n    plt.ylabel(\"Pressure (kPa)\")\n    plt.title(f\"{moles} mol at {celsius} C\")\n    plt.show()\n    print(f\"In a 10 L bottle: {moles * 8.314 * T / 10:.0f} kPa\")\n\napp(\"Gas lab\", {\"moles\": (0.5, 3.0, 1.0), \"celsius\": (-100, 300, 25)}, gas_lab)"
    },
    {
+    "t": "figure",
+    "id": "ch10-app",
+    "no": "10.1",
+    "alt": "Sliders for moles and celsius feed the function gas_lab, which draws a graph and prints an answer.",
+    "caption": "What happens each time a slider moves.",
+    "h": 280
+   },
+   {
     "t": "text",
     "md": "Move the sliders. Every movement runs your Python function again. The names in the dictionary must match the inputs of the function, because that is how `app` knows which value goes where.\n\n## An app that answers a question\n\nA good app answers something people really want to know. This one asks: a patient takes a tablet every few hours. Does the medicine stay at a useful level without becoming harmful? The body removes most medicines by first-order kinetics, as in Chapter 6."
    },
    {
+    "t": "figure",
+    "id": "ch10-dose",
+    "no": "10.2",
+    "alt": "The amount of medicine in the body rises with each tablet at 0, 6, 12 and 18 hours and falls in between, against lines marked too much and too little. Tara asks whether every 6 hours is enough.",
+    "caption": "500 mg every six hours, with a half-life of 2.5 hours.",
+    "h": 330
+   },
+   {
     "t": "run",
     "id": "dose",
-    "code": "def dose_lab(dose_mg, hours_between, half_life_h):\n    k = 0.693 / half_life_h\n    dt, amount = 0.1, 0.0\n    times, amounts = [], []\n    steps = int(48 / dt)\n    gap = round(hours_between / dt)\n    for i in range(steps):\n        if i % gap == 0:\n            amount += dose_mg                 # swallow a tablet\n        amount -= k * amount * dt             # first-order removal\n        times.append(i * dt)\n        amounts.append(amount)\n    plt.plot(times, amounts)\n    plt.axhline(1000, color=\"red\", linestyle=\"--\", label=\"too much\")\n    plt.axhline(300, color=\"green\", linestyle=\"--\", label=\"enough to work\")\n    plt.xlabel(\"Time (h)\")\n    plt.ylabel(\"In the body (mg)\")\n    plt.legend()\n    plt.show()\n    print(f\"Highest level: {max(amounts):.0f} mg\")\n    print(f\"Lowest on day 2: {min(amounts[240:]):.0f} mg\")\n\napp(\"Tablet lab\", {\"dose_mg\": (100, 1000, 500), \"hours_between\": (2, 12, 6),\n                   \"half_life_h\": (1.0, 8.0, 2.5)}, dose_lab)"
+    "code": "def dose_lab(dose_mg, hours_between, half_life_h):\n    k = 0.693 / half_life_h\n    dt, amount = 0.1, 0.0\n    times, amounts = [], []\n    steps = int(48 / dt)\n    gap = round(hours_between / dt)\n    for i in range(steps):\n        if i % gap == 0:\n            amount += dose_mg                 # swallow a tablet\n        amount -= k * amount * dt             # first-order removal\n        times.append(i * dt)\n        amounts.append(amount)\n    plt.plot(times, amounts)\n    plt.axhline(1000, color=\"red\", linestyle=\"--\", label=\"too much\")\n    plt.axhline(300, color=\"green\", linestyle=\":\", label=\"enough to work\")\n    plt.xlabel(\"Time (h)\")\n    plt.ylabel(\"In the body (mg)\")\n    plt.legend()\n    plt.show()\n    print(f\"Highest level: {max(amounts):.0f} mg\")\n    print(f\"Lowest on day 2: {min(amounts[240:]):.0f} mg\")\n\napp(\"Tablet lab\", {\"dose_mg\": (100, 1000, 500), \"hours_between\": (2, 12, 6),\n                   \"half_life_h\": (1.0, 8.0, 2.5)}, dose_lab)"
+   },
+   {
+    "t": "text",
+    "md": "The program is the small-steps method from Chapter 6 with one addition: `i % gap == 0` is true once in every `gap` steps, and that is when a tablet is swallowed. (`%` gives the remainder after division.) At first each dose adds more than the body removes. As the level rises, removal speeds up, until the two match and the pattern repeats."
    },
    {
     "t": "note",
@@ -1349,7 +1801,15 @@ const BOOK = [
    },
    {
     "t": "text",
-    "md": "Good tests include an ordinary case, a case where nothing should change, and an extreme one. The **Check** buttons in this book work the same way."
+    "md": "Good tests include an ordinary case, a case where nothing should change, and an extreme one. The **Check** buttons in this book work the same way.\n\nDilution adds water but no solute, so the moles before and after are equal. Moles are concentration times volume, which gives *c*~1~*V*~1~ = *c*~2~*V*~2~."
+   },
+   {
+    "t": "figure",
+    "id": "ch10-dilution",
+    "no": "10.3",
+    "alt": "12.5 mL of 2.0 M stock is moved by pipette into a flask and made up to 250 mL with water. 2.0 times 12.5 equals 0.10 times 250.",
+    "caption": "Diluting a stock solution. The moles stay the same.",
+    "h": 300
    },
    {
     "t": "try",
@@ -1377,6 +1837,14 @@ const BOOK = [
     "kind": "note",
     "title": "Before you start measuring",
     "md": "Do practical work with your teacher present, wear eye protection, and agree the plan first. If your school has no laboratory, the model alone can be the project: change one input at a time, and explain what you find."
+   },
+   {
+    "t": "figure",
+    "id": "ch10-project",
+    "no": "10.4",
+    "alt": "Five boxes in a row: question, model, predict, measure, compare. An arrow leads from compare back to model.",
+    "caption": "An investigation is a loop. Each comparison improves the model.",
+    "h": 290
    },
    {
     "t": "text",

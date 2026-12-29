@@ -1,5 +1,12 @@
 # How to Use This Book
 
+:::{figure} ../_static/figures/meet-tara-and-moli.svg
+:alt: Tara, a student with round glasses and a long plait, says: I ask the questions you'd ask. Moli, a six-sided molecule with atoms for hands, says: I show how it works.
+:figclass: lab-figure
+
+Two friends travel through the book with you. **Tara** asks questions and **Moli** the molecule answers them.
+:::
+
 ## Three habits
 
 - **Run, then change.** Read a program, run it, then change a number and run it again.
