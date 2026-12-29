@@ -205,7 +205,7 @@ def chapter(c):
             image = picture(tidy(shot, shot.name), "Still picture of the simulation. " + b["md"], "sim") if shot.exists() else ""
             if not image:
                 warnings.append(f"chapter {n}: no picture of the simulation {b['id']}")
-            body.append(box("simbox", "Try the simulation", f'{image}<div class="scan"><a href="{url}">{qr(url, f"qr-{n}.png")}</a>{md(b["md"])}</div>'))
+            body.append(box("simbox", "Try the simulation", f'{image}<div class="scan"><a href="{url}">{qr(url, f"qr-{n}.png")}</a>{md(b["md"])}<p class="open"><a href="{url}">Open the simulation</a></p></div>'))
         elif t in ("run", "colab"):
             source = b["code"]
             body.append(codebox(source) + result(run.run(source)))
@@ -328,6 +328,15 @@ def kindle(front, main, cover):
     target = OUT / "molecule-lab-kindle.epub"
     X = lambda title, body, cls="": f'<?xml version="1.0" encoding="utf-8"?>\n<!DOCTYPE html>\n<html xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops" lang="en" xml:lang="en"><head><title>{esc(title)}</title><link rel="stylesheet" type="text/css" href="kindle.css"/></head><body class="{cls}">{body}</body></html>'
     nav = "<nav epub:type='toc' id='toc'><h1>Contents</h1><ol>" + "".join(f'<li><a href="{p["file"]}">{inline(p["title"])}</a></li>' for p in main) + "</ol></nav>"
+    def screen(h):                            # Kindle wraps long lines itself, and links replace page numbers and square codes
+        h = re.sub(r'\n *<span class="turn">↳</span> ', " ", h)
+        for old, new in KINDLE_WORDS:
+            if any(old in p["html"] for p in main):
+                h = h.replace(old, new)
+            else:
+                warnings.append(f"Kindle wording not found: {old[:60]}")
+        return h
+    main = [{**p, "html": screen(p["html"])} for p in main]
     docs = front + main
     marks = '<nav epub:type="landmarks" id="landmarks" hidden=""><ol><li><a epub:type="toc" href="nav.xhtml">Contents</a></li><li><a epub:type="bodymatter" href="preface.xhtml">Start</a></li></ol></nav>'
     images = {n: f for n, f in used.items() if any(f"images/{n}" in p["html"] for p in docs)}
@@ -356,6 +365,10 @@ def kindle(front, main, cover):
     return target
 
 
+KINDLE_WORDS = [
+    (" When a line of code is too long for the page, it continues on the next line after a small arrow, ↳. Do not type the arrow. Type the two parts as one line.", " A long line of code may wrap to fit your screen. Type it as one line."),
+    ("Scan the square code beside it to play with the real thing.", "Open the interactive edition from the book's website to play with the real thing."),
+    ("Scan this to open the book's website.", f'<a href="{SITE}intro.html">Open the book\'s website</a>')]
 WORDS = json.loads((HERE / "wording.json").read_text()); seen = set()
 if __name__ == "__main__":
     want = set(sys.argv[1:]) or {"black", "colour", "kindle"}   # black: Indian printer. colour, kindle: Amazon KDP

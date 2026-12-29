@@ -37,3 +37,4 @@ span.see { float: right; margin: 0; } .ex { overflow: hidden; } .ex p { margin-b
 .legal { font-size: 9pt; } .legal p { margin-bottom: 7pt; } .A2_glossary { columns: 2; column-gap: 16pt; font-size: 9pt; } .A2_glossary h1 { column-span: all; } .A5_references { font-size: 9pt; } .n4 { font-size: 8.4pt; }
 /* short sections follow on without a new page */
 #how-to-use\.xhtml, .A3_data, .A4_teachers, .A5_references { break-before: auto; } #how-to-use\.xhtml h1, .A3_data h1, .A4_teachers h1, .A5_references h1 { margin-top: 14pt; break-after: avoid; }
+.open { display: none; }
