@@ -1,0 +1,9 @@
+weasyprint
+matplotlib
+numpy
+rdkit
+pillow
+segno
+pygments
+pypdf
+pymupdf

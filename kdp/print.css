@@ -1,0 +1,39 @@
+/* Paperback interior: 6 x 9 inches, no bleed, set compactly because every page costs money to print. */
+@page { size: 6in 9in; margin: .6in .5in .55in .5in;
+  @bottom-center { content: counter(page); font: 8pt Carlito; } }
+@page :left { margin-right: .55in; margin-left: .5in; @top-left { content: "The Molecule Lab"; font: 8pt Carlito; color: #333; vertical-align: bottom; padding-bottom: 7pt; } }
+@page :right { margin-left: .55in; margin-right: .5in; @top-right { content: string(run); font: 8pt Carlito; color: #333; vertical-align: bottom; padding-bottom: 7pt; } }
+@page plain { @top-left { content: none } @top-right { content: none } @bottom-center { content: none } }
+@page chapter:first { @top-left { content: none } @top-right { content: none } }
+body { font: 10pt/1.28 Carlito, "DejaVu Sans"; color: #000; margin: 0; --c: #4b34b8; --soft: #f1effb; --teal: #0b7a6a; --tealsoft: #e8f5f2; --rose: #b8285a; --rosesoft: #fcecf1; --gold: #8a5800; --goldsoft: #fdf4e3; }
+body.black { --c: #222; --soft: #f0f0f0; --teal: #222; --tealsoft: #f3f3f3; --rose: #222; --rosesoft: #f3f3f3; --gold: #222; --goldsoft: #f3f3f3; }
+.run { string-set: run content(); position: absolute; font-size: 0; }
+section { break-before: page; } section.chapter { page: chapter; } .titlepage, .legal { page: plain; }
+p { margin: 0 0 4.5pt; orphans: 2; widows: 2; hyphens: manual; } a { color: inherit; text-decoration: none; }
+h1 { font: 700 20pt/1.12 Inter; color: var(--c); margin: 0 0 6pt; string-set: none; }
+h1 .num { display: block; font: 600 9pt Inter; color: var(--teal); margin-bottom: 3pt; }
+h2 { font: 700 11.5pt/1.2 Inter; color: var(--c); margin: 10pt 0 4pt; break-after: avoid; } h3 { font: 700 10pt/1.2 Inter; margin: 8pt 0 3pt; break-after: avoid; }
+.part { font: 600 8.5pt Inter; border-bottom: 1pt solid var(--c); padding-bottom: 3pt; margin-bottom: 9pt; }
+.question { font: italic 11.5pt/1.25 Carlito; margin-bottom: 6pt; }
+sub, sup { font-size: 72%; line-height: 0; } code { font: 83% "JetBrains Mono"; font-variant-ligatures: none; }
+ul, ol { margin: 0 0 5pt; padding-left: 14pt; } li { margin-bottom: 1.5pt; } ol.abc { list-style: upper-alpha; }
+pre { font: 7.4pt/1.32 "JetBrains Mono", "DejaVu Sans Mono"; font-variant-ligatures: none; margin: 4pt 0; padding: 4pt 5pt; white-space: pre; background: #f1f1f1; border-left: 2pt solid var(--c); orphans: 2; widows: 2; }
+pre.out { background: none; border-left: 2pt solid #aaa; margin-top: -1pt; }
+pre b { font-weight: 700; } pre i { color: #444; } pre u { text-decoration: none; color: var(--teal); } body.black pre u { color: #000; } .turn { font-family: "DejaVu Sans Mono"; color: #444; }
+table { border-collapse: collapse; width: 100%; margin: 4pt 0 7pt; font-size: 9pt; line-height: 1.2; } th { text-align: left; font-weight: 700; } td, th { padding: 2pt 5pt 2pt 0; border-bottom: .4pt solid #999; vertical-align: top; } tr { break-inside: avoid; }
+table.card { margin: 0 0 7pt; font-size: 8.6pt; } .card th { width: 54pt; color: var(--c); }
+.box { border: .6pt solid #999; border-left: 2.5pt solid var(--c); padding: 4.5pt 7pt 2pt; margin: 6pt 0; box-decoration-break: clone; } .boxtitle { font: 700 8.8pt/1.2 Inter; color: var(--c); margin-bottom: 2.5pt; break-after: avoid; }
+.python, .summary { border-left-color: var(--teal); background: var(--tealsoft); } .python .boxtitle, .summary .boxtitle { color: var(--teal); }
+.warning, .exam { border-left-color: var(--rose); background: var(--rosesoft); } .warning .boxtitle, .exam .boxtitle { color: var(--rose); }
+.lab, .ai { border-left-color: var(--gold); background: var(--goldsoft); } .lab .boxtitle, .ai .boxtitle { color: var(--gold); }
+.note, .quiz, .summary, .exam, .warning, .python, .ai, .simbox { break-inside: avoid; }
+figure { margin: 4pt 0 6pt; text-align: center; break-inside: avoid; } figure img { max-width: 100%; } figcaption { font-size: 8.6pt; line-height: 1.2; text-align: left; margin-top: 2pt; }
+.plot img { width: 3.7in; } .mol img { height: 1.25in; } .sim img { width: 3.9in; max-height: 2.4in; object-fit: contain; } .drawn img { width: 4.3in; max-height: 3in; object-fit: contain; }
+.scan { display: flex; align-items: center; gap: 8pt; } .qr { width: .72in; height: .72in; } .scan > a { flex: none; } .scan p { margin: 0; }
+.see { text-align: right; font-size: 8.6pt; margin: 0 0 2pt; } .see a::after { content: ": page " target-counter(attr(href), page); }
+span.see { float: right; margin: 0; } .ex { overflow: hidden; } .ex p { margin-bottom: 5pt; } .answers { font-size: 9.2pt; } .answers pre { font-size: 7pt; line-height: 1.25; margin: 2pt 0; padding: 2.5pt 5pt; } .answers h2 { margin-top: 9pt; } .answers .plot img { width: 2.7in; } .answers .mol img { height: 1in; } .answer { margin-bottom: 5pt; } .answer > .boxtitle { margin-bottom: 1.5pt; } .answers p { margin-bottom: 2pt; }
+.toc p { margin: 0 0 3.5pt; } .toc a::after { content: leader(".") target-counter(attr(href), page); } .tocpart { font: 700 9pt Inter; color: var(--c); margin-top: 8pt !important; }
+.titlepage { text-align: center; } .titlepage .logo { margin-top: 1.1in; } .logo img { width: 1.9in; } .t1 { font: 800 29pt/1.1 Inter; color: var(--c); margin: 16pt 0 6pt; } .t2 { font: 600 14pt/1.25 Inter; color: var(--teal); } .t3 { font-size: 11.5pt; margin-top: 10pt; } .t4 { font: 600 13pt Inter; margin-top: 1.1in; }
+.legal { font-size: 9pt; } .legal p { margin-bottom: 7pt; } .A2_glossary { columns: 2; column-gap: 16pt; font-size: 9pt; } .A2_glossary h1 { column-span: all; } .A5_references { font-size: 9pt; } .n4 { font-size: 8.4pt; }
+/* short sections follow on without a new page */
+#how-to-use\.xhtml, .A3_data, .A4_teachers, .A5_references { break-before: auto; } #how-to-use\.xhtml h1, .A3_data h1, .A4_teachers h1, .A5_references h1 { margin-top: 14pt; break-after: avoid; }
