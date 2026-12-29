@@ -23,3 +23,39 @@
 html[data-theme="dark"] .admonition > .admonition-title { background: #2a2a33 !important; }
 h1 { color: var(--mdp-violet); }
 html[data-theme="dark"] h1 { color: #b9a6f5; }
+
+/* Organisation of the book (front page) */
+.book-map { --line: #dfe3e8; --soft: #59636e; margin: 1.5rem 0 2.5rem; }
+.map-part { --c: var(--mdp-teal); --bg: #e3f5f2; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; margin: 0 0 1.25rem; }
+.map-violet { --c: var(--mdp-violet); --bg: #eee9fb; }
+.map-amber { --c: #a86400; --bg: #fdf3e1; }
+.map-rose { --c: #c92a5e; --bg: #fde8ef; }
+.map-teal { --c: #0b7a6b; }
+.map-grey { --c: #4b5563; --bg: #f0f2f4; }
+.map-head { display: flex; flex-wrap: wrap; align-items: center; gap: 0.2rem 0.7rem; padding: 0.75rem 1rem; background: var(--bg); }
+.map-head strong { font-size: 1.15rem; color: var(--c); }
+.map-tag { background: var(--c); color: #fff; font-size: 0.8rem; font-weight: 700; border-radius: 99px; padding: 0.1rem 0.7rem; }
+.map-about { flex-basis: 100%; font-size: 0.92rem; }
+.bd-article .book-map a.map-row { display: grid; grid-template-columns: 2.2rem 1fr auto; gap: 0 0.9rem; align-items: start; padding: 0.8rem 1rem; border-top: 1px solid var(--line); color: inherit; text-decoration: none; }
+.bd-article .book-map a.map-row:hover, .bd-article .book-map a.map-row:focus-visible { background: var(--bg); }
+.bd-article .book-map a.map-row:hover b { text-decoration: underline; }
+.map-num { width: 2.2rem; height: 2.2rem; border-radius: 8px; background: var(--c); color: #fff; font-weight: 700; display: grid; place-items: center; }
+.map-text { display: grid; gap: 0.15rem; line-height: 1.45; }
+.map-text b { font-size: 1.05rem; color: var(--c); }
+.map-text small { display: flex; font-size: 0.85rem; color: var(--soft); }
+.map-text small i { font-style: normal; font-weight: 600; flex: 0 0 5rem; }
+.map-level { font-size: 0.8rem; font-weight: 600; border-radius: 99px; padding: 0.15rem 0.7rem; color: #1f2933; white-space: nowrap; }
+.map-level.level-1 { background: #cfeed7; }
+.map-level.level-2 { background: #fbe3b8; }
+.map-level.level-3 { background: #fbd0dd; }
+@media (max-width: 600px) {
+  .bd-article .book-map a.map-row { grid-template-columns: 2.2rem 1fr; }
+  .map-level { grid-column: 2; justify-self: start; margin-top: 0.4rem; }
+}
+html[data-theme="dark"] .book-map { --line: #3b4148; --soft: #a9b3bd; }
+html[data-theme="dark"] .map-part { --c: #5fd0bf; --bg: #16302d; }
+html[data-theme="dark"] .map-violet { --c: #b9a6f5; --bg: #28223f; }
+html[data-theme="dark"] .map-amber { --c: #f2b95c; --bg: #33280f; }
+html[data-theme="dark"] .map-rose { --c: #f58fb0; --bg: #3a1c27; }
+html[data-theme="dark"] .map-grey { --c: #c3cad1; --bg: #262b30; }
+html[data-theme="dark"] :is(.map-num, .map-tag) { color: #14181c; }
