@@ -247,6 +247,7 @@ def web_page(f, drop=()):
     md = (ROOT / "jupyter-book" / f).read_text()
     md = md.replace("Solutions are in the drop-downs, so students can see them.", "Solutions are at the back of the book, so students can see them.")
     md = re.sub(r"The steps are in \[Your First Jupyter Notebook\]\([^)]*\)", "The steps are on the book's website", md)
+    md = md.replace(" This is a draft edition for review.", "")
     md = md.replace("[Getting Python Running](installation.md)", "The next section")
     return markdown(md)
 
@@ -261,7 +262,7 @@ def pages():
     legal = markdown((HERE / "front/copyright.md").read_text())
     apps = [("A1_cheatsheets", "A. Python Cheat Sheets"), ("A2_glossary", "B. Glossary"), ("A3_data", "C. Data and Constants"),
             ("A4_teachers", "D. For Teachers"), ("A5_references", "E. References and Further Reading")]
-    logo = picture(ROOT / "jupyter-book/_static/logo.png", "", "logo")
+    logo = picture(HERE / "front/logo.png", "", "logo")
     title = f'{logo}<p class="t1">{TITLE}</p><p class="t2">{SUBTITLE}</p><p class="t3">Ten chapters for Classes 11 and 12</p><p class="t4">{AUTHOR}</p>'
     for n, rules in WORDS.items():
         if n != "comment":
@@ -299,9 +300,22 @@ def interior(front, main, ink):
         "".join(f'<section class="{p["cls"]}" id="{p["file"]}"><span class="run">{inline(p.get("title", "Contents"))}</span>{fix(p["html"])}</section>' for p in parts) + "</body></html>"
     (folder / "book.html").write_text(doc)
     target = OUT / f"molecule-lab-paperback-{ink}.pdf"
-    d = weasyprint.HTML(string=doc, base_url=str(folder) + "/").render(stylesheets=[str(HERE / "print.css")])
+    d = weasyprint.HTML(string=doc, base_url=str(folder) + "/").render(stylesheets=[str(HERE / "print.css")] + ([str(HERE / "print-india.css")] if ink == "black" else []))
     d.write_pdf(target)
+    if ink == "black":
+        shutil.copy(target, folder / "before.pdf")   # check.py reads the letter sizes here, because Ghostscript rescales the fonts
+        convert(target, "Gray")                # the Indian printer asks for greyscale or CMYK files
     return len(d.pages)
+
+
+def convert(f, space):
+    """Rewrites a PDF in greyscale or CMYK, keeping its fonts and picture quality."""
+    new = f.with_suffix(".new.pdf")
+    subprocess.run(["gs", "-q", "-dNOPAUSE", "-dBATCH", "-sDEVICE=pdfwrite", "-dCompatibilityLevel=1.6", f"-sColorConversionStrategy={space}",
+                    f"-sProcessColorModel=Device{space}", "-dEmbedAllFonts=true", "-dAutoFilterColorImages=false", "-dAutoFilterGrayImages=false",
+                    "-dColorImageFilter=/FlateEncode", "-dGrayImageFilter=/FlateEncode", "-dDownsampleColorImages=false", "-dDownsampleGrayImages=false",
+                    f"-sOutputFile={new}", str(f)], check=True)
+    new.replace(f)
 
 
 def grey(svg):
@@ -380,7 +394,9 @@ if __name__ == "__main__":
     for ink in ("black", "colour"):
         if ink in want:
             report[ink] = interior(front, main, ink)
-            cover.paperback(report[ink], ink, OUT / f"molecule-lab-paperback-{ink}-cover.pdf")
+            wrap_cover = OUT / f"molecule-lab-paperback-{ink}-cover.pdf"
+            cover.paperback(report[ink], ink, wrap_cover)
+            convert(wrap_cover, "CMYK")
     if "kindle" in want:
         kindle(front, main, cover.kindle(OUT / "molecule-lab-kindle-cover.jpg"))
     left = [(p["file"], m) for p in main if p["file"].startswith("chapter") for m in re.findall(r"[^.>]*(?:Press <strong>|this page|Drag a|Click)[^.<]*", p["html"])]

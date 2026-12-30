@@ -19,3 +19,7 @@ python kdp/build.py                          # or name parts: colour kindle blac
 - The spine width comes from the measured page count. Never reuse an old cover after the text changes.
 - `front/` holds the copyright page and the print version of "How to Use This Book". The preface and appendices come from `jupyter-book/`.
 - Chapter 8 uses random numbers with a fixed start, so its printed results are the same in every build.
+
+## Two printers, two sets of rules
+
+The colour paperback follows Amazon KDP's rules. The black and white one follows Pothi.com's: wider margins (`print-india.css`), greyscale pages, a CMYK cover with 0.2 inch bleed and a thinner spine (`PRINTER` in `cover.py`), and no barcode box. Ghostscript does the greyscale and CMYK conversion, so `gs` must be installed. `python kdp/check.py` checks page size, margins, letter size, picture resolution, fonts and cover size for both. `front/logo.png` is the website's logo drawn three times larger.

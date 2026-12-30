@@ -2,7 +2,7 @@
 
 © 2026 Dr. Bahadur Sk. All rights reserved.
 
-First edition. Draft for review.
+First edition, 2026. Published by the author.
 
 The programs in this book may be typed, run and changed for study and teaching.
 
