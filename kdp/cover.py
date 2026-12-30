@@ -3,8 +3,8 @@ import math
 import pymupdf as fitz
 import weasyprint
 
-PRINTER = {"colour": (.002252, .125, True),       # Amazon KDP, standard colour: inches of spine per page, bleed, room for KDP's barcode
-           "black": (.001968, .2, False)}         # Pothi.com, softcover. It adds no barcode, so one goes here once there is an ISBN
+PRINTER = {"colour": (.002252, .125, False),      # Amazon KDP, standard colour: inches of spine per page, bleed, spine text. KDP flags text on a spine this thin, and prints its barcode on its own white box
+           "black": (.001968, .2, True)}          # Pothi.com, softcover. It adds no barcode, so one goes here once there is an ISBN
 ELEMENTS = [("Mm", "Molar mass", 2), ("Eq", "Balanced equations", 3), ("Gl", "Gas laws", 5), ("Kn", "Reaction rates", 6), ("pH", "Acids and bases", 7), ("Vs", "Molecular shapes", 9)]
 CSS = """@page { size: %fin %fin; margin: 0 } body { margin: 0; font-family: Inter; color: white; } .bg { position: absolute; background: #2a1c78; }
 .a { position: absolute; } .t { font-weight: 800; line-height: 1; } """
@@ -38,7 +38,7 @@ def face(x, y, w, h):
 
 
 def paperback(pages, ink, target, w=6, h=9):
-    each, bleed, barcode = PRINTER[ink]
+    each, bleed, spine_text = PRINTER[ink]
     spine = pages * each
     lettering = max(7, min(11, (spine * 72 - 9) / .73))   # capital letters stay 1/16 inch from the folds
     W, H = 2 * w + spine + 2 * bleed, h + 2 * bleed
@@ -47,11 +47,9 @@ def paperback(pages, ink, target, w=6, h=9):
         "Each chapter of <i>The Molecule Lab</i> opens with a question like this one. Then you write a short Python program that answers it.",
         "You will predict an element the way Mendeleev did, teach a computer to balance equations, simulate a titration drop by drop and measure the angle inside a water molecule. No coding experience is needed. Your first program describes a sodium atom, and your last is a virtual laboratory that you designed.",
         "<b>Inside</b><br/>Ten chapters matched to the CBSE Chemistry (043) syllabus for 2026-27<br/>Programs with their printed results and graphs<br/>Thirty graded exercises, with full solutions at the back<br/>Free notebooks and simulations to scan and run"])
-    label = f'<div class="a" style="left:{bleed + w}in;top:{bleed}in;width:{spine}in;height:{h}in"><svg xmlns="http://www.w3.org/2000/svg" width="{spine}in" height="{h}in" viewBox="0 0 {spine * 72} {h * 72}"><text transform="translate({spine * 36} 45) rotate(90)" dominant-baseline="central" font-family="Inter" font-weight="800" font-size="{lettering:.1f}" fill="#fff">The Molecule Lab</text><text transform="translate({spine * 36} {h * 72 - 40}) rotate(90)" dominant-baseline="central" text-anchor="end" font-family="Inter" font-weight="600" font-size="{min(9, lettering):.1f}" fill="#fff">Bahadur Sk</text></svg></div>' if pages > 79 else ""
-    white = f'''<div class="a" style="left:{bleed + w - 2.4}in;top:{bleed + h - 1.6}in;width:2.1in;height:1.3in;background:#fff"></div>''' if barcode else ""
+    label = f'<div class="a" style="left:{bleed + w}in;top:{bleed}in;width:{spine}in;height:{h}in"><svg xmlns="http://www.w3.org/2000/svg" width="{spine}in" height="{h}in" viewBox="0 0 {spine * 72} {h * 72}"><text transform="translate({spine * 36} 45) rotate(90)" dominant-baseline="central" font-family="Inter" font-weight="800" font-size="{lettering:.1f}" fill="#fff">The Molecule Lab</text><text transform="translate({spine * 36} {h * 72 - 40}) rotate(90)" dominant-baseline="central" text-anchor="end" font-family="Inter" font-weight="600" font-size="{min(9, lettering):.1f}" fill="#fff">Bahadur Sk</text></svg></div>' if spine_text and pages > 79 else ""
     page = f'''<style>{CSS % (W, H)}</style><div class="bg" style="left:0;top:0;width:{W}in;height:{H}in"></div>
 <div class="a" style="left:{bleed + .55}in;top:{bleed + .7}in;width:{w - 1.1}in;font:11.3pt/1.45 Inter">{text}</div>
-{white}
 <div class="a" style="left:{bleed + .55}in;top:{bleed + h - .75}in;width:2.8in;font:9pt/1.4 Inter;color:#d9d3ff">bahadursk.github.io/molecule-lab</div>{label}{face(bleed + w + spine, bleed, w, h)}'''
     weasyprint.HTML(string=page).write_pdf(target)
     print(f"cover {ink}: {pages} pages, spine {spine:.3f} in, sheet {W:.3f} x {H:.3f} in")
