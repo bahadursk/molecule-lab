@@ -13,7 +13,7 @@ python kdp/build.py                          # or name parts: colour kindle blac
 |---|---|
 | `molecule-lab-paperback-colour.pdf` and `-colour-cover.pdf` | Amazon KDP paperback, 6 x 9 in, standard colour, white paper, no bleed |
 | `molecule-lab-kindle.epub` and `molecule-lab-kindle-cover.jpg` | Amazon KDP eBook |
-| `molecule-lab-paperback-black.pdf` and `-black-cover.pdf` | Indian printer, 6 x 9 in, black and white. The spine width uses KDP's paper, so check it against the printer's own figure |
+| `molecule-lab-paperback-black.pdf` and `-black-cover.pdf` | Indian printer, 6 x 9 in, black and white. The margins, spine and bleed follow Pothi.com's rules |
 
 - Lines marked `CHECK` at the end of the build need a look: a screen-only sentence, or a replacement in `wording.json` that no longer matches its chapter.
 - The spine width comes from the measured page count. Never reuse an old cover after the text changes.
